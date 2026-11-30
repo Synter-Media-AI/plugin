@@ -5,12 +5,12 @@
     "name": "Synter",
     "url": "https://synterai.com"
   },
-  "description": "Synter's official plugin marketplace. The AI Agent Operator for Ads.",
+  "description": "Synter's official plugin marketplace. The Unified Media Platform.",
   "plugins": [
     {
       "name": "synter",
       "source": "./packages/claude-directory",
-      "description": "Free read-only Synter advertising skills and MCP connector. Review performance, audiences, and plans across 43 ad platforms over OAuth."
+      "description": "Free read-only Synter advertising skills and MCP connector. Review performance, audiences, and plans across 43+ ad platforms over OAuth."
     }
   ]
 }
