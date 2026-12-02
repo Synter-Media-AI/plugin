@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # OpenAI's current documented vendor extension; the portable 1.0.0 MCP
 # schema does not yet accept server extensions. Keep the base independent.
 DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/directory'
+DIRECTORY_DISPLAY_NAME = 'Synter Ads'
 
 OPENAI_AUTH = {'type': 'oauth', 'client': {'mode': 'dcr'}}
 
@@ -77,6 +78,10 @@ def collect(root, target):
         include('scripts/session-context.sh')
     elif target == 'claude-directory':
         manifest.pop('hooks', None)
+        # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
+        # existing listing"), so the directory listing alone carries a distinct
+        # display name. The plugin name (its Claude Code ID) stays "synter".
+        manifest['displayName'] = DIRECTORY_DISPLAY_NAME
         # Keep only reviewed identity + privacy for directory scanners.
         privacy = manifest.get('privacyPolicyUrl') or 'https://synterai.com/privacy'
         manifest['privacyPolicyUrl'] = privacy
