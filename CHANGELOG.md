@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.4] - 2026-12-03
+
+### Changed
+- Marketplace, plugin manifest, Cursor listing, README, and community-submission copy now say "43+ ad platforms" (previously "30+"), matching the repository description and synterai.com.
+- Copy and version only. Skills, agents, tools, and the read-only `/mcp/directory` profile are unchanged. The Claude Directory display name stays "Synter Ads".
+
 ## [1.3.3] - Unreleased
 
 ### Changed
