@@ -31,12 +31,12 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `1.3.3` |
+| Version | `1.3.4` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
-| Short description | Free, read-only Synter skills and MCP connector. Review performance, audiences, and plans across 30+ ad platforms over OAuth. |
+| Short description | Free, read-only Synter skills and MCP connector. Review performance, audiences, and plans across 43+ ad platforms over OAuth. |
 | Brand icon | `assets/logo.png` — canonical transparent 1024×1024 Synter mark |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
@@ -46,7 +46,7 @@ complementary catalogs. Do not treat connector review as plugin publication.
 Suggested long description:
 
 > Synter is a free, read-only plugin for reviewing advertising performance,
-> audiences, and campaign plans across 30+ ad platforms. It connects to
+> audiences, and campaign plans across 43+ ad platforms. It connects to
 > Synter's hosted MCP service over browser OAuth. Users sign in, verify the
 > connected workspace and advertising accounts, and use the 83-tool
 > `/mcp/directory` surface for lookups and reports. This listing does not
@@ -104,7 +104,7 @@ Direct installation is not public-directory discovery.
 - [x] `node scripts/check-directory-tools.js --live` defaults to
   `/mcp/directory` and rejects unexpected tools or missing `title` /
   `readOnlyHint` / `destructiveHint` annotations.
-- [x] Official listing copy uses “30+ ad platforms,” not a counted platform
+- [x] Official listing copy uses “43+ ad platforms,” not a counted platform
   total.
 - [ ] Run the optional live directory check with reviewer-authorized OAuth
   before submission.
@@ -151,7 +151,7 @@ reported plainly. Sample data must be identified as sample data.
 | Public source and license | Public GitHub repository; MIT `LICENSE` |
 | OAuth for authenticated remote MCP | Browser OAuth at `https://mcp.synterai.com/mcp/directory`; metadata, DCR, PKCE, and protected-tool `401` challenge |
 | Tool directory | 83 checked-in read-only tool names in `tools/directory-tools.json`; live annotations require a fresh authenticated review |
-| Platform claim | Official copy is “30+ ad platforms” |
+| Platform claim | Official copy is “43+ ad platforms” |
 | Privacy and support | `https://synterai.com/privacy`; `https://synterai.com/contact` |
 | Narrow, visible instructions | Human-readable skills and agents in this repository; no encoded or remotely loaded behavioral instructions |
 | Read-only listing | Directory package and tool allowlist contain only lookup and report tools |
