@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.3.3] - Unreleased
+## [1.3.4] - Unreleased
+
+### Changed
+- Claude Directory listing displayName is now "Synter Media Buying". Anthropic refused v1.3.3 under the "Name matches an existing listing" check. The plugin name (Claude Code ID) and the other packages are unchanged.
+
+## [1.3.3] - 2026-12-01
 
 ### Changed
 - Claude Directory tool list now matches the read-only `/mcp/directory` profile (83 tools). Write tools such as `execute_campaign_plan`, `enable_campaign`, and `action_card` are no longer listed.

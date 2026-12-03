@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # OpenAI's current documented vendor extension; the portable 1.0.0 MCP
 # schema does not yet accept server extensions. Keep the base independent.
 DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/directory'
-DIRECTORY_DISPLAY_NAME = 'Synter Ads'
+DIRECTORY_DISPLAY_NAME = 'Synter Media Buying'
 
 OPENAI_AUTH = {'type': 'oauth', 'client': {'mode': 'dcr'}}
 
