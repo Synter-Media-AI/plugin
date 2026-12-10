@@ -104,8 +104,8 @@ class PackageTests(unittest.TestCase):
         expected = {
             'claude': 'a04266bd5d44a975ed94bb6ea705e4f88dbf0bcd6a1476bc2ed87f3980745127',
             'claude-directory': 'eeff95ef562d7ed9084137d88bc1614a57790bf3d34669130d6193c6311d1367',
-            'openai': 'd44dba6db58420dad60399b121178d2e0f51a48378057be343001e0889f96599',
-            'openai-new-draft': '746d4bd4c20040fb2a1d21a09ffad9007ada01bec913f1ab271d92a35a93f495',
+            'openai': '6521872ee50deb544a1eb93a18f16d3369b417040a1244877b42123ab6452219',
+            'openai-new-draft': '1c1ab06acd1d636fba76e85f9ff1166ae5d45a4a5a972dff3768db73aa3687e3',
         }
         # Snapshot after the approved RSA/bidding correction across all hosts.
         # Update deliberately when reviewed package contents change.

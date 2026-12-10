@@ -9,7 +9,7 @@ const WRITE_TOOLS = new Set([
   'update_campaign_budget', 'add_keywords', 'add_negative_keywords',
   'create_ad_copy', 'action_card', 'synter_audience', 'optimize_budget',
 ]);
-const CANONICAL = 'https://mcp.synterai.com';
+const CANONICAL = 'https://mcp.synterai.com/mcp/directory';
 
 function loadJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));

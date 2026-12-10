@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- `mcp.json` (portable and OpenAI build) and `.cursor-mcp.json` now point at the read-only `https://mcp.synterai.com/mcp/directory` profile, matching `.mcp.json`. Validators, README, SECURITY, and the reviewed package hashes are updated to match.
+
 ## [1.3.4] - 2026-12-03
 
 ### Changed
