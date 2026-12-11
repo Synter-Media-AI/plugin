@@ -1,6 +1,6 @@
 ---
 name: media-plan
-description: Build a full media plan — objective, channel mix, budget split, projected CPM/CPC/CPA, and a first test flight — before any campaign is built. Use when a user wants a media plan, a budget allocation across platforms, or a go-to-market for a launch.
+description: Build a full media plan: objective, channel mix, budget split, projected CPM/CPC/CPA, and a first test flight, before any campaign is built. Use when a user wants a media plan, a budget allocation across platforms, or a go-to-market for a launch.
 ---
 
 # Media Plan Builder

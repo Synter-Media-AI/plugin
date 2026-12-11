@@ -1,6 +1,6 @@
 ---
 name: campaign-strategist
-description: Plans cross-platform advertising strategy — channel mix, budget allocation, audience approach, and measurement. Invoke when a user needs a media plan, a go-to-market for a launch, or a recommendation on where and how to spend before any campaign is built.
+description: Plans cross-platform advertising strategy: channel mix, budget allocation, audience approach, and measurement. Invoke when a user needs a media plan, a go-to-market for a launch, or a recommendation on where and how to spend before any campaign is built.
 model: opus
 effort: high
 ---

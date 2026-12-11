@@ -1,6 +1,6 @@
 ---
 name: campaign-structure-auditor
-description: Audit a Google Ads account's structure — ad group focus, keyword duplication, match-type distribution, cross-campaign conflicts, and naming consistency. Use when a user wants an account audit, asks why an account is hard to manage, or suspects duplicate keywords or messy structure.
+description: Audit a Google Ads account's structure: ad group focus, keyword duplication, match-type distribution, cross-campaign conflicts, and naming consistency. Use when a user wants an account audit, asks why an account is hard to manage, or suspects duplicate keywords or messy structure.
 ---
 
 # Campaign Structure Auditor

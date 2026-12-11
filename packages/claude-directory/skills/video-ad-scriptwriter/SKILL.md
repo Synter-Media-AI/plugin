@@ -1,6 +1,6 @@
 ---
 name: video-ad-scriptwriter
-description: Write platform-specific video ad scripts with second-by-second timing marks — YouTube bumpers and pre-roll, TikTok native, Reels, and 30s narrative ads. Use when writing video scripts, storyboarding an ad, improving hook rates, or briefing video generation.
+description: Write platform-specific video ad scripts with second-by-second timing marks: YouTube bumpers and pre-roll, TikTok native, Reels, and 30s narrative ads. Use when writing video scripts, storyboarding an ad, improving hook rates, or briefing video generation.
 ---
 
 # Video Ad Scriptwriter
