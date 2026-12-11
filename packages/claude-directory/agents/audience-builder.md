@@ -1,6 +1,6 @@
 ---
 name: audience-builder
-description: Reviews existing audiences and plans targeting — ABM criteria, lookalike seeds, first-party segments, and exclusions — for supported campaign-plan fields. Invoke when a user needs to define who to reach. List creation and sync happen in the platform UI.
+description: Reviews existing audiences and plans targeting (ABM criteria, lookalike seeds, first-party segments, and exclusions) for supported campaign-plan fields. Invoke when a user needs to define who to reach. List creation and sync happen in the platform UI.
 model: inherit
 effort: high
 ---

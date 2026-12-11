@@ -1,6 +1,6 @@
 ---
 name: audience-expansion-strategy
-description: Expand targeting without wrecking CPA — lookalike ladders, seed quality, audience layering, and exclusion hygiene across platforms. Use when a user wants to scale beyond exhausted audiences, build lookalikes, fix audience fatigue, or set up exclusion lists.
+description: Expand targeting without wrecking CPA: lookalike ladders, seed quality, audience layering, and exclusion hygiene across platforms. Use when a user wants to scale beyond exhausted audiences, build lookalikes, fix audience fatigue, or set up exclusion lists.
 ---
 
 # Audience Expansion Strategy

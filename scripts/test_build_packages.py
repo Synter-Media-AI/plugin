@@ -102,10 +102,10 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'a04266bd5d44a975ed94bb6ea705e4f88dbf0bcd6a1476bc2ed87f3980745127',
-            'claude-directory': 'eeff95ef562d7ed9084137d88bc1614a57790bf3d34669130d6193c6311d1367',
-            'openai': '6521872ee50deb544a1eb93a18f16d3369b417040a1244877b42123ab6452219',
-            'openai-new-draft': '1c1ab06acd1d636fba76e85f9ff1166ae5d45a4a5a972dff3768db73aa3687e3',
+            'claude': '34254bfffccaa8000b90f012051172f5f591390f3a39e37283b19529831539c6',
+            'claude-directory': '912c0ad781f7379b4339eef9e6cf8b600b438f56683dd6506d74240dc2ebb09f',
+            'openai': 'b4329b1b85db31398852e2b8225280dc084fe4f113f54b48093095b15cebab25',
+            'openai-new-draft': 'fe95f8f8eba2b1faf75f8ce2740cb41f258d6d0f15d95ce7b112eff283c29b09',
         }
         # Snapshot after the approved RSA/bidding correction across all hosts.
         # Update deliberately when reviewed package contents change.

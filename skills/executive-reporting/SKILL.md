@@ -1,6 +1,6 @@
 ---
 name: executive-reporting
-description: Build C-suite and board ad reports — blended ROAS, month-over-month and year-over-year, pacing, and a plain-English narrative of what happened and what to do. Use when a user wants an executive summary, a board report, or a monthly performance review across platforms.
+description: Build C-suite and board ad reports: blended ROAS, month-over-month and year-over-year, pacing, and a plain-English narrative of what happened and what to do. Use when a user wants an executive summary, a board report, or a monthly performance review across platforms.
 ---
 
 # Executive Reporting
