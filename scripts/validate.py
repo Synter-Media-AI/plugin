@@ -40,7 +40,7 @@ FORBIDDEN_SERVER_KEYS = {
     'headers', 'env', 'authorization', 'token', 'tokens', 'apikey',
     'api_key', 'access_token', 'credentials', 'command', 'args',
 }
-BANNED_SUBSTRINGS = ('skills-write',)
+BANNED_SUBSTRINGS = ('skills' + '-write',)  # split so this file does not match its own ban
 INJECTION_PATTERNS = [
     re.compile(r'ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+instructions', re.IGNORECASE),
     re.compile(r'disregard\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+instructions', re.IGNORECASE),
