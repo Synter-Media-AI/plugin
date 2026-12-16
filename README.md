@@ -4,7 +4,7 @@
 
 # Synter plugin
 
-This Cursor Marketplace listing is a **free, read-only** Synter plugin. It connects to Synter's hosted MCP over browser OAuth so you can review ad performance and account health across 43+ ad platforms. It does **not** create, update, launch, or spend. Paid write and launch tools live in the full Synter product — see https://synterai.com/pricing (no plan prices in this listing).
+This Cursor Marketplace listing is a **free, read-only** Synter plugin. It connects to Synter's hosted MCP over browser OAuth so you can review ad performance and account health across 43+ ad platforms. It does **not** create, update, launch, or spend. Paid write and launch tools live in the full Synter product: see https://synterai.com/pricing (no plan prices in this listing).
 
 ## Install and sign in
 
@@ -150,5 +150,5 @@ This Marketplace build is free and read-only:
 - MCP URL (all clients): `https://mcp.synterai.com/mcp/directory` (the read-only profile on the canonical production OAuth host; unauthenticated calls return `401` with `WWW-Authenticate` and protected-resource metadata at `/.well-known/oauth-protected-resource/mcp/directory`).
 - Tool surface for this listing: `tools/readonly-tools.json` (26 read/observe tools). Write, launch, and spend tools are out of scope here.
 - Enforcement: plugin allowlist + CI guard + Cursor rule. Server tools remain classified with `@readonly_tool` / OAuth `tools:read`. The server-side read-only profile at `/mcp/directory` serves only read tools.
-- Claude directory bundle (`packages/claude-directory`, marketplace source) is a slim free read-only skill/agent set with `privacyPolicyUrl` `https://synterai.com/privacy` and connector `https://mcp.synterai.com/mcp/directory`. The Claude connector already in review keeps `https://mcp.syntermedia.ai`.
+- Claude directory bundle (`packages/claude-directory`, marketplace source) is a slim free read-only skill/agent set with `privacyPolicyUrl` `https://synterai.com/privacy` and connector `https://mcp.synterai.com/mcp/directory`. The Claude connector already in review points at the same hosted Synter MCP service.
 

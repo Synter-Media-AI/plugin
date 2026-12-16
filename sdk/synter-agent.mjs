@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Synter agent runner — headless Claude Agent SDK harness that loads the Synter
+// Synter agent runner - headless Claude Agent SDK harness that loads the Synter
 // plugin (skills + agents + hooks + MCP) and runs the operator unattended.
 //
 // Usage:
@@ -8,7 +8,7 @@
 //
 // Safety: by default this runner is READ-ONLY. Read tools run automatically;
 // anything that spends money or mutates a campaign is DENIED, because no human
-// is here to approve it. Pass --allow-writes to lift that (use with care — the
+// is here to approve it. Pass --allow-writes to lift that (use with care - the
 // agent can spend real money), or run the plugin interactively in Claude Code
 // to approve actions one by one.
 
@@ -55,7 +55,7 @@ function classify(toolName) {
   if (SAFE_BUILTINS.test(toolName)) return "allow";
   if (toolName.startsWith("mcp__synter__") && READ_ONLY.has(toolName.slice("mcp__synter__".length))) return "allow";
   if (toolName.startsWith("mcp__")) return "mutation";
-  // Non-Synter writes (Edit/Write/Bash) — block by default in this runner.
+  // Non-Synter writes (Edit/Write/Bash) - block by default in this runner.
   if (/^(Write|Edit|NotebookEdit|Bash)$/.test(toolName)) return "mutation";
   return "allow"; // skills, agent dispatch, etc.
 }
@@ -95,7 +95,7 @@ for await (const message of query({ prompt, options })) {
   }
   if (message.type === "result") {
     console.error(
-      `\n[synter] done — ${message.subtype} (${message.num_turns} turns)`
+      `\n[synter] done - ${message.subtype} (${message.num_turns} turns)`
     );
   }
 }

@@ -36,7 +36,7 @@ Failure signatures:
 
 - Conversions roughly double the true count: event ID missing on one side.
 - Counts too low: IDs present but formatted differently on each side, or event names mismatched.
-- Platform reports far more conversions than GA4 shows (`ga4_get_report` on the conversion event): dedup broken — this is the most common finding.
+- Platform reports far more conversions than GA4 shows (`ga4_get_report` on the conversion event): dedup broken: this is the most common finding.
 
 ## 4. Raise match quality
 
@@ -52,7 +52,7 @@ Produce a per-platform grid: pixel present, server events observed, dedup verifi
 
 ## Rules
 
-- Never audit from code alone — confirm events actually arrive in each platform's diagnostics.
+- Never audit from code alone: confirm events actually arrive in each platform's diagnostics.
 - One event ID, generated server-side, shared verbatim by pixel and CAPI. No exceptions.
 - Hash PII (lowercase, trim, SHA-256) before it leaves the server; send user IP and user agent from the client, never the server's.
 - Report discrepancies as percentages against GA4, and state which number you consider canonical.

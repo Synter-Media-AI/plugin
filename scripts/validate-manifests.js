@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Validates the plugin's manifests and skill frontmatter before a PR merges.
-// Node stdlib only — no dependencies to keep CI fast and reproducible.
+// Node stdlib only - no dependencies to keep CI fast and reproducible.
 'use strict';
 
 const fs = require('fs');
@@ -19,7 +19,7 @@ function parseJson(relPath) {
   try {
     return JSON.parse(raw);
   } catch (err) {
-    errors.push(`${relPath}: invalid JSON — ${err.message}`);
+    errors.push(`${relPath}: invalid JSON - ${err.message}`);
     return null;
   }
 }

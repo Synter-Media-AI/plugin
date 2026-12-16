@@ -5,7 +5,7 @@ description: Analyze hour-of-day and day-of-week performance and set ad schedule
 
 # Dayparting and Ad Scheduling
 
-Spend when the account converts, not evenly around the clock. Reads do not require approval; schedule and modifier changes affect delivery, so confirm before shipping.
+Spend when the account converts, not evenly around the clock. Reads do not require approval; schedule and modifier changes affect delivery, so they belong to the account owner in the platform UI.
 
 Confirm the account: `list_connected_accounts`.
 
@@ -21,11 +21,11 @@ Review time-of-day and weekday performance only when the platform performance to
 
 ## 3. Set the schedule
 
-Build an ad schedule with bid modifiers per slot: raise where it converts, lower or pause where it does not. Keep changes proportionate; do not zero out a slot on weak data.
+Recommend an ad schedule with bid modifiers per slot: raise where it converts, lower or pause where it does not. Keep the recommendation proportionate; do not zero out a slot on weak data.
 
-## 4. Apply on approval
+## 4. Hand off
 
-Hand the schedule and modifiers to the account owner for the platform UI unless the live plan schema supports them; confirm after it is applied. Re-pull after a couple of weeks to check the pattern held; buyer behavior shifts seasonally (see **kill-scale-rules** for scaling discipline).
+Hand the schedule and modifiers to the account owner for the platform UI. After the owner applies them, re-pull after a couple of weeks to check the pattern held; buyer behavior shifts seasonally.
 
 ## Rules
 

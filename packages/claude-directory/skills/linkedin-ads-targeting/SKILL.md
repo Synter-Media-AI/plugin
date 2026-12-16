@@ -13,15 +13,15 @@ Confirm the account: `list_connected_accounts`.
 
 Layer categories with AND logic, options within a category with OR:
 
-- **Job function or title:** e.g. Marketing OR Sales. Titles are text — add variations.
+- **Job function or title:** e.g. Marketing OR Sales. Titles are text: add variations.
 - **Seniority:** Director OR VP OR CXO for buying-committee reach. Skip individual contributors unless they are the actual users driving adoption.
 - **Company size:** pick the employee ranges matching your ICP (e.g. 201-5000 for mid-market).
 - **Industry:** map your vertical to LinkedIn's taxonomy.
 - **Geography:** country or region.
 
-Size targets: below ~50,000 members delivery suffers for Sponsored Content; 100,000-300,000 is the sweet spot; above ~500,000 you are paying LinkedIn CPMs for non-ICP reach — narrow with skills or a company list. Under ~10,000 is workable only for ABM and message formats.
+Size targets: below ~50,000 members delivery suffers for Sponsored Content; 100,000-300,000 is the sweet spot; above ~500,000 you are paying LinkedIn CPMs for non-ICP reach: narrow with skills or a company list. Under ~10,000 is workable only for ABM and message formats.
 
-Review existing audiences with `list_audiences`. Define company, seniority, and job criteria; have the account owner create and synchronize new lists in the platform UI. See **audience** for the planning workflow.
+Review existing audiences with `list_audiences`. Define company, seniority, and job criteria; have the account owner create and synchronize new lists in the platform UI. See **audience-expansion-strategy** for the planning workflow.
 
 ## 2. Set up ABM
 
@@ -35,7 +35,7 @@ Review existing audiences with `list_audiences`. Define company, seniority, and 
 - **Awareness:** Sponsored Content single image or video, broad audience (100k+).
 - **Consideration:** carousel or video, Conversation Ads for multi-CTA journeys, mid-size audience.
 - **Lead gen:** Sponsored Content or Message Ads with Lead Gen Forms, tight audience (50k-150k).
-- **Cheap presence:** Text Ads in the sidebar — low CPC, low volume.
+- **Cheap presence:** Text Ads in the sidebar: low CPC, low volume.
 
 Compare CPC, CPM, CPL, and CTR with the account’s recent history for the same objective and audience. Use **media-plan** for the proposed test budget and label estimates clearly.
 
@@ -49,7 +49,7 @@ Compare CPC, CPM, CPL, and CTR with the account’s recent history for the same 
 
 ## 5. Verify and iterate
 
-Confirm campaign state with `list_campaigns` and delivery with `pull_linkedin_ads_performance`. Configure alerts and new expansion audiences in the platform UI. Use **ad-copy-generation** for text and **platform-linkedin** for campaign planning.
+Confirm campaign state with `list_campaigns` and delivery with `pull_linkedin_ads_performance`. Recommend alert thresholds and new expansion audiences for the account owner to configure in the platform UI. For ad text, recommend against the advertiser's verified brand voice and existing assets.
 
 ## Rules
 

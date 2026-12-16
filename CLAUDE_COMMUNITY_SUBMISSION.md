@@ -37,7 +37,7 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | License | MIT |
 | Category | Marketing and advertising |
 | Short description | Free, read-only Synter skills and MCP connector. Review performance, audiences, and plans across 43+ ad platforms over OAuth. |
-| Brand icon | `assets/logo.png` — canonical transparent 1024×1024 Synter mark |
+| Brand icon | `assets/logo.png`: canonical transparent 1024×1024 Synter mark |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
 | Terms | `https://synterai.com/terms` |

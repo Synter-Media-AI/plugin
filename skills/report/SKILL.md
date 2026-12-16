@@ -22,9 +22,9 @@ Lead with the result, then the why. Cover:
 - **Blended numbers**: total spend, conversions, blended CPA/ROAS.
 - **By platform**: what's working, what's not, where the money should move.
 - **Trend**: WoW / MoM / YoY where there's data. Pacing vs target.
-- **What I'd do next**: 2–3 concrete moves (hand off to **optimize** or **launch**).
+- **What I'd do next**: 2–3 concrete moves the account owner can apply in the platform.
 
-For an exec/board audience, keep it to the narrative and the numbers that matter — no platform jargon dumps.
+For an exec/board audience, keep it to the narrative and the numbers that matter: no platform jargon dumps.
 
 ## 4. Deliver
 
@@ -35,5 +35,5 @@ Deliver a copyable narrative and tables in the conversation. Exporting documents
 - Always validate connected Account IDs (`get_connection_status`) first. Explicitly state the **Platform**, **Account Name**, and **Account ID** (e.g. `Google Ads: Acme Corp (ID: 123-456-7890)`) in all reports.
 - Numbers must be real and reconciled. Flag gaps; don't paper over them.
 - Distinguish "platform says" from "analytics confirms."
-- Reporting is read-only — no approval needed to pull and write a report. Acting on it is a separate, approved step.
+- Reporting is read-only: no approval needed to pull and write a report. Acting on it is a separate step the account owner takes in the platform.
 
