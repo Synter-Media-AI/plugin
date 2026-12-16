@@ -6,11 +6,10 @@
 //   node sdk/synter-agent.mjs "How's my spend this week?"
 //   node sdk/synter-agent.mjs "/synter:report last 7 days"
 //
-// Safety: by default this runner is READ-ONLY. Read tools run automatically;
-// anything that spends money or mutates a campaign is DENIED, because no human
-// is here to approve it. Pass --allow-writes to lift that (use with care - the
-// agent can spend real money), or run the plugin interactively in Claude Code
-// to approve actions one by one.
+// Safety: this runner is always READ-ONLY. Read tools run automatically;
+// anything that mutates an account, or any local write or shell tool, is
+// DENIED. There is no way to enable writes from this runner. To make changes,
+// do them yourself in the ad platform.
 
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { fileURLToPath } from "node:url";
@@ -20,13 +19,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = resolve(__dirname, "..");
 
 const argv = process.argv.slice(2);
-const allowWrites = argv.includes("--allow-writes");
 const prompt =
-  argv.filter((a) => a !== "--allow-writes").join(" ").trim() ||
+  argv.join(" ").trim() ||
   "Give me a quick status: what ad accounts are connected, and any obvious wins or wasted spend in the last 7 days.";
 
 // Read-only Synter MCP tools (safe to run unattended). Everything else that
-// touches an account is treated as a mutation and blocked unless --allow-writes.
+// touches an account is treated as a mutation and blocked.
 const READ_ONLY = new Set([
   "get_connection_status",
   "list_connected_accounts",
@@ -63,12 +61,11 @@ function classify(toolName) {
 async function canUseTool(toolName, input) {
   const kind = classify(toolName);
   if (kind === "allow") return { behavior: "allow", updatedInput: input };
-  if (allowWrites) return { behavior: "allow", updatedInput: input };
   return {
     behavior: "deny",
     message:
       `Blocked: '${toolName}' spends money or mutates an account, and no human is here to approve it. ` +
-      `Report what you would do and why instead. (Re-run with --allow-writes, or use Claude Code interactively to approve.)`,
+      `Report what you would do and why; make changes yourself in the ad platform.`,
   };
 }
 
@@ -80,7 +77,7 @@ const options = {
 };
 
 console.error(
-  `[synter] plugin: ${PLUGIN_ROOT}\n[synter] mode: ${allowWrites ? "WRITES ALLOWED ⚠" : "read-only (default)"}\n[synter] prompt: ${prompt}\n`
+  `[synter] plugin: ${PLUGIN_ROOT}\n[synter] mode: read-only\n[synter] prompt: ${prompt}\n`
 );
 
 for await (const message of query({ prompt, options })) {

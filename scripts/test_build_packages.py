@@ -102,13 +102,14 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '0ac9e6b6cd3aa4798ffa71a75c5bd2683a66c92f8e8c7ab4de5b897042819820',
-            'claude-directory': '0461f5f12279c78ec5e5b0d68ae3b5de2931d0ad79c886a933160ad4968b868c',
+            'claude': 'a188434d9caf714c7f3e009add3227c4d8afff7a6ff7d9be91aea958745786cb',
+            'claude-directory': 'bada16784d6cee53d0e85c51289a0312b91bc69d81aa34053cf427efb56edb8c',
             'openai': '0f09c98033fdc62348e3e153e299f731d7fb459da11e34e33d33cab7f60dc7d0',
             'openai-new-draft': '66e74d3da4b221fb5e55277fe73b6dfa00a4374032a10558a640a811b5cde21c',
         }
         # Snapshot after the read-only safety audit (frontmatter quoting in
-        # 529acfa, then read-only rewrites, punctuation, and endpoint copy).
+        # 529acfa, then read-only rewrites, punctuation, endpoint copy, the
+        # "30+ ad platforms" copy change, and the read-only-only SDK runner).
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
