@@ -5,7 +5,7 @@ description: Mine and manage negative keywords from search-term reports to stop 
 
 # Negative Keywords
 
-Negatives are how a Search campaign stops paying for the wrong clicks. They matter as much as the keywords themselves. Reads do not require approval; adding negatives is a change, so confirm before shipping.
+Negatives are how a Search campaign stops paying for the wrong clicks. They matter as much as the keywords themselves. Reads do not require approval; adding negatives is a change for the account owner to make in the platform.
 
 Confirm the account: `list_connected_accounts`.
 
@@ -15,7 +15,7 @@ Use `research_campaign_opportunity` and available `pull_google_ads_performance` 
 
 ## 2. Categorize
 
-- **Wasteful:** spend, no conversions, clearly off-topic. Add as negatives now.
+- **Wasteful:** spend, no conversions, clearly off-topic. Recommend as negatives.
 - **Ambiguous:** some signal, unclear intent. Watch before cutting.
 - **Bleed:** broad or phrase keywords matching queries they should not. Tighten match types or add negatives to contain them.
 - **Cross-campaign conflict:** the same query served by two campaigns competing against each other. Resolve with campaign-level negatives so each campaign owns its intent.
@@ -24,12 +24,12 @@ Use `research_campaign_opportunity` and available `pull_google_ads_performance` 
 
 Add negatives at ad-group level for surgical fixes, campaign level for account-wide junk, and use shared negative lists for terms every campaign should exclude.
 
-## 4. Add on approval
+## 4. Hand off
 
-Apply negatives through the plan tools and confirm. Re-pull the search-term report after a few days to verify the waste stopped.
+Recommend the negatives, the level, and the evidence, and hand them to the account owner to add in the platform. Re-pull the search-term report after a few days to verify the waste stopped.
 
 ## Rules
 
-- Pair every keyword expansion (see **keyword-research**) with negatives; expansion without negatives leaks budget.
+- Pair every keyword expansion with negatives; expansion without negatives leaks budget.
 - Do not negate a term that has converted, even once, without checking the numbers.
-- Report the negatives added, the level, and the spend they were burning.
+- Report the recommended negatives, the level, and the spend they were burning.

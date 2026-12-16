@@ -102,12 +102,13 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '34254bfffccaa8000b90f012051172f5f591390f3a39e37283b19529831539c6',
-            'claude-directory': '912c0ad781f7379b4339eef9e6cf8b600b438f56683dd6506d74240dc2ebb09f',
-            'openai': 'b4329b1b85db31398852e2b8225280dc084fe4f113f54b48093095b15cebab25',
-            'openai-new-draft': 'fe95f8f8eba2b1faf75f8ce2740cb41f258d6d0f15d95ce7b112eff283c29b09',
+            'claude': '0ac9e6b6cd3aa4798ffa71a75c5bd2683a66c92f8e8c7ab4de5b897042819820',
+            'claude-directory': '0461f5f12279c78ec5e5b0d68ae3b5de2931d0ad79c886a933160ad4968b868c',
+            'openai': '0f09c98033fdc62348e3e153e299f731d7fb459da11e34e33d33cab7f60dc7d0',
+            'openai-new-draft': '66e74d3da4b221fb5e55277fe73b6dfa00a4374032a10558a640a811b5cde21c',
         }
-        # Snapshot after the approved RSA/bidding correction across all hosts.
+        # Snapshot after the read-only safety audit (frontmatter quoting in
+        # 529acfa, then read-only rewrites, punctuation, and endpoint copy).
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

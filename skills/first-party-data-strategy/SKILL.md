@@ -1,6 +1,6 @@
 ---
 name: first-party-data-strategy
-description: Build a post-cookie first-party data strategy: Enhanced Conversions, server-side tracking, Consent Mode v2, and planning how to use owned data for targeting. Use when a user wants to recover lost conversion data, set up Enhanced Conversions or CAPI, implement consent mode, or plan for cookie deprecation.
+description: "Build a post-cookie first-party data strategy: Enhanced Conversions, server-side tracking, Consent Mode v2, and planning how to use owned data for targeting. Use when a user wants to recover lost conversion data, set up Enhanced Conversions or CAPI, implement consent mode, or plan for cookie deprecation."
 ---
 
 # First-Party Data Strategy
@@ -11,7 +11,7 @@ Confirm the workspace with `list_connected_accounts` and `get_connection_status`
 
 ## 1. Audit what you collect today
 
-Inventory every point where you capture an identifier: forms, signups, purchases, email lists, CRM records, in-app events. For each, note the identifier (email, phone, address), consent status, and freshness. Check what conversion data actually reaches the platforms: `ga4_get_conversions` and `ga4_get_report` for the site side, the supported performance tools (`pull_google_ads_performance`, `pull_meta_ads_performance`, `pull_linkedin_ads_performance`, `pull_microsoft_ads_performance`, `pull_reddit_ads_performance`) for what each platform claims. Big gaps between GA4 and platform numbers usually mean tracking loss, not attribution magic — see **conversion-tracking**.
+Inventory every point where you capture an identifier: forms, signups, purchases, email lists, CRM records, in-app events. For each, note the identifier (email, phone, address), consent status, and freshness. Check what conversion data actually reaches the platforms: `ga4_get_conversions` and `ga4_get_report` for the site side, the supported performance tools (`pull_google_ads_performance`, `pull_meta_ads_performance`, `pull_linkedin_ads_performance`, `pull_microsoft_ads_performance`, `pull_reddit_ads_performance`) for what each platform claims. Big gaps between GA4 and platform numbers usually mean tracking loss, not attribution magic: see **conversion-tracking**.
 
 ## 2. Set up Enhanced Conversions and CAPI
 
@@ -34,7 +34,7 @@ Required for EEA traffic since March 2024. Two choices:
 - **Basic:** tags do not fire without consent. Simple, but every unconsented user is invisible.
 - **Advanced (recommended):** cookieless pings fire even when consent is denied and Google models the missing conversions, recovering roughly half to two-thirds of them.
 
-Set default consent state to denied before the CMP loads, update on user choice, and gate the four ad parameters (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`). Verify consent signals in Google Ads diagnostics and GA4 admin after deploying.
+Recommend default consent state denied before the CMP loads, updating on user choice, and gating the four ad parameters (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`). Verify consent signals in Google Ads diagnostics and GA4 admin after the owner deploys the change.
 
 ## 5. Know your match rates
 
@@ -45,9 +45,9 @@ Uploaded lists only work as well as they match. Rough expectations: hashed email
 Collected data earns its keep in audiences:
 
 - Review available lists with `list_audiences`; the account owner handles synchronization and suppression updates in the platform UI.
-- Define a seed from the best customers and hand off its construction to the platform UI; see **audience**.
-- Always maintain suppression lists — existing customers and recent converters excluded from acquisition. Refresh at least weekly.
-- Pass conversion value where you have it so value-based bidding has something to optimize toward (see **bid-optimization**).
+- Define a seed from the best customers and hand off its construction to the platform UI; see **audience-expansion-strategy**.
+- Always maintain suppression lists: existing customers and recent converters excluded from acquisition. Refresh at least weekly.
+- Pass conversion value where you have it so value-based bidding has something to optimize toward.
 
 ## 7. Verify the pipeline end to end
 

@@ -10,10 +10,9 @@ This plugin connects to Synter’s hosted advertising service over OAuth. Use **
 Main workflows:
 
 - **report** and **attribution**: review performance and reconcile measurement.
-- **media-plan**, **launch**, and **replicate**: prepare campaign plans and execute approved changes.
-- **audience**: inspect existing audiences and plan targeting.
-- **ad-copy-generation**: write text ads for the verified advertiser.
-- **optimize**: review budget opportunities and apply approved changes.
+- **media-plan** and **platform-benchmarks**: build a channel-mix and budget plan for your review; the account owner applies it in the platform.
+- **audience-expansion-strategy**: inspect existing audiences and plan targeting.
+- **dayparting**, **negative-keywords**, and **utm-builder**: analysis and recommendations the account owner applies in the platform.
 
 The README lists every bundled skill and agent. The supported tool directory is `tools/directory-tools.json`. Use only tools available in that directory and the live server schema; report unavailable capabilities plainly.
 

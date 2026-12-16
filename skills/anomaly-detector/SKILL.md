@@ -5,7 +5,7 @@ description: Catch spend spikes, CTR or conversion-rate drops, budget runaway, a
 
 # Anomaly Detector
 
-Find the sudden change before it burns a budget. Reads do not require approval; setting alerts or pausing is a change and waits for approval.
+Find the sudden change before it burns a budget. Reads do not require approval; alerts and pauses are changes for the account owner to make in the platform.
 
 Confirm the account: `list_connected_accounts`.
 
@@ -27,10 +27,10 @@ Rule out the mundane first: a tracking outage reads as a conversion cliff; a new
 ## 4. Act
 
 - Recommend alert thresholds for the user to configure in the platform UI. Do not claim alerts were installed.
-- For a confirmed problem, recommend the fix (pause, budget cut, creative swap) and take it through the relevant skill on approval. Do not pause on one noisy data point; see **pre-pause-analysis**.
+- For a confirmed problem, recommend the fix (pause, budget cut, creative swap) and hand it to the account owner. Do not recommend a pause on one noisy data point; confirm the move across a stable window first.
 
 ## Rules
 
 - Distinguish signal from noise; every flag names the window and the magnitude.
 - Rule out tracking, launches, and seasonality before calling a metric broken.
-- Report anomalies ranked by budget impact, with the recommended action and who approves it.
+- Report anomalies ranked by budget impact, with the recommended action and who applies it.

@@ -16,6 +16,12 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run content validation
+        run: python3 scripts/validate.py
+
       - name: Run manifest validation
         run: node scripts/validate-manifests.js
       - name: Check Cursor readonly listing
