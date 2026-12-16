@@ -5,6 +5,8 @@
 ### Changed
 - `mcp.json` (portable and OpenAI build) and `.cursor-mcp.json` now point at the read-only `https://mcp.synterai.com/mcp/directory` profile, matching `.mcp.json`. Validators, README, SECURITY, and the reviewed package hashes are updated to match.
 - Removed the remaining write/send skills (`outbound`, `outbound-research`, `outbound-replies`). They were never part of the read-only listings; they are no longer published in this repository.
+- Platform-count copy now says "30+ ad platforms" everywhere (manifests, README, community submission, and package mirrors).
+- The SDK runner (`sdk/synter-agent.mjs`) is read-only with no way to enable writes: the write override option was removed, and the runner blocks anything that mutates an account or runs local writes or shell.
 
 ## [1.3.4] - 2026-12-03
 
@@ -159,4 +161,4 @@ Initial release. The AI Agent Operator for Ads, packaged for Claude Code / Claud
 - **Hook**: SessionStart primer enforcing the money-safety rules and brand voice.
 - **Output style**: `synter` agent voice.
 - **Context**: bundled brand-voice and safety rules referenced by skills and agents.
-- **SDK runner** (`sdk/synter-agent.mjs`): headless [`@anthropic-ai/claude-agent-sdk`](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk) harness that loads the plugin and runs the operator unattended. Read-only by default (spend/mutation auto-denied via `canUseTool`); `--allow-writes` to lift. Verified: SDK loads all 23 skills + 6 agents.
+- **SDK runner** (`sdk/synter-agent.mjs`): headless [`@anthropic-ai/claude-agent-sdk`](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk) harness that loads the plugin and runs the operator unattended. Read-only (spend/mutation auto-denied via `canUseTool`). Verified: SDK loads all 23 skills + 6 agents.

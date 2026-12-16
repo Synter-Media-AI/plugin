@@ -302,6 +302,18 @@ def check_text_hygiene(files, errors):
                 errors.append(name + ': contains removed write-skill reference "' + banned + '"')
 
 
+def check_no_write_override(files, errors):
+    """The SDK runner is read-only with no override; the flag must not reappear."""
+    flag = 'allow' + '-writes'
+    camel = 'allow' + 'Writes'
+    for name, text in files:
+        if name == 'CHANGELOG.md':
+            continue
+        lowered = text.lower()
+        if flag in lowered or camel in text or flag.replace('-', '_') in lowered:
+            errors.append(name + ': references the removed SDK write-override flag')
+
+
 def main():
     files = tracked_files()
     errors = []
@@ -311,12 +323,13 @@ def main():
     check_manifests(parsed, errors)
     check_links(files, parsed, errors)
     check_text_hygiene(files, errors)
+    check_no_write_override(files, errors)
     if errors:
         print('Content validation failed with ' + str(len(errors)) + ' error(s):')
         for error in errors:
             print('  - ' + error)
         sys.exit(1)
-    print('Content validation passed: frontmatter, JSON, MCP configs, manifests, text hygiene, and relative links.')
+    print('Content validation passed: frontmatter, JSON, MCP configs, manifests, text hygiene, relative links, and no write-override flag.')
     if not HAS_YAML:
         print('Note: PyYAML not installed; frontmatter checked with the fallback parser. CI installs PyYAML.')
 
