@@ -150,7 +150,7 @@ and [Claude manifest reference](https://code.claude.com/docs/en/plugins-referenc
 This Marketplace build is free and read-only:
 
 - MCP URL (all clients): `https://mcp.synterai.com/mcp/directory` (the read-only profile on the canonical production OAuth host; unauthenticated calls return `401` with `WWW-Authenticate` and protected-resource metadata at `/.well-known/oauth-protected-resource/mcp/directory`).
-- Tool surface for this listing: `tools/readonly-tools.json` (26 read/observe tools). Write, launch, and spend tools are out of scope here.
+- Tool surface for this listing: `tools/readonly-tools.json` (80 read-only tools). Write, launch, and spend tools are out of scope here.
 - Enforcement: plugin allowlist + CI guard + Cursor rule. Server tools remain classified with `@readonly_tool` / OAuth `tools:read`. The server-side read-only profile at `/mcp/directory` serves only read tools.
 - Claude directory bundle (`packages/claude-directory`, marketplace source) is a slim free read-only skill/agent set with `privacyPolicyUrl` `https://synterai.com/privacy` and connector `https://mcp.synterai.com/mcp/directory`. The Claude connector already in review points at the same hosted Synter MCP service.
 
