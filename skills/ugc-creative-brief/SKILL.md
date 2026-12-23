@@ -5,6 +5,8 @@ description: Write creator briefs with verified brand context, hooks, shot lists
 
 # Write a creator brief
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Confirm the advertiser, product, audience, platform, objective, offer, and approved claims. Read [brand and safety guidance](../../context/brand-and-safety.md). Use `list_connected_accounts` and `list_creative_assets` when connected workspace evidence is needed. Do not invent testimonials or portray an actor's script as a real customer's experience.
 
 Write one clear concept per video: opening line, problem or use case, product demonstration, supporting proof, and exact CTA. Include a shot list with duration, framing, visual action, spoken line, caption text, and asset references. Match deliverable sizes and lengths to current placement requirements verified through available official documentation; do not present a remembered specification as current evidence.

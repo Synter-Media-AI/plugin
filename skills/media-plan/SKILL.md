@@ -5,6 +5,8 @@ description: "Build a full media plan: objective, channel mix, budget split, pro
 
 # Media Plan Builder
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Turn a goal and a budget into a defensible plan across platforms, with the math shown, before anything is built. Planning only; this read-only surface does not build or spend. Hand the plan to the account owner to apply in the platform.
 
 Confirm what is available first: `list_connected_accounts`.

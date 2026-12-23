@@ -5,6 +5,8 @@ description: Build consistent, correctly structured UTM parameters for ad URLs s
 
 # UTM Builder
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Clean UTMs are why analytics can tell platforms apart. Inconsistent tags turn reports into guesswork. This is a build-the-links task; it does not spend money.
 
 ## The five parameters

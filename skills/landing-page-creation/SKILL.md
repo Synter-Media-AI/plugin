@@ -5,6 +5,8 @@ description: Prepare landing-page copy and an implementation brief using the adv
 
 # Prepare a landing page
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Confirm the workspace and advertiser using `list_connected_accounts` and the user's verified context. Read [brand and safety guidance](../../context/brand-and-safety.md). Use `list_creative_assets` to identify approved original assets. Establish the audience, offer, evidence, and intended conversion before drafting.
 
 Use the user's real form, calendar, or checkout destination. Never invent a destination or assume the advertiser uses Synter's own website. For Synter itself, use the verified canonical domain https://synterai.com. Identify the existing analytics and attribution requirements without claiming that a proposed form or tracking event is already installed.

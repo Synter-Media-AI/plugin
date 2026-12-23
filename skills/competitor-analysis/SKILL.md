@@ -5,6 +5,8 @@ description: "Research competitors' advertising: the creative they run, their an
 
 # Competitor Analysis
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 See what competitors run so you can position against it, not copy it. Reads and research only; this does not spend money.
 
 ## 1. Find what they run

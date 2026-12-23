@@ -5,6 +5,8 @@ description: Catch spend spikes, CTR or conversion-rate drops, budget runaway, a
 
 # Anomaly Detector
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Find the sudden change before it burns a budget. Reads do not require approval; alerts and pauses are changes for the account owner to make in the platform.
 
 Confirm the account: `list_connected_accounts`.

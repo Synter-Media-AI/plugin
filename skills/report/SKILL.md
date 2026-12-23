@@ -5,6 +5,8 @@ description: "Build a cross-channel performance report: spend, conversions, CPA/
 
 # Cross-Channel Report
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Pull every connected platform the tools support, reconcile, and tell the story straight.
 
 ## 1. Gather
@@ -32,7 +34,7 @@ Deliver a copyable narrative and tables in the conversation. Exporting documents
 
 ## House rules
 
-- Always validate connected Account IDs (`get_connection_status`) first. Explicitly state the **Platform**, **Account Name**, and **Account ID** (e.g. `Google Ads: Acme Corp (ID: 123-456-7890)`) in all reports.
+- With live data, validate connected Account IDs (`get_connection_status`) first and explicitly state the **Platform**, **Account Name**, and **Account ID** (e.g. `Google Ads: Acme Corp (ID: 123-456-7890)`) in all reports. With an export or the sample account, name the source instead (for example `Source: Google Ads CSV export, last 7 days` or `SAMPLE DATA: Northwind Outdoor`).
 - Numbers must be real and reconciled. Flag gaps; don't paper over them.
 - Distinguish "platform says" from "analytics confirms."
 - Reporting is read-only: no approval needed to pull and write a report. Acting on it is a separate step the account owner takes in the platform.

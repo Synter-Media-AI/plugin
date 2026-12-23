@@ -5,7 +5,7 @@ description: Explain the bundled skills, supported MCP tools, OAuth setup, and s
 
 # Synter help
 
-This plugin connects to Synter's hosted advertising service over OAuth. Use **quickstart** to sign in and **connect** to verify accounts.
+This plugin connects to Synter's hosted advertising service over OAuth for live data. No account is needed to start: use **try** to analyze a pasted export or explore the labeled sample account. Use **quickstart** to pick a starting point, and **connect** to sign in and verify accounts for live data.
 
 Use **report** and **attribution** to review performance, **media-plan** to review campaign plans, and **audience-expansion-strategy** to inspect targeting. Read [brand and safety guidance](../../context/brand-and-safety.md) before using account data.
 
