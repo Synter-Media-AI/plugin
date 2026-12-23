@@ -4,7 +4,7 @@ Prepared: 2026-11-17
 
 This is the reviewer-ready copy for the public Synter plugin repository.
 The Claude Directory package lives at `packages/claude-directory`. It is a
-free, read-only listing: 80 hosted MCP tools, 27 skills, and 3 agent
+free, read-only listing: 80 hosted MCP tools, 28 skills, and 3 agent
 instructions, with browser OAuth sign-in to Synter's `/mcp/directory`
 endpoint. Do not merge or publish this listing until the matching
 `/mcp/directory` profile is live in production (synter-media #14019).

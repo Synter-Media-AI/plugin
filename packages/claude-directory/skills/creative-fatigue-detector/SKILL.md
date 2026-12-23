@@ -5,6 +5,8 @@ description: "Diagnose creative fatigue; refresh cadence; when to swap/rotate ad
 
 # Creative Fatigue Detection & Refresh Cadence
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Use these typical starting thresholds; prefer the account's own history to decide when to refresh creatives BEFORE performance collapses. Most teams refresh too late: the goal is to act on early warnings, not wait for CPA to blow up.
 
 ## Early Warning Signals (act on these BEFORE CPA spikes)

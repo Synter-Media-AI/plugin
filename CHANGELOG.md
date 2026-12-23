@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+- `try` skill: use Synter with no account or sign-in. It analyzes a pasted or attached ad platform export, or a labeled synthetic sample account (Northwind Outdoor), and never calls Synter's servers in that mode.
+
 ### Changed
+- `quickstart` now offers three starting points (paste an export, explore the sample, or sign in for live data) and continues without stopping when sign-in is unavailable. Every account-reading skill and agent, the Claude session primer, and the Cursor rule now fall back to the `try` data ladder instead of requiring sign-in. Listing copy no longer says an account is required to start.
 - `mcp.json` (portable and OpenAI build) and `.cursor-mcp.json` now point at the read-only `https://mcp.synterai.com/mcp/directory` profile, matching `.mcp.json`. Validators, README, SECURITY, and the reviewed package hashes are updated to match.
 - Removed the remaining write/send skills (`outbound`, `outbound-research`, `outbound-replies`). They were never part of the read-only listings; they are no longer published in this repository.
 - Platform-count copy now says "30+ ad platforms" everywhere (manifests, README, community submission, and package mirrors).

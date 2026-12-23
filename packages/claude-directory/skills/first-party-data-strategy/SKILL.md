@@ -5,6 +5,8 @@ description: "Build a post-cookie first-party data strategy: Enhanced Conversion
 
 # First-Party Data Strategy
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Third-party cookies are gone; the accounts that keep measuring are the ones that collect, consent, and send their own data. Build that pipeline in order: audit, capture, consent, then plan how to use it.
 
 Confirm the workspace with `list_connected_accounts` and `get_connection_status`; read `get_pixel_health` for the available tracking diagnostics.

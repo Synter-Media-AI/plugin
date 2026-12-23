@@ -5,6 +5,8 @@ description: Measure which platforms and touches actually drive conversions acro
 
 # Attribution
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Every platform claims the conversion. Attribution is how you see the truth across them and spend where it actually works. Reads only; this is measurement, not a spend change.
 
 Confirm the account: `list_connected_accounts`.

@@ -5,6 +5,8 @@ description: Analyze hour-of-day and day-of-week performance and set ad schedule
 
 # Dayparting and Ad Scheduling
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Spend when the account converts, not evenly around the clock. Reads do not require approval; schedule and modifier changes affect delivery, so they belong to the account owner in the platform UI.
 
 Confirm the account: `list_connected_accounts`.

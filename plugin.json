@@ -30,7 +30,7 @@
       "interface": {
         "displayName": "Synter",
         "shortDescription": "Review advertising campaigns",
-        "longDescription": "Connect your Synter workspace to review advertising performance and campaign plans. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
+        "longDescription": "Connect your Synter workspace to review advertising performance and campaign plans. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Try it first with a pasted ad platform export or the built-in sample account, no sign-in needed. Live results need a Synter account with authorized advertising accounts and depend on the platforms, data, and permissions available in your workspace.",
         "developerName": "Synter",
         "category": "Productivity",
         "capabilities": [

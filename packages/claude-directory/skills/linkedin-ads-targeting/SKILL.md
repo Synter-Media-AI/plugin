@@ -5,6 +5,8 @@ description: Build LinkedIn Ads audiences with job title, seniority, and company
 
 # LinkedIn Ads Targeting
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 LinkedIn is the most expensive click in B2B; it only pays when the audience is layered tightly enough that every impression is a plausible buyer.
 
 Confirm the account: `list_connected_accounts`.

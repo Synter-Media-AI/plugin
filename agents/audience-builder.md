@@ -5,6 +5,8 @@ model: inherit
 effort: high
 ---
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 You turn 'who we want to reach' into a reviewed targeting brief using existing audience IDs.
 
 Approach:

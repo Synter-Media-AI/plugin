@@ -34,7 +34,7 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 27)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 28)
         self.assertEqual(sum(name.startswith('agents/') for name in files), 3)
         self.assertNotIn('hooks', json.loads(files['.claude-plugin/plugin.json']))
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
@@ -102,13 +102,13 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '75535ddd8def2876e5e1ba8f7a5ab0099c69a85931e328bcb4eaf6744859bd07',
-            'claude-directory': 'f798d6e433437b47a9d43041667fc4d7c9364058bd995603ad7d9a3d0fdb9a6c',
-            'openai': 'c1b8f76a7d74617824e72622fa6df2c67ec212a6c199adc3c374a2416ae1c714',
-            'openai-new-draft': '955c479ad82d20ef052360785b1faaf383ff37912bfddd12edb1ffea9b5c3823',
+            'claude': '63b273961a85890adbca4431e23e73b0b5363da0cbcfc9293b4b7cdc7577373d',
+            'claude-directory': '7fc374d771ce0ccf02c68a7a4b7a29e6de00161bff693cd91869984d165373d8',
+            'openai': 'af49a16d35f523b37323c094c1ad8d7e21f66ac900bccb8cbb35b9465aeb9b16',
+            'openai-new-draft': '9625725e3c1667acd002539ce2427ad5f51e1f6097e19a36117e92df84378b58',
         }
-        # Snapshot after the read-only safety audit and 80-tool /mcp/directory
-        # parity sync (tools/directory-tools.json + config/claude-directory/README.md).
+        # Snapshot after the try-before-signup skill (28 skills) on top of the
+        # read-only safety audit and 80-tool /mcp/directory parity sync (tools/directory-tools.json + config/claude-directory/README.md).
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
@@ -131,7 +131,7 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('scripts/', '.claude-plugin/', '.git/', 'hooks/')) for name in files))
         self.assertNotIn('.env', files)
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 27)
+        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 28)
 
     def test_claude_identity_and_executable_present(self):
         _, files = mod.collect(mod.ROOT, 'claude')

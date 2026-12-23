@@ -5,6 +5,8 @@ description: Ground channel-mix and budget-split decisions in typical CPM, CPC, 
 
 # Platform Benchmarks
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Set expectations and split budget using how each platform typically performs for an objective and audience. Use this to sanity-check numbers and inform a media plan, not as a promise; the account's own history beats any benchmark.
 
 ## Use the account's own data first

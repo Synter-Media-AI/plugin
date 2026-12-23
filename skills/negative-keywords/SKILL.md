@@ -5,6 +5,8 @@ description: Mine and manage negative keywords from search-term reports to stop 
 
 # Negative Keywords
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Negatives are how a Search campaign stops paying for the wrong clicks. They matter as much as the keywords themselves. Reads do not require approval; adding negatives is a change for the account owner to make in the platform.
 
 Confirm the account: `list_connected_accounts`.

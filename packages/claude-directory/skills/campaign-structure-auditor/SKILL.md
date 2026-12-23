@@ -5,6 +5,8 @@ description: "Audit a Google Ads account's structure: ad group focus, keyword du
 
 # Campaign Structure Auditor
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 Good structure is why an account is cheap to run and easy to read. This audit finds the structural drag before it costs money. Reads only; fixes are separate, approved changes.
 
 Confirm the account with `list_connected_accounts`, inspect structure with `audit_account_structure`, and use `pull_google_ads_performance` to prioritize findings by spend. Request a platform export for any keyword, negative, or match-type details not returned.

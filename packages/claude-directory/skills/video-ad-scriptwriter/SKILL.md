@@ -5,6 +5,8 @@ description: "Write platform-specific video ad scripts with second-by-second tim
 
 # Video Ad Scriptwriter
 
+> **No sign-in needed to start.** If Synter tools are not connected, follow the **try** skill: analyze the user's pasted export or the labeled sample account. Account checks and tool calls below apply once Synter is connected.
+
 A video ad is won or lost in the first 3 seconds; write the hook first, fit the format's clock exactly, and end on brand plus CTA.
 
 ## 1. Define the brief
