@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Synter's official plugin marketplace. The AI Agent Operator for Ads.",
-    "version": "1.3.5"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "synter",
       "source": ".",
       "logo": "assets/logo.png",
-      "description": "Free, read-only Synter paid media MCP plugin for Cursor, Claude, and Grok Build. Review Google Ads, Meta Ads, LinkedIn Ads, and 30+ ad platforms over OAuth with weekly ad reports, ROAS/CPA audits, and wasted-spend checks. No create, update, launch, or spend tools in this listing."
+      "description": "Free, read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor, Claude, and Grok Build. 50 skills, 12 commands, 8 agents, 120 read-only tools."
     }
   ]
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0] - 2026-12-23
+
+### Added
+- Official Synter dark brand icon at `.claude-plugin/icon.png` (and mirrored into `packages/claude-directory/.claude-plugin/icon.png` by `scripts/build-packages.py`) to clear Anthropic's Claude Directory icon location check without adding unsupported manifest keys.
+- Expanded the read-only `/mcp/directory` tool allowlist from 80 to 120 live read-only, zero-PII tools (synced with backend PR #17816), unlocking `get_paid_media_report`, `audit_campaign_waste`, `get_daily_spend`, `get_account_spend_summary`, `get_account_changelog`, `get_brand_guidelines`, `list_campaign_guardrails`, `list_autonomous_schedules`, Shopify sales/product/inventory reads, Microsoft Ads keywords/search terms, LinkedIn company engagement, TikTok/X/Amazon/Walmart/Instacart/Target Roundel/Criteo/Home Depot/Pinterest/Snap/Spotify/OpenAI/DV360/CM360/Trade Desk/FreeWheel/Vibe.co performance pulls, and coding-agent AEO readiness tools.
+- Twenty-three new read-only paid media skills (27 to 50 skills): `morning-audit`, `wasted-spend-audit`, `kill-or-scale`, `ecommerce-roas-audit`, `ctv-programmatic-report`, `abm-account-engagement`, `landing-page-cro-audit`, `search-console-ppc-gap`, `weekly-ad-review`, `budget-pacing-monitor`, `competitor-ad-spy`, `chatgpt-openai-ads-report`, `tiktok-creative-insights`, `amazon-retail-media-report`, `x-reddit-social-ads-report`, `agency-portfolio-sweep`, `cookie-consent-signal-loss`, `offline-conversion-audit`, `ads-drop-root-cause`, `channel-overlap-cannibalization`, `csv-screenshot-ad-audit`, `coding-agent-aeo-audit`, and `executive-slack-digest`.
+- Twelve instant read-only slash commands in `commands/` (mirrored into `packages/claude-directory/commands/`): `morning-audit`, `wasted-spend`, `pacing`, `performance-review`, `kill-or-scale`, `pixel-check`, `competitor-spy`, `media-plan`, `weekly-digest`, `roas`, `search-terms`, and `ads-drop`.
+- Five new read-only specialist agents (3 to 8 agents): `waste-auditor`, `tracking-sentinel`, `ai-search-publicist`, `portfolio-analyst`, and `blended-revenue-analyst`.
+
+### Changed
+- Bumped all plugin and marketplace manifests to `2.0.0` with high-intent PPC and marketing analytics search descriptions (`Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify`) and expanded discovery keywords while keeping official names (`Synter` / `Synter Ads`) and the strictly read-only `/mcp/directory` OAuth endpoint.
+- Updated `tools/directory-tools.json`, `tools/readonly-tools.json`, `tools/readonly-skills.json`, `tools/readonly-commands.json`, `tools/readonly-agents.json`, `config/claude-directory/*`, README files, help/quickstart skills, and package build/validation tests to enforce all 50 skills, 12 commands, 8 agents, 120 read-only tools, and `.claude-plugin/icon.png`.
+
 ## [Unreleased]
 
 ### Changed
