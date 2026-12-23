@@ -81,8 +81,8 @@ def collect(root, target):
         include('.claude-plugin/icon.png')
         manifest.pop('hooks', None)
         # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
-        # existing listing"), so the directory listing alone carries a distinct
-        # display name. The plugin name (its Claude Code ID) stays "synter".
+        # existing listing"). Keep the shared display name separate from the
+        # plugin name (its Claude Code ID), which stays "synter".
         manifest['displayName'] = DIRECTORY_DISPLAY_NAME
         # Keep only reviewed identity + privacy for directory scanners.
         privacy = manifest.get('privacyPolicyUrl') or 'https://synterai.com/privacy'

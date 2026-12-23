@@ -107,15 +107,26 @@ class PackageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mod.sync_claude_directory(root)
 
+    def test_marketplace_display_names(self):
+        cursor = json.loads((mod.ROOT / '.cursor-plugin/plugin.json').read_text())
+        self.assertEqual(cursor['displayName'], 'Synter Ads')
+        for target in ['claude', 'claude-directory', 'openai', 'openai-new-draft']:
+            with self.subTest(target=target):
+                _, files = mod.collect(mod.ROOT, target)
+                if target.startswith('openai'):
+                    listing = json.loads(files['plugin.json'])['extensions']['com.openai']['interface']
+                else:
+                    listing = json.loads(files['.claude-plugin/plugin.json'])
+                self.assertEqual(listing['displayName'], 'Synter Ads')
+
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '2ab87bf4cd0a74f9089d5fc2bf8e4e0cb5b868cdfba6d676b1a30685b1df589f',
+            'claude': '41290da70ee1b35d78dc497a7aa811c7a006a9e208354db4268c313fa0189c40',
             'claude-directory': 'ba0e5389f49e31ac933b52371d82492e6c1c7800cb85abc79598aee399c2c990',
-            'openai': '017d4f759c1ec9a93c2756d2e7d444ab5b03c7c8d14aaac960f89f4f28f2b271',
-            'openai-new-draft': 'ec17d67f6c68c2aada5656b21476dcf227f9ee59cd736a941db7eef7cb950d70',
+            'openai': '489c244a1b1575bcb2259097dc9e45398ec4c3ffce15711b9003d9fc1180eb3b',
+            'openai-new-draft': 'f30a072f8c49cc8351e9e2a69cdca8a6c010a33bbf3337b0474dc15eadcf82ef',
         }
-        # Snapshot after v2.0.0 Free Ad Reports upgrade: .claude-plugin/icon.png,
-        # 8 new read-only skills (35 total), 3 new specialist agents (6 total).
+        # v2.0.0 with Synter Ads as the display name across packages.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

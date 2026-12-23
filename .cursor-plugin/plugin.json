@@ -1,7 +1,7 @@
 {
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "synter",
-  "displayName": "Synter",
+  "displayName": "Synter Ads",
   "version": "2.0.0",
   "description": "Free, read-only Synter ad reports, wasted-spend audits, and ROAS analysis for Cursor, Claude, and Grok Build across 30+ ad platforms (Google Ads, Meta, LinkedIn, Reddit, TikTok, X, Microsoft, StackAdapt) over browser OAuth. 35 skills, 6 agents, zero create, update, launch, or spend tools.",
   "author": {

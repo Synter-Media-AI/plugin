@@ -45,7 +45,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Synter",
+        "displayName": "Synter Ads",
         "shortDescription": "Free ad reports & audits",
         "longDescription": "Connect your Synter workspace to run free ad reports, wasted-spend audits, and ROAS analysis across 30+ ad platforms with 35 bundled skills. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
         "developerName": "Synter",
