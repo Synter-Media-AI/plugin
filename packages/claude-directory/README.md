@@ -1,20 +1,29 @@
-# Synter
+# Synter Ads
 
-Synter helps you review advertising performance and campaign plans through its hosted MCP service. Start with the quickstart skill, sign in through the browser OAuth prompt, and verify the connected workspace and advertising account before using account data.
+Synter Ads is the official free, read-only advertising plugin for Claude (web, Desktop, Cowork, and Claude Code). Connect Google Ads, Meta, LinkedIn, Reddit, Microsoft Ads, TikTok, X, StackAdapt, GA4, and 30+ ad platforms over browser OAuth to run cross-channel reports, wasted-spend audits, and campaign plans without touching live budgets.
 
-This directory package includes 27 Markdown skills, 3 agent instructions, and static [brand and safety guidance](context/brand-and-safety.md). Its only service connection is the remote HTTPS MCP server declared in `.mcp.json` (`https://mcp.synterai.com/mcp/directory`). It contains no local lifecycle hooks, executable scripts, or SDK runner. Tool availability follows the bundled [tool directory](tools/directory-tools.json) (80 read-only tools) and the live server schema.
+## Try these first prompts
 
-This listing is read-only: account lookups and reports can run directly. It does not create, activate, pause, or change campaign budgets. Use the verified advertiser's brand and original assets; do not substitute Synter's branding for another advertiser.
+1. `/synter:quickstart` to sign in over browser OAuth and verify your connected workspace and ad accounts.
+2. `/synter:report last 7 days` for a cross-channel spend, click, conversion, and CPA summary.
+3. `/synter:campaign-structure-auditor` to spot wasted spend, budget leaks, and targeting gaps.
+4. No ad accounts connected yet? Share your website URL and ask Claude to run an instant public ad library, campaign opportunity, and AI visibility audit.
+
+## Package scope and safety
+
+This directory package includes 27 Markdown skills, 3 specialist agents, and static [brand and safety guidance](context/brand-and-safety.md). Its only service connection is the remote HTTPS MCP server declared in `.mcp.json` (`https://mcp.synterai.com/mcp/directory`). It contains no local lifecycle hooks, executable scripts, or SDK runner. Tool availability follows the bundled [tool directory](tools/directory-tools.json) (80 read-only tools) and the live server schema.
+
+This listing is strictly read-only: account lookups, audits, forecasts, and reports run directly. It does not create, activate, pause, or change campaign budgets. Use the verified advertiser's brand and original assets; do not substitute Synter's branding for another advertiser.
 
 ```mermaid
 flowchart LR
-  User["Your request and approval"] --> Claude["Claude with Synter instructions"]
+  User["Your prompt"] --> Claude["Claude with Synter Ads"]
   Claude --> MCP["Synter HTTPS MCP over OAuth"]
-  MCP --> Provider["Your connected advertising accounts"]
-  Provider --> Readback["Results and verification"]
+  MCP --> Provider["Your connected ad platforms"]
+  Provider --> Readback["Verified metrics and audits"]
   Readback --> Claude
 ```
 
 Tool arguments and account results pass through Synter's hosted service and the connected advertising provider. Never paste passwords, API keys, or access tokens into chat. Sample data must be identified as sample data; missing account access or unavailable metrics must be reported plainly. Read [Synter's privacy policy](https://synterai.com/privacy) for data handling and [terms](https://synterai.com/terms) for service conditions.
 
-For help, use the help skill or [contact Synter](https://synterai.com/contact). This folder is generated from reviewed repository sources and is intended for the Claude directory submission path `packages/claude-directory`. Directory approval and publication are separate from local package validation. The source is distributed under the included MIT license.
+For help, use the help skill or [contact Synter](https://synterai.com/contact). Full documentation and skill guide: https://synterai.com/claude-code. Distributed under the included MIT license.
