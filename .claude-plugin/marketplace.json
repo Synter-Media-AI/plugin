@@ -10,7 +10,7 @@
     {
       "name": "synter",
       "source": "./packages/claude-directory",
-      "description": "Free ad reports, wasted-spend audits, and ROAS analysis in Claude across 30+ ad platforms. 35 skills, 6 agents, and read-only OAuth MCP."
+      "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 50 skills, 12 commands, 8 agents, 120 read-only tools."
     }
   ]
 }

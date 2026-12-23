@@ -49,7 +49,7 @@ function listFiles(dir) {
   });
 }
 
-const EXPECTED_DIRECTORY_TOOL_COUNT = 80;
+const EXPECTED_DIRECTORY_TOOL_COUNT = 120;
 
 function readAllowlist(root) {
   const names = JSON.parse(fs.readFileSync(path.join(root, 'tools/directory-tools.json'), 'utf8'));

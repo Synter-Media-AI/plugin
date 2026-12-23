@@ -34,8 +34,10 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 35)
-        self.assertEqual(sum(name.startswith('agents/') for name in files), 6)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 50)
+        self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
+        self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
+        self.assertEqual(len(json.loads(files['tools/directory-tools.json'])), 120)
         self.assertNotIn('hooks', json.loads(files['.claude-plugin/plugin.json']))
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
         self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
@@ -91,7 +93,7 @@ class PackageTests(unittest.TestCase):
     def test_directory_generated_source_detects_drift_and_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for name in ['.claude-plugin', 'config', 'context', 'assets', 'tools', 'skills', 'agents', 'output-styles']:
+            for name in ['.claude-plugin', 'config', 'context', 'assets', 'tools', 'skills', 'agents', 'commands', 'output-styles']:
                 shutil.copytree(mod.ROOT / name, root / name)
             for name in ['LICENSE', '.mcp.json']:
                 shutil.copyfile(mod.ROOT / name, root / name)
@@ -109,13 +111,14 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '2ab87bf4cd0a74f9089d5fc2bf8e4e0cb5b868cdfba6d676b1a30685b1df589f',
-            'claude-directory': 'ba0e5389f49e31ac933b52371d82492e6c1c7800cb85abc79598aee399c2c990',
-            'openai': '017d4f759c1ec9a93c2756d2e7d444ab5b03c7c8d14aaac960f89f4f28f2b271',
-            'openai-new-draft': 'ec17d67f6c68c2aada5656b21476dcf227f9ee59cd736a941db7eef7cb950d70',
+            'claude': 'faa9573eb0a4226c9e0b2e2e6d86eda8cf1de2804202e44233d4734acbd29f6d',
+            'claude-directory': 'd17bd967aa656ee03d443ebbb1e7c667d5d14954bb5eea4312b0f642967b7f9b',
+            'openai': 'c0679c81d4d51259cb7582ed1c1c6929177e8bea64cc7000a84d71ff7ca098ef',
+            'openai-new-draft': '5328e194df20d709c7acd7412c86bb90fbf195b03907255b93914ef11c93edd0',
         }
-        # Snapshot after v2.0.0 Free Ad Reports upgrade: .claude-plugin/icon.png,
-        # 8 new read-only skills (35 total), 3 new specialist agents (6 total).
+        # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
+        # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,
+        # and high-intent search discovery manifests.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
@@ -138,12 +141,14 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('scripts/', '.claude-plugin/', '.git/', 'hooks/')) for name in files))
         self.assertNotIn('.env', files)
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 35)
+        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 50)
 
     def test_claude_identity_and_executable_present(self):
         _, files = mod.collect(mod.ROOT, 'claude')
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['name'], 'synter')
         self.assertEqual(files['.claude-plugin/icon.png'], (mod.ROOT / '.claude-plugin/icon.png').read_bytes())
+        self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
+        self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
         self.assertIn('scripts/session-context.sh', files)
         self.assertNotIn('plugin.json', files)
         self.assertNotIn('mcp.json', files)

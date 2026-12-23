@@ -4,7 +4,7 @@ Prepared: 2026-11-17
 
 This is the reviewer-ready copy for the public Synter plugin repository.
 The Claude Directory package lives at `packages/claude-directory`. It is a
-free, read-only listing: 80 hosted MCP tools, 35 skills, and 6 agent
+free, read-only listing: 120 hosted MCP tools, 50 skills, 12 commands, and 8 agent
 instructions, with browser OAuth sign-in to Synter's `/mcp/directory`
 endpoint. Do not merge or publish this listing until the matching
 `/mcp/directory` profile is live in production (synter-media #14019).
@@ -36,7 +36,7 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
-| Short description | Free ad reports, wasted-spend audits, and ROAS analysis in Claude across 30+ ad platforms. 35 skills, 6 agents, and read-only OAuth MCP. |
+| Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 50 skills, 12 commands, 8 agents, 120 read-only tools. |
 | Brand icon | `.claude-plugin/icon.png` (official 1024x1024 dark Synter mark) and `assets/logo.png` (transparent 1024x1024 Synter mark) |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
@@ -45,12 +45,15 @@ complementary catalogs. Do not treat connector review as plugin publication.
 
 Suggested long description:
 
-> Synter is a free, read-only plugin for reviewing advertising performance,
-> audiences, and campaign plans across 30+ ad platforms. It connects to
-> Synter's hosted MCP service over browser OAuth. Users sign in, verify the
-> connected workspace and advertising accounts, and use the 80-tool
-> `/mcp/directory` surface for lookups and reports. This listing does not
-> include tools that create, update, or change campaigns.
+> Synter is a free, read-only PPC and marketing analytics plugin for reviewing
+> advertising performance, wasted spend, ROAS, audiences, and campaign plans
+> across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads,
+> GA4, Shopify, and 30+ ad platforms. It connects to Synter's hosted MCP service
+> over browser OAuth. Users sign in, verify the connected workspace and
+> advertising accounts, and use the 120-tool `/mcp/directory` surface (with 50
+> skills, 12 instant slash commands, and 8 specialist agents) for lookups and
+> reports. This listing does not include tools that create, update, or change
+> campaigns.
 
 ## Canonical installation
 
@@ -99,7 +102,7 @@ Direct installation is not public-directory discovery.
   manifest and production Synter documentation.
 - [x] `node scripts/validate-manifests.js` passes.
 - [x] `node scripts/check-directory-tools.js` checks instruction files
-  against the 80-name `tools/directory-tools.json` allowlist.
+  against the 120-name `tools/directory-tools.json` allowlist.
 - [x] `node scripts/check-directory-tools.js --live` defaults to
   `/mcp/directory` and rejects unexpected tools or missing `title` /
   `readOnlyHint` / `destructiveHint` annotations.
@@ -124,7 +127,7 @@ Direct installation is not public-directory discovery.
 - The listing connects to `https://mcp.synterai.com/mcp/directory` with browser
   OAuth and no static credentials or headers. Users sign in through the OAuth
   prompt and verify the workspace before using account data.
-- The published tool surface is the 80-name read-only directory allowlist.
+- The published tool surface is the 120-name read-only directory allowlist.
   Tools that create, update, or change campaigns are not included.
 - Source, manifests, skills, agents, and output styles are inspectable in the
   public repository.
@@ -149,7 +152,7 @@ reported plainly. Sample data must be identified as sample data.
 | --- | --- |
 | Public source and license | Public GitHub repository; MIT `LICENSE` |
 | OAuth for authenticated remote MCP | Browser OAuth at `https://mcp.synterai.com/mcp/directory`; metadata, DCR, PKCE, and protected-tool `401` challenge |
-| Tool directory | 80 checked-in read-only tool names in `tools/directory-tools.json`; live annotations require a fresh authenticated review |
+| Tool directory | 120 checked-in read-only tool names in `tools/directory-tools.json`; live annotations require a fresh authenticated review |
 | Platform claim | Official copy is “30+ ad platforms” |
 | Privacy and support | `https://synterai.com/privacy`; `https://synterai.com/contact` |
 | Narrow, visible instructions | Human-readable skills and agents in this repository; no encoded or remotely loaded behavioral instructions |

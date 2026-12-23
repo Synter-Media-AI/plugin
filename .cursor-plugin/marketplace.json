@@ -13,7 +13,7 @@
       "name": "synter",
       "source": ".",
       "logo": "assets/logo.png",
-      "description": "Free, read-only Synter ad reports, wasted-spend audits, and ROAS analysis for Cursor, Claude, and Grok Build across 30+ ad platforms over browser OAuth. 35 skills, 6 agents, zero create, update, launch, or spend tools."
+      "description": "Free, read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor, Claude, and Grok Build. 50 skills, 12 commands, 8 agents, 120 read-only tools."
     }
   ]
 }

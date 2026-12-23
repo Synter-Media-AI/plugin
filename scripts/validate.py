@@ -122,9 +122,9 @@ def check_frontmatter(files, errors):
             targets.append(name)
         elif len(parts) == 5 and parts[0] == 'packages' and parts[2] == 'skills' and parts[4] == 'SKILL.md':
             targets.append(name)
-        elif len(parts) == 2 and parts[0] in ('agents', 'output-styles') and name.endswith('.md'):
+        elif len(parts) == 2 and parts[0] in ('agents', 'commands', 'output-styles') and name.endswith('.md'):
             targets.append(name)
-        elif len(parts) == 4 and parts[0] == 'packages' and parts[2] == 'agents' and name.endswith('.md'):
+        elif len(parts) == 4 and parts[0] == 'packages' and parts[2] in ('agents', 'commands') and name.endswith('.md'):
             targets.append(name)
         elif name.endswith('.mdc'):
             targets.append(name)

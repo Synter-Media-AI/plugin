@@ -1,6 +1,6 @@
 ---
 name: search-console-ppc-gap
-description: "Analyze paid vs organic search cannibalization and high-intent keyword gaps by combining Google Search Console with Google Ads GAQL and Microsoft Ads performance. Use when a user wants to cut redundant paid search spend, find SEO-to-PPC opportunities, or align search strategy."
+description: "Analyze paid vs organic search cannibalization and high-intent keyword gaps by combining Google Search Console with Google Ads GAQL and Microsoft Ads keywords and search terms. Use when a user wants to cut redundant paid search spend, find SEO-to-PPC opportunities, or align search strategy."
 ---
 
 # Search Console & PPC Gap Analysis
@@ -11,6 +11,8 @@ Align organic and paid search so you stop overpaying for queries you already win
 
 Call `list_connected_accounts` and confirm **Platform**, **Account Name**, and **Account ID** for Google Search Console, Google Ads, and Microsoft Ads.
 
+No account connected yet? Paste a Search Console queries CSV alongside a Google or Microsoft Ads search-terms export for an instant four-quadrant overlap audit (see **csv-screenshot-ad-audit**).
+
 List verified Search Console properties with `google_search_console_get_sites` and confirm the canonical domain before querying.
 
 ## 2. Pull matching organic and paid search data
@@ -18,8 +20,9 @@ List verified Search Console properties with `google_search_console_get_sites` a
 Use an aligned 28-day or 90-day date range across both sides:
 
 - **Organic search (Google Search Console):** Call `google_search_console_get_performance` for query-level clicks, impressions, CTR, and average position, plus `google_search_console_get_keyword_opportunities` for high-impression gaps and page-2 queries.
-- **Paid search (Google Ads and Microsoft Ads):** Call `pull_google_ads_performance`, `run_gaql_query` (following the tool schema for keyword and search-term spend, clicks, conversions, and impression share), and `pull_microsoft_ads_performance`. Use `audit_account_structure` to spot campaign overlap and `research_campaign_opportunity` for supplemental demand sizing.
-- **Conversion context:** Pull `ga4_get_report` (after `ga4_get_properties`) to compare organic vs paid conversion quality on shared landing pages.
+- **Google Ads paid search:** Call `get_paid_media_report`, `pull_google_ads_performance`, `run_gaql_query` (following the tool schema for keyword and search-term spend, clicks, conversions, and impression share), `audit_account_structure`, and `audit_campaign_waste`.
+- **Microsoft Ads paid search:** Call `pull_microsoft_ads_performance`, `microsoft_ads_get_keywords`, `microsoft_ads_get_keyword_performance`, and `microsoft_ads_get_search_terms` to compare Bing/Microsoft query efficiency against Google Search Console demand.
+- **Demand and conversion context:** Use `research_campaign_opportunity` for supplemental demand sizing and `ga4_get_report` (after `ga4_get_properties`) for organic vs paid conversion quality on shared landing pages.
 
 ## 3. Map every query into four quadrants
 
