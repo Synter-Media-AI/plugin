@@ -102,13 +102,13 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '75535ddd8def2876e5e1ba8f7a5ab0099c69a85931e328bcb4eaf6744859bd07',
-            'claude-directory': 'f798d6e433437b47a9d43041667fc4d7c9364058bd995603ad7d9a3d0fdb9a6c',
-            'openai': 'c1b8f76a7d74617824e72622fa6df2c67ec212a6c199adc3c374a2416ae1c714',
-            'openai-new-draft': '955c479ad82d20ef052360785b1faaf383ff37912bfddd12edb1ffea9b5c3823',
+            'claude': '73f720cf3459453e0b65e12f34ff46f02d4cccd25298a19c5dbe58fe362845d7',
+            'claude-directory': '29f20815ef43bc510f068fe75b737d30b65b1511f5e1c192ab71cfaa042e4dde',
+            'openai': 'd9b79ea7aaabeca85b5d272ffcd571e8ac208bfe8a09a9fb59d08a46c4c77ffd',
+            'openai-new-draft': '67c3194c27928c42584c21ad597e63379e825c52928d151dea3efd9856de70c2',
         }
-        # Snapshot after the read-only safety audit and 80-tool /mcp/directory
-        # parity sync (tools/directory-tools.json + config/claude-directory/README.md).
+        # Snapshot after v1.3.5 Claude Directory SEO keyword expansion, 0-connect
+        # quickstart audit path, and README refresh.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

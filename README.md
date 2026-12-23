@@ -2,78 +2,75 @@
   <img src="assets/logo.png" alt="Synter" width="128" height="128" />
 </p>
 
-# Synter plugin
+# Synter Ads Plugin (Official Claude Plugin Directory)
 
-This Grok Build listing is a **free, read-only** Synter plugin. It connects to Synter's hosted MCP over browser OAuth so you can review ad performance and account health across 30+ ad platforms. It does **not** create, update, launch, or spend. Paid write and launch tools live in the full Synter product: see https://synterai.com/pricing (no plan prices in this listing).
+**Free, read-only ad reporting, wasted-spend audits, and paid media skills across 30+ ad platforms over browser OAuth.**
 
-Synter is a paid media MCP for Google Ads, Meta Ads, LinkedIn Ads, and 30+ ad platforms. Ask Synter bots, a fleet of bots for every ad platform, for weekly ad reports, ROAS/CPA audits, and account health checks. Install steps for Grok Build are on the Grok Build Directory listing at https://grok-build.directory/plugins/synter.
+> **[Install Synter Ads Free in Claude (1-Click Official Directory)](https://claude.ai/plugins/id/8b373075-58a4-4e75-91ab-cc63b6a3cac2%40anthropic-plugin-directory)**
+>
+> Works across **Claude (web), Claude Desktop, Cowork, Claude Code, Cursor, ChatGPT/Codex, and Grok Build**.
+> **80 read-only MCP tools** · **27 paid media skills** · **3 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
 
-## Install and sign in
+Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, StackAdapt, DV360, The Trade Desk, GA4, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`). This plugin **never** creates, updates, launches, or spends budget. Live campaign writes and execution live in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing).
 
-### ChatGPT and Codex
+---
 
-The OpenAI package includes Synter skills and the hosted OAuth MCP connection.
-Its generated `mcp.json` declares OAuth with dynamic client registration under
-`mcpServers.synter.extensions.com.openai.auth`; discovery provides the endpoints.
-The portal displays these settings and does not provide an advanced OAuth editor.
-The existing-draft archive is `dist/synter-openai-plugin-1.2.1.zip`, for
-**Synter Ads MCP**. Its package identity remains
-`app-6a90dc5bbc3c819199b4f1e44028fcbf`. Uploading creates a draft; directory
-approval and publication are separate steps. This archive contains no lifecycle
-hooks or local executables.
+## Quickstart (60 seconds)
 
-The existing draft currently rejects replacement ZIPs with “Configure the existing
-MCP app before updating its plugin ZIP,” while its connection settings are
-unavailable. A valid archive does not resolve that portal state. Verify the saved
-MCP origin before updating: OpenAI does not allow an origin change between versions.
-`bash scripts/build-zip.sh --include-new-draft` also prepares
-`dist/synter-openai-new-draft-plugin-1.2.1.zip` with the canonical `synter` package
-name for a separately authorized new draft if the existing identity cannot be
-recovered. Building it does not upload, register, or publish anything.
+### 1. Claude (Web, Desktop, Cowork) - 1-Click Official Directory
 
-### Claude Desktop and Cowork
+Open the official listing and click **Add**:
 
-Build the archives with `bash scripts/build-zip.sh`, then use Claude Desktop's
-plugin upload to select `dist/synter-claude-plugin-1.2.1.zip`. The archive contains
-the `.claude-plugin` manifest, OAuth configuration, skills, agents, and static
-session primer. Start a new conversation after updating and complete browser
-OAuth when prompted. Uploading a ZIP does not enable automatic GitHub updates. You can also add
-`Synter-Media-AI/plugin` as a repository marketplace in **Customize → Plugins**
-and install `synter`. Direct installation does not establish public directory
-approval. The current GitHub release may be older than this source package.
+**https://claude.ai/plugins/id/8b373075-58a4-4e75-91ab-cc63b6a3cac2%40anthropic-plugin-directory**
 
+Start a new conversation and run `/synter:quickstart`. Complete Synter's browser OAuth prompt when Claude asks. Never paste API keys, credentials, or tokens into chat.
 
-### Claude Code
+### 2. Claude Code CLI
 
 ```text
 /plugin marketplace add Synter-Media-AI/plugin
 /plugin install synter@synter
 ```
 
-Start a new conversation and run `/synter:quickstart`. Complete Synter’s browser OAuth prompt when the client requests authorization. Never paste credentials, access tokens, or authorization codes into chat.
+Start a new session and run `/synter:quickstart`.
 
-### Cursor
+### 3. Try these first prompts
 
-Import `https://github.com/Synter-Media-AI/plugin` through your team’s plugin marketplace, or symlink this repository into `~/.cursor/plugins/local/synter` and reload Cursor. Complete the browser OAuth prompt for Synter, then run `/synter:quickstart`.
+- `/synter:report last 7 days` - Cross-channel spend, clicks, conversions, and CPA across all connected ad accounts
+- `/synter:campaign-structure-auditor` - Flag wasted spend, budget leaks, and targeting overlap
+- `/synter:pixel-capi-auditor` - Audit conversion tracking and server-side CAPI readiness
+- **No ad accounts connected yet?** Drop your website URL and ask Claude to run an instant public ad library, campaign opportunity, and AI visibility audit (`get_public_ad_library`, `research_campaign_opportunity`, `audit_llm_crawler_readiness`)
 
-Both plugin configurations use remote HTTP MCP with browser OAuth. They contain no static credentials, environment-variable secrets, or authentication headers:
+### 4. Cursor
+
+Import `https://github.com/Synter-Media-AI/plugin` through your team's plugin marketplace, or symlink this repository into `~/.cursor/plugins/local/synter` and reload Cursor. Complete the browser OAuth prompt for Synter, then run `/synter:quickstart`.
+
+### 5. ChatGPT, Codex, and Grok Build
+
+- **ChatGPT and Codex:** Uses the portable Agent Plugins manifest (`plugin.json` + `mcp.json`) with remote `streamable-http` OAuth DCR at `https://mcp.synterai.com/mcp/directory` (no lifecycle hooks or local executables). Build reproducible ZIP packages with `bash scripts/build-zip.sh`.
+- **Grok Build:** Install steps are also published on the Grok Build Directory listing at https://grok-build.directory/plugins/synter.
 
 | Client | Configuration | Hosted MCP URL |
 | --- | --- | --- |
-| Cursor | `.cursor-mcp.json`, referenced by `.cursor-plugin/plugin.json` | `https://mcp.synterai.com/mcp/directory` |
-| Claude | `.mcp.json` / `packages/claude-directory` | `https://mcp.synterai.com/mcp/directory` |
+| Claude (Official Directory) | `packages/claude-directory` (`.mcp.json`) | `https://mcp.synterai.com/mcp/directory` |
+| Claude Code CLI | `.claude-plugin/plugin.json` + `.mcp.json` | `https://mcp.synterai.com/mcp/directory` |
+| Cursor | `.cursor-plugin/plugin.json` + `.cursor-mcp.json` | `https://mcp.synterai.com/mcp/directory` |
+| Portable / OpenAI | `plugin.json` + `mcp.json` | `https://mcp.synterai.com/mcp/directory` |
 
-The portable base `mcp.json` uses the Agent Plugins schema and `streamable-http` transport, and points at the same read-only `/mcp/directory` profile as the other configurations. The OpenAI build adds its documented server authentication extension; the published portable 1.0.0 schema currently rejects that extension, so validate the base against that schema and the generated vendor settings against the documented contract separately. Claude and Cursor use their own HTTP configuration files. All generated packages connect to the canonical endpoint. Existing OpenAI connections on another origin require a new plugin or support-assisted recovery, not a blind endpoint replacement. For another remote MCP client, use its browser OAuth flow with the appropriate hosted URL. If sign-in fails, reconnect through the client’s settings or contact [support](https://synterai.com/contact).
+All configurations use remote HTTP MCP with browser OAuth and contain zero static credentials, environment-variable secrets, or auth headers. If sign-in fails, reconnect in your client settings or contact [support](https://synterai.com/contact).
+
+---
 
 ## What this plugin runs
 
-The plugin connects to the hosted Synter MCP server over OAuth. The advertising tools run on that server. Local Markdown skills, agents, and rules guide how the client uses them; the checked-in [read-only tool allowlist](tools/readonly-tools.json) is the Cursor listing surface; [directory-tools.json](tools/directory-tools.json) remains the broader curated catalog reference.
+The advertising tools run on Synter's hosted read-only MCP endpoint (`https://mcp.synterai.com/mcp/directory`). Local Markdown skills, agents, and rules guide how Claude and Cursor invoke those tools. The checked-in [read-only tool allowlist](tools/readonly-tools.json) and [directory tool catalog](tools/directory-tools.json) enumerate all 80 read-only tools.
 
-Claude also runs one `SessionStart` hook from [.claude-plugin/plugin.json](.claude-plugin/plugin.json). It invokes [scripts/session-context.sh](scripts/session-context.sh), a Bash script that uses `cat` to print static account-scope and approval guidance. It does not read credentials or make network requests. Cursor declares no hooks and uses [rules/synter-operator.mdc](rules/synter-operator.mdc).
+- **Official Claude Directory package (`packages/claude-directory`):** Hook-free, static Markdown skills and agents only, zero shell scripts or binaries, `privacyPolicyUrl: https://synterai.com/privacy`.
+- **Claude Code CLI package:** Adds one static `SessionStart` hook ([scripts/session-context.sh](scripts/session-context.sh)) that prints account-scope and money-safety rules via `cat` without reading credentials or making network calls.
+- **Cursor package:** Declares no hooks and uses [rules/synter-operator.mdc](rules/synter-operator.mdc).
+- **Optional local runner:** An optional [Node SDK runner](sdk/README.md) is included in the repository for development and excluded from distribution archives.
 
-There is no local MCP server or bundled compiled binary. The repository includes an optional [Node SDK runner](sdk/README.md), invoked manually, and development scripts for validation and packaging. Both distribution archives exclude the SDK, local configuration, and development scripts. Agent definitions may delegate work when the host client supports them.
-
-Bundled skills (invoke as `/synter:<name>`; free read-only set):
+### Bundled skills (27 skills, invoke as `/synter:<name>`)
 
 - [`ad-policy-compliance`](skills/ad-policy-compliance/SKILL.md) · [`anomaly-detector`](skills/anomaly-detector/SKILL.md) · [`attribution`](skills/attribution/SKILL.md) · [`audience-expansion-strategy`](skills/audience-expansion-strategy/SKILL.md)
 - [`campaign-structure-auditor`](skills/campaign-structure-auditor/SKILL.md) · [`competitor-analysis`](skills/competitor-analysis/SKILL.md) · [`connect`](skills/connect/SKILL.md) · [`conversion-tracking`](skills/conversion-tracking/SKILL.md)
@@ -83,74 +80,38 @@ Bundled skills (invoke as `/synter:<name>`; free read-only set):
 - [`platform-benchmarks`](skills/platform-benchmarks/SKILL.md) · [`quickstart`](skills/quickstart/SKILL.md) · [`report`](skills/report/SKILL.md) · [`roas-calculator`](skills/roas-calculator/SKILL.md)
 - [`ugc-creative-brief`](skills/ugc-creative-brief/SKILL.md) · [`utm-builder`](skills/utm-builder/SKILL.md) · [`video-ad-scriptwriter`](skills/video-ad-scriptwriter/SKILL.md)
 
-Bundled agents: [`audience-builder`](agents/audience-builder.md) · [`campaign-strategist`](agents/campaign-strategist.md) · [`performance-analyst`](agents/performance-analyst.md).
+### Bundled specialist agents (3 agents)
 
-[Privacy policy](https://synterai.com/privacy) · [Support](https://synterai.com/contact)
+[`audience-builder`](agents/audience-builder.md) · [`campaign-strategist`](agents/campaign-strategist.md) · [`performance-analyst`](agents/performance-analyst.md)
+
+[Plugin Guide](https://synterai.com/claude-code) · [MCP Docs](https://synterai.com/mcp) · [Privacy policy](https://synterai.com/privacy) · [Support](https://synterai.com/contact)
+
+---
 
 ## Campaign safety and scope
 
-This listing is **free and read-only**. Confirm the workspace, account name, and account ID before account reads. Use the advertiser’s verified brand and original assets.
+This listing is **free and read-only**. Confirm the workspace, account name, and account ID before account reads. Use the advertiser's verified brand and original assets.
 
-Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Unsupported operations, including writes, tag publishing, and audience synchronization, require Synter’s full product or a manual handoff to the platform UI.
+Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Live writes, tag publishing, and audience sync require Synter's full product or a manual handoff to the platform UI.
 
 Existing creative assets use `list_creative_assets`. The plugin reports missing capabilities and data rather than inventing tool names or results.
+
+---
 
 ## Develop and validate
 
 ```bash
+python3 scripts/build-packages.py --write-claude-directory
+python3 scripts/validate.py
 node scripts/validate-manifests.js
 node scripts/check-directory-tools.js
 node --test scripts/*.test.js
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
-npx -y @anthropic-ai/claude-code@2.1.263 plugin validate . --strict
 bash scripts/build-zip.sh
 ```
 
-The directory check scans every file under `skills/`, `commands/` (when present), `rules/`, and `agents/`, including prose, tables, and code fences. Spell out exact tool names; dynamic tool-name templates fail validation. Snake-case data fields are recognized separately, but calling them as functions still counts as a tool reference. For a tool name without underscores, use explicit `tool:name` or its MCP-qualified name.
+The directory check scans every file under `skills/`, `rules/`, and `agents/` so every referenced tool exists in `tools/directory-tools.json`. The build uses an explicit runtime file allowlist, rejects symlinks, verifies exact ZIP entry bytes, and writes SHA-256 sidecars to `dist/package-manifest.json`.
 
-The check runs offline in CI. To also compare the directory against live MCP `tools/list`, supply an OAuth access token through `SYNTER_MCP_TOKEN` in your environment and run the same script. It initializes an MCP session and follows paginated results. `--live` requires the token instead of silently running offline. `SYNTER_MCP_URL` optionally selects either hosted URL in the table; it defaults to the Cursor endpoint. The token is for this development check only and is never written to plugin configuration. Extra live tools do not expand the checked-in directory.
+Format references: [Claude manifest reference](https://code.claude.com/docs/en/plugins-reference), [OpenAI package guide](https://developers.openai.com/plugins/build/plugins), and [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
 
 [Terms](https://synterai.com/terms) · [MIT license](LICENSE)
-
-
-## Package verification and release
-
-The build uses an explicit runtime file allowlist and rejects symlinks. It reads
-back every ZIP entry and checks exact bytes, writes SHA-256 sidecars, and records
-source commit and dirty-worktree status in `dist/package-manifest.json`. The
-OpenAI archive uses the existing app identity from `config/openai-submission.json`;
-the Claude archive keeps the `synter` identity. Their manifests and transport
-formats are intentionally separate.
-
-```mermaid
-flowchart LR
-  A["Reviewed source"] --> B["Claude archive"]
-  A --> C["OpenAI archive"]
-  B --> D["Exact content verification"]
-  C --> D
-  D --> E["Portal upload and validation"]
-  E --> F["Directory review"]
-  F --> G["Approved publication"]
-  classDef step fill:#1e293b,stroke:#38bdf8,color:#fff;
-  class A,B,C,D,E,F,G step;
-```
-
-Current package checks do not prove a successful authenticated host install,
-provider tool execution, or public directory approval. OpenAI MCP submission
-also requires a reviewer-accessible demo recording, a working reviewer account,
-and successful domain and tool checks in the portal. The packaged test cases
-are review instructions, not claims that those live checks already passed.
-
-Format references: [OpenAI package guide](https://developers.openai.com/plugins/build/plugins),
-[OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission),
-and [Claude manifest reference](https://code.claude.com/docs/en/plugins-reference).
-
-## Free read-only Cursor listing
-
-This Marketplace build is free and read-only:
-
-- MCP URL (all clients): `https://mcp.synterai.com/mcp/directory` (the read-only profile on the canonical production OAuth host; unauthenticated calls return `401` with `WWW-Authenticate` and protected-resource metadata at `/.well-known/oauth-protected-resource/mcp/directory`).
-- Tool surface for this listing: `tools/readonly-tools.json` (80 read-only tools). Write, launch, and spend tools are out of scope here.
-- Enforcement: plugin allowlist + CI guard + Cursor rule. Server tools remain classified with `@readonly_tool` / OAuth `tools:read`. The server-side read-only profile at `/mcp/directory` serves only read tools.
-- Claude directory bundle (`packages/claude-directory`, marketplace source) is a slim free read-only skill/agent set with `privacyPolicyUrl` `https://synterai.com/privacy` and connector `https://mcp.synterai.com/mcp/directory`. The Claude connector already in review points at the same hosted Synter MCP service.
-
