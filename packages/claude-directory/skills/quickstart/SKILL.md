@@ -11,7 +11,7 @@ description: Sign in through OAuth, confirm the workspace, run a first ad report
    - **Zero-connect instant audit (20 seconds):** Ask for the user's website URL and run `get_public_ad_library` (active competitor and brand ads), `audit_llm_crawler_readiness` (AI search visibility), and `research_campaign_opportunity` (channel and keyword opportunities).
    - **Connect an ad account (1 click):** Call `get_connect_link` (or use the **connect** skill) for Google Ads, Meta, LinkedIn, Microsoft Ads, Reddit, TikTok, X, or StackAdapt.
 4. For connected GA4 accounts, use `ga4_get_properties`, then `ga4_get_report` with the selected property and requested period. Use the tool's returned schema for parameters.
-5. Offer a first live audit or report: **report** (last 7 or 30 days), **campaign-structure-auditor** (wasted spend and structure check), **pixel-capi-auditor**, **media-plan**, or **platform-benchmarks**. Do not claim access to accounts or data that the tools did not return.
+5. Offer a first live audit or report: **morning-audit** (60-second daily briefing), **wasted-spend-audit** (zero-conversion spend and search-term bleed), **kill-or-scale** (campaign decision matrix), **report** (last 7 or 30 days), **ecommerce-roas-audit**, **pixel-capi-auditor**, or **media-plan**. Do not claim access to accounts or data that the tools did not return.
 
 The plugin connects to the hosted Synter MCP server over OAuth. Both Cursor and Claude use https://mcp.synterai.com/mcp/directory, the read-only endpoint. Both require a client that supports remote MCP and browser OAuth.
 

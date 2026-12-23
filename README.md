@@ -4,12 +4,12 @@
 
 # Synter Ads Plugin (Official Claude Plugin Directory)
 
-**Free, read-only ad reporting, wasted-spend audits, and paid media skills across 30+ ad platforms over browser OAuth.**
+**Free, read-only ad reports, wasted-spend audits, and ROAS analysis across 30+ ad platforms over browser OAuth.**
 
 > **[Install Synter Ads Free in Claude (1-Click Official Directory)](https://claude.ai/plugins/id/8b373075-58a4-4e75-91ab-cc63b6a3cac2%40anthropic-plugin-directory)**
 >
 > Works across **Claude (web), Claude Desktop, Cowork, Claude Code, Cursor, ChatGPT/Codex, and Grok Build**.
-> **80 read-only MCP tools** · **27 paid media skills** · **3 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
+> **80 read-only MCP tools** · **35 paid media skills** · **6 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
 
 Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, StackAdapt, DV360, The Trade Desk, GA4, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`). This plugin **never** creates, updates, launches, or spends budget. Live campaign writes and execution live in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing).
 
@@ -36,9 +36,11 @@ Start a new session and run `/synter:quickstart`.
 
 ### 3. Try these first prompts
 
+- `/synter:morning-audit` - 60-second daily cross-channel briefing: pacing, ROAS, anomalies, and pixel health
+- `/synter:wasted-spend-audit` - Find zero-conversion spend, search-term leakage, and recoverable monthly savings
+- `/synter:kill-or-scale` - Statistical Kill, Fix, Hold, or Scale decision matrix across active campaigns
+- `/synter:ecommerce-roas-audit` - Reconcile Meta and Google ROAS against GA4 purchases, margin, and blended MER
 - `/synter:report last 7 days` - Cross-channel spend, clicks, conversions, and CPA across all connected ad accounts
-- `/synter:campaign-structure-auditor` - Flag wasted spend, budget leaks, and targeting overlap
-- `/synter:pixel-capi-auditor` - Audit conversion tracking and server-side CAPI readiness
 - **No ad accounts connected yet?** Drop your website URL and ask Claude to run an instant public ad library, campaign opportunity, and AI visibility audit (`get_public_ad_library`, `research_campaign_opportunity`, `audit_llm_crawler_readiness`)
 
 ### 4. Cursor
@@ -70,19 +72,21 @@ The advertising tools run on Synter's hosted read-only MCP endpoint (`https://mc
 - **Cursor package:** Declares no hooks and uses [rules/synter-operator.mdc](rules/synter-operator.mdc).
 - **Optional local runner:** An optional [Node SDK runner](sdk/README.md) is included in the repository for development and excluded from distribution archives.
 
-### Bundled skills (27 skills, invoke as `/synter:<name>`)
+### Bundled skills (35 skills, invoke as `/synter:<name>`)
 
-- [`ad-policy-compliance`](skills/ad-policy-compliance/SKILL.md) · [`anomaly-detector`](skills/anomaly-detector/SKILL.md) · [`attribution`](skills/attribution/SKILL.md) · [`audience-expansion-strategy`](skills/audience-expansion-strategy/SKILL.md)
-- [`campaign-structure-auditor`](skills/campaign-structure-auditor/SKILL.md) · [`competitor-analysis`](skills/competitor-analysis/SKILL.md) · [`connect`](skills/connect/SKILL.md) · [`conversion-tracking`](skills/conversion-tracking/SKILL.md)
-- [`creative-fatigue-detector`](skills/creative-fatigue-detector/SKILL.md) · [`dayparting`](skills/dayparting/SKILL.md) · [`executive-reporting`](skills/executive-reporting/SKILL.md) · [`first-party-data-strategy`](skills/first-party-data-strategy/SKILL.md)
-- [`geo-integrity-audit`](skills/geo-integrity-audit/SKILL.md) · [`help`](skills/help/SKILL.md) · [`landing-page-creation`](skills/landing-page-creation/SKILL.md) · [`linkedin-ads-targeting`](skills/linkedin-ads-targeting/SKILL.md)
-- [`llm-visibility-audit`](skills/llm-visibility-audit/SKILL.md) · [`media-plan`](skills/media-plan/SKILL.md) · [`negative-keywords`](skills/negative-keywords/SKILL.md) · [`pixel-capi-auditor`](skills/pixel-capi-auditor/SKILL.md)
-- [`platform-benchmarks`](skills/platform-benchmarks/SKILL.md) · [`quickstart`](skills/quickstart/SKILL.md) · [`report`](skills/report/SKILL.md) · [`roas-calculator`](skills/roas-calculator/SKILL.md)
-- [`ugc-creative-brief`](skills/ugc-creative-brief/SKILL.md) · [`utm-builder`](skills/utm-builder/SKILL.md) · [`video-ad-scriptwriter`](skills/video-ad-scriptwriter/SKILL.md)
+- [`abm-account-engagement`](skills/abm-account-engagement/SKILL.md) · [`ad-policy-compliance`](skills/ad-policy-compliance/SKILL.md) · [`anomaly-detector`](skills/anomaly-detector/SKILL.md) · [`attribution`](skills/attribution/SKILL.md)
+- [`audience-expansion-strategy`](skills/audience-expansion-strategy/SKILL.md) · [`campaign-structure-auditor`](skills/campaign-structure-auditor/SKILL.md) · [`competitor-analysis`](skills/competitor-analysis/SKILL.md) · [`connect`](skills/connect/SKILL.md)
+- [`conversion-tracking`](skills/conversion-tracking/SKILL.md) · [`creative-fatigue-detector`](skills/creative-fatigue-detector/SKILL.md) · [`ctv-programmatic-report`](skills/ctv-programmatic-report/SKILL.md) · [`dayparting`](skills/dayparting/SKILL.md)
+- [`ecommerce-roas-audit`](skills/ecommerce-roas-audit/SKILL.md) · [`executive-reporting`](skills/executive-reporting/SKILL.md) · [`first-party-data-strategy`](skills/first-party-data-strategy/SKILL.md) · [`geo-integrity-audit`](skills/geo-integrity-audit/SKILL.md)
+- [`help`](skills/help/SKILL.md) · [`kill-or-scale`](skills/kill-or-scale/SKILL.md) · [`landing-page-creation`](skills/landing-page-creation/SKILL.md) · [`landing-page-cro-audit`](skills/landing-page-cro-audit/SKILL.md)
+- [`linkedin-ads-targeting`](skills/linkedin-ads-targeting/SKILL.md) · [`llm-visibility-audit`](skills/llm-visibility-audit/SKILL.md) · [`media-plan`](skills/media-plan/SKILL.md) · [`morning-audit`](skills/morning-audit/SKILL.md)
+- [`negative-keywords`](skills/negative-keywords/SKILL.md) · [`pixel-capi-auditor`](skills/pixel-capi-auditor/SKILL.md) · [`platform-benchmarks`](skills/platform-benchmarks/SKILL.md) · [`quickstart`](skills/quickstart/SKILL.md)
+- [`report`](skills/report/SKILL.md) · [`roas-calculator`](skills/roas-calculator/SKILL.md) · [`search-console-ppc-gap`](skills/search-console-ppc-gap/SKILL.md) · [`ugc-creative-brief`](skills/ugc-creative-brief/SKILL.md)
+- [`utm-builder`](skills/utm-builder/SKILL.md) · [`video-ad-scriptwriter`](skills/video-ad-scriptwriter/SKILL.md) · [`wasted-spend-audit`](skills/wasted-spend-audit/SKILL.md)
 
-### Bundled specialist agents (3 agents)
+### Bundled specialist agents (6 agents)
 
-[`audience-builder`](agents/audience-builder.md) · [`campaign-strategist`](agents/campaign-strategist.md) · [`performance-analyst`](agents/performance-analyst.md)
+[`ai-search-publicist`](agents/ai-search-publicist.md) · [`audience-builder`](agents/audience-builder.md) · [`campaign-strategist`](agents/campaign-strategist.md) · [`performance-analyst`](agents/performance-analyst.md) · [`tracking-sentinel`](agents/tracking-sentinel.md) · [`waste-auditor`](agents/waste-auditor.md)
 
 [Plugin Guide](https://synterai.com/claude-code) · [MCP Docs](https://synterai.com/mcp) · [Privacy policy](https://synterai.com/privacy) · [Support](https://synterai.com/contact)
 

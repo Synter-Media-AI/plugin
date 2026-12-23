@@ -74,9 +74,11 @@ def collect(root, target):
                 include(rel)
     if target == 'claude':
         include('.claude-plugin/plugin.json')
+        include('.claude-plugin/icon.png')
         include('.mcp.json')
         include('scripts/session-context.sh')
     elif target == 'claude-directory':
+        include('.claude-plugin/icon.png')
         manifest.pop('hooks', None)
         # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
         # existing listing"), so the directory listing alone carries a distinct
@@ -123,8 +125,10 @@ def collect(root, target):
 
 def validate_claude_directory(files):
     """Reject local execution capabilities in the directory-specific payload."""
-    exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'README.md',
+    exact = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', '.mcp.json', 'LICENSE', 'README.md',
              'assets/logo.png', 'tools/directory-tools.json', 'context/brand-and-safety.md'}
+    if '.claude-plugin/icon.png' not in files or not files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Directory package must include a valid PNG at .claude-plugin/icon.png')
     for name, content in files.items():
         if name not in exact and not re.fullmatch(r'skills/[a-z0-9][a-z0-9_-]*/SKILL\.md|(?:agents|output-styles)/[a-z0-9][a-z0-9_-]*\.md', name):
             raise ValueError('Unapproved directory file: ' + name)

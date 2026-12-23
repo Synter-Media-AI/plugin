@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "synter",
-  "version": "1.3.5",
-  "description": "Plan and review advertising campaigns through Synter’s hosted MCP server over OAuth. Review performance and account health on connected ad platforms.",
+  "version": "2.0.0",
+  "description": "Free read-only ad reports, wasted-spend audits, and ROAS analysis across 30+ ad platforms over browser OAuth. 35 skills and read-only MCP.",
   "author": {
     "name": "Synter",
     "email": "joel@synterai.com",
@@ -46,8 +46,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Synter",
-        "shortDescription": "Review advertising campaigns",
-        "longDescription": "Connect your Synter workspace to review advertising performance and campaign plans. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
+        "shortDescription": "Free ad reports & audits",
+        "longDescription": "Connect your Synter workspace to run free ad reports, wasted-spend audits, and ROAS analysis across 30+ ad platforms with 35 bundled skills. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
         "developerName": "Synter",
         "category": "Productivity",
         "capabilities": [

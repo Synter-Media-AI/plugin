@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0] - 2026-12-23
+
+### Added
+- Official Synter dark brand icon at `.claude-plugin/icon.png` (and mirrored into `packages/claude-directory/.claude-plugin/icon.png` by `scripts/build-packages.py`) to clear Anthropic's Claude Directory icon location check without adding unsupported manifest keys.
+- Eight read-only paid media skills (27 to 35 skills): `morning-audit`, `wasted-spend-audit`, `kill-or-scale`, `ecommerce-roas-audit`, `ctv-programmatic-report`, `abm-account-engagement`, `landing-page-cro-audit`, and `search-console-ppc-gap`.
+- Three read-only specialist agents (3 to 6 agents): `waste-auditor`, `tracking-sentinel`, and `ai-search-publicist`.
+
+### Changed
+- Bumped all plugin and marketplace manifests to `2.0.0` with sharper free ad reporting, wasted-spend audit, and ROAS positioning while keeping official names (`Synter` / `Synter Ads`) and the strictly read-only `/mcp/directory` OAuth endpoint.
+- Updated `tools/readonly-skills.json`, `tools/readonly-agents.json`, `config/claude-directory/*`, README files, help skills, and build tests to cover all 35 skills, 6 agents, and `.claude-plugin/icon.png`.
+
 ## [Unreleased]
 
 ### Changed

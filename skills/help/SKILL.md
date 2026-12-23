@@ -9,7 +9,9 @@ This plugin connects to Synter’s hosted advertising service over OAuth. Use **
 
 Main workflows:
 
-- **report** and **attribution**: review performance and reconcile measurement.
+- **morning-audit**, **report**, and **attribution**: daily briefings, cross-channel performance, and measurement reconciliation.
+- **wasted-spend-audit**, **kill-or-scale**, and **ecommerce-roas-audit**: zero-conversion bleed detection, statistical campaign verdicts, and margin checks.
+- **ctv-programmatic-report**, **abm-account-engagement**, **landing-page-cro-audit**, and **search-console-ppc-gap**: specialized DSP, B2B ABM, CRO, and Search Console audits.
 - **media-plan** and **platform-benchmarks**: build a channel-mix and budget plan for your review; the account owner applies it in the platform.
 - **audience-expansion-strategy**: inspect existing audiences and plan targeting.
 - **dayparting**, **negative-keywords**, and **utm-builder**: analysis and recommendations the account owner applies in the platform.

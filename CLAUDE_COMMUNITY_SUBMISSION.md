@@ -4,7 +4,7 @@ Prepared: 2026-11-17
 
 This is the reviewer-ready copy for the public Synter plugin repository.
 The Claude Directory package lives at `packages/claude-directory`. It is a
-free, read-only listing: 80 hosted MCP tools, 27 skills, and 3 agent
+free, read-only listing: 80 hosted MCP tools, 35 skills, and 6 agent
 instructions, with browser OAuth sign-in to Synter's `/mcp/directory`
 endpoint. Do not merge or publish this listing until the matching
 `/mcp/directory` profile is live in production (synter-media #14019).
@@ -31,13 +31,13 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `1.3.4` |
+| Version | `2.0.0` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
-| Short description | Free, read-only Synter skills and MCP connector. Review performance, audiences, and plans across 30+ ad platforms over OAuth. |
-| Brand icon | `assets/logo.png`: canonical transparent 1024×1024 Synter mark |
+| Short description | Free ad reports, wasted-spend audits, and ROAS analysis in Claude across 30+ ad platforms. 35 skills, 6 agents, and read-only OAuth MCP. |
+| Brand icon | `.claude-plugin/icon.png` (official 1024x1024 dark Synter mark) and `assets/logo.png` (transparent 1024x1024 Synter mark) |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
 | Terms | `https://synterai.com/terms` |
@@ -86,11 +86,10 @@ Direct installation is not public-directory discovery.
 - [x] `.claude-plugin/plugin.json` names the plugin `synter` and points to the
   canonical public repository.
 - [x] Marketplace source for this listing is `packages/claude-directory`.
-- [x] `assets/logo.png` is the canonical transparent 1024×1024 Synter mark,
-  ready to supply if the authenticated directory form requests brand artwork.
-- [x] No unsupported `icon` or `logo` key was added to the Claude manifest;
-  Anthropic's current strict schema has no such field. The Cursor manifest's
-  supported `logo` field points to this asset.
+- [x] `.claude-plugin/icon.png` holds the canonical 1024x1024 dark Synter
+  brand icon (and `assets/logo.png` holds the transparent 1024x1024 mark)
+  without adding an unsupported `icon` key to `.claude-plugin/plugin.json`.
+  The Cursor manifest's supported `logo` field points to `assets/logo.png`.
 - [x] `packages/claude-directory/.mcp.json` uses
   `https://mcp.synterai.com/mcp/directory` and secure browser OAuth; it
   contains no static key, token, custom auth header, or credential prompt.
