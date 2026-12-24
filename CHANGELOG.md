@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0] - 2026-12-24
+
+### Changed
+- Bound all 53 full-funnel marketing playbooks to verified `/mcp/directory` Synter MCP read-only audit tools (`get_paid_media_report`, `audit_campaign_waste`, `get_llm_visibility_overview`, `google_search_console_get_keyword_opportunities`, `ga4_get_report`, `posthog_get_trends`, `get_public_ad_library`, `synter_signal_trait_search`, `get_crm_deals`, `shopify_get_sales_summary`, and more), replacing generic upstream personas with Synter MCP workflows and safety gates.
+- Updated `/synter:help` (`skills/help/SKILL.md`, `config/claude-directory/help.md`) and `CLAUDE_COMMUNITY_SUBMISSION.md` to reflect all 206 skills, 12 instant commands, 8 specialist agents, and 120 read-only tools.
+- Bumped all plugin and marketplace manifests (`.claude-plugin`, `.cursor-plugin`, `.tessl-plugin`, `plugin.json`) to `2.4.0`.
+
 ## [2.2.0] - 2026-12-24
 
 ### Added

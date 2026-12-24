@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "synter",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms. 206 skills, 120 read-only OAuth MCP tools.",
   "author": {
     "name": "Synter",

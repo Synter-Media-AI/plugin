@@ -111,10 +111,10 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '4565d9a3438d10b7ae95a61d9a40bebc79083eae4adde0707e54121b6796d658',
-            'claude-directory': 'f5940d7a139851d684037515613232c19ed24d2a8df4fd9daac729aec35f0b0b',
-            'openai': 'ac9eb8e5b851c90534799886456a4a5ba0568cd8ad935cbce44e6fef00a2f6f6',
-            'openai-new-draft': '455f8af3473cf72389190a12f77ec4f69e73d9f184aac3fcd00591424ae3d37e',
+            'claude': 'ee7f12696127706570ad501ee0a58657bee377680c1c5f4c1e3f7b641638de4a',
+            'claude-directory': '1fa9716ede87332247202b9e745a3a5ab0013ae00c1105f47c7faa8c483c1f67',
+            'openai': 'f8eb41eb7b50fc262f64179f230a3d8fe5eb1868d9eed765dd431b1a5d0238dc',
+            'openai-new-draft': 'd48a581fcfa7e1372b0343853e5f7cbc86e2d5540b84e45d06026e9d98e06871',
         }
         # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
         # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,

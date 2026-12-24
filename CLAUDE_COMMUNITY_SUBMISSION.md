@@ -31,7 +31,7 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `2.3.0` |
+| Version | `2.4.0` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
@@ -50,7 +50,7 @@ Suggested long description:
 > across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads,
 > GA4, Shopify, and 30+ ad platforms. It connects to Synter's hosted MCP service
 > over browser OAuth. Users sign in, verify the connected workspace and
-> advertising accounts, and use the 120-tool `/mcp/directory` surface (with 50
+> advertising accounts, and use the 120-tool `/mcp/directory` surface (with 206
 > skills, 12 instant slash commands, and 8 specialist agents) for lookups and
 > reports. This listing does not include tools that create, update, or change
 > campaigns.
