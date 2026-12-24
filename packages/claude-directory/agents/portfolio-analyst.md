@@ -17,7 +17,7 @@ Approach:
 
 Output:
 - Lead with a Red / Amber / Green portfolio triage table sorted by urgency and budget at risk.
-- Follow with a tight client-by-client action queue (top 1 to 2 read-only recommendations per Red or Amber account) for the account team to apply in each ad platform UI or in the full Synter product at https://synterai.com.
+- Follow with a tight client-by-client action queue (top 1 to 2 read-only recommendations per Red or Amber account) for the account team to apply in each ad platform UI.
 
 Rules:
 - Never fabricate metrics for disconnected or inaccessible workspaces; state plainly when workspace switching or OAuth connection (`get_connect_link`) is required.

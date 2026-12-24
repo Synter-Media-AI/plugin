@@ -5,7 +5,7 @@ description: "Detect branded search vs organic cannibalization, Performance Max 
 
 # Channel Overlap & Cannibalization Audit
 
-Expose where ad channels steal credit from organic search or from each other so scaling spend actually drives incremental growth instead of recycled conversions. Reads only; negative keywords, brand exclusions, and budget shifts happen in the ad platform UI or the full Synter product at https://synterai.com.
+Expose where ad channels steal credit from organic search or from each other so scaling spend actually drives incremental growth instead of recycled conversions. Reads only; negative keywords, brand exclusions, and budget shifts happen in the ad platform UI.
 
 ## 1. Confirm connected accounts and scope
 
@@ -37,7 +37,7 @@ Output:
 
 - **Double-counting summary:** Sum of Platform-Reported Conversions vs GA4/Store Ground Truth, Overlap Multiplier, and Channel Credit Breakdown (`get_attribution`).
 - **Specific overlap findings** with exact Account IDs, Campaign IDs, and spend exposed to cannibalization.
-- **Read-only test and separation steps:** Brand exclusion recommendations, PMax/Search split, retargeting caps, and controlled geo-holdout tests (`measure_incrementality`) for the owner to run in platform UIs or in the full Synter product at https://synterai.com.
+- **Read-only test and separation steps:** Brand exclusion recommendations, PMax/Search split, retargeting caps, and controlled geo-holdout tests (`measure_incrementality`) for the owner to run in platform UIs.
 
 ## Rules
 

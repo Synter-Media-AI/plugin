@@ -5,7 +5,7 @@ description: "Find zero-conversion spend, irrelevant search-term leakage, and st
 
 # Wasted Spend Audit
 
-Pinpoint every dollar burning without return across connected ad accounts so you can cut bleed before touching working campaigns. Reads only; pausing campaigns or adding negative keywords happens in the ad platform UI or the full Synter product at https://synterai.com.
+Pinpoint every dollar burning without return across connected ad accounts so you can cut bleed before touching working campaigns. Reads only; pausing campaigns or adding negative keywords happens in the ad platform UI.
 
 ## 1. Confirm accounts and rule out broken tracking
 
@@ -39,7 +39,7 @@ Output:
 
 - **Total recoverable waste:** Observed dollar amount over the audit window and projected monthly run rate.
 - **Ranked waste table:** Platform, Account Name, Account ID, Campaign or Search Term, Spend, Clicks, Conversions, Waste Category, and Recommended Fix.
-- **Hand-off checklist:** Exact negatives to add, campaigns to pause or cap, and structural fixes for the account owner to execute in the platform UI or in the full Synter product at https://synterai.com.
+- **Hand-off checklist:** Exact negatives to add, campaigns to pause or cap, and structural fixes for the account owner to execute in the platform UI.
 
 ## Rules
 

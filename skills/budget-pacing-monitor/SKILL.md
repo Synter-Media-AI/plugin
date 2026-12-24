@@ -5,7 +5,7 @@ description: "Track month-to-date and flight ad spend pacing against monthly bud
 
 # Budget Pacing Monitor
 
-Catch under-spending and over-pacing early enough in the month to steer smoothly instead of scrambling on the 28th. Reads only; daily budget edits and guardrail changes happen in the ad platform UI or the full Synter product at https://synterai.com.
+Catch under-spending and over-pacing early enough in the month to steer smoothly instead of scrambling on the 28th. Reads only; daily budget edits and guardrail changes happen in the ad platform UI.
 
 ## 1. Confirm accounts, budget targets, and period
 
@@ -40,7 +40,7 @@ Flag three failure patterns:
 
 ## 4. Deliver the pacing report
 
-Output a channel-by-channel pacing table (Platform, Account Name, Account ID, Target Budget, MTD Spend, Expected %, Actual %, Projected Month-End, Variance $, Required Daily Spend, Status) plus specific daily-budget adjustments for the owner to apply in the platform UI or in the full Synter product at https://synterai.com.
+Output a channel-by-channel pacing table (Platform, Account Name, Account ID, Target Budget, MTD Spend, Expected %, Actual %, Projected Month-End, Variance $, Required Daily Spend, Status) plus specific daily-budget adjustments for the owner to apply in the platform UI.
 
 ## Rules
 

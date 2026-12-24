@@ -5,7 +5,7 @@ description: "Report and compare paid social performance beyond Meta across X Ad
 
 # X, Reddit & Emerging Social Ads Report
 
-Measure and benchmark paid social channels beyond Meta (X, Reddit, Pinterest, Snapchat, and Spotify) on real verified outcomes rather than platform vanity clicks. Reads only; targeting, creative, and budget edits happen in each ad manager or the full Synter product at https://synterai.com.
+Measure and benchmark paid social channels beyond Meta (X, Reddit, Pinterest, Snapchat, and Spotify) on real verified outcomes rather than platform vanity clicks. Reads only; targeting, creative, and budget edits happen in each ad manager.
 
 ## 1. Confirm connected social accounts
 
@@ -36,7 +36,7 @@ Output:
 
 1. **Channel comparison table:** Platform, Account Name, Account ID, Spend, Impressions, Clicks, CTR, CPC, GA4 Sessions, Click-to-Session %, Platform Conversions, GA4 Conversions, and Verified CPA.
 2. **Keep, Fix, or Cut verdicts** per channel using minimum-data gates (see **kill-or-scale**).
-3. **Read-only next steps** for targeting, creative, or UTM cleanup (`utm-builder`) to apply in each ad platform UI or in the full Synter product at https://synterai.com.
+3. **Read-only next steps** for targeting, creative, or UTM cleanup (`utm-builder`) to apply in each ad platform UI.
 
 ## Rules
 

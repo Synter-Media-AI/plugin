@@ -5,7 +5,7 @@ description: "Run a Monday or scheduled weekly cross-channel ad review comparing
 
 # Weekly Ad Review
 
-Deliver a structured week-over-week marketing performance review built for Monday standups or Claude Scheduled Tasks. Reads only; budget shifts, pauses, and bid updates happen in the ad platform UI or the full Synter product at https://synterai.com.
+Deliver a structured week-over-week marketing performance review built for Monday standups or Claude Scheduled Tasks. Reads only; budget shifts, pauses, and bid updates happen in the ad platform UI.
 
 ## 1. Confirm workspace, accounts, and comparison window
 
@@ -31,7 +31,7 @@ Structure the review so an operator or exec can read it in two minutes:
 1. **Executive headline:** Blended spend, conversions, CPA, ROAS or MER, and exact WoW percentage delta.
 2. **Channel scorecard:** Platform, Account Name, Account ID, This Week Spend, WoW Delta, Conversions, CPA/ROAS, and Trend.
 3. **Top 3 winners and top 3 drags:** Specific campaigns driving gains or burning budget (`audit_campaign_waste`), citing whether an account edit (`get_account_changelog`) or tracking shift (`get_pixel_health`) explains the move.
-4. **Next week's 3 priorities:** Read-only recommendations (scale candidates via **kill-or-scale**, negative keywords via **wasted-spend-audit**, or creative refreshes) for the owner to apply in the platform UI or full Synter at https://synterai.com.
+4. **Next week's 3 priorities:** Read-only recommendations (scale candidates via **kill-or-scale**, negative keywords via **wasted-spend-audit**, or creative refreshes) for the owner to apply in the platform UI.
 
 ## Rules
 

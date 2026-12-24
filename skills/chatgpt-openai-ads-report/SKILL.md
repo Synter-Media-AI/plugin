@@ -5,7 +5,7 @@ description: "Report OpenAI and ChatGPT Ads performance alongside AI Ads Index b
 
 # ChatGPT & OpenAI Ads Report
 
-Combine OpenAI / ChatGPT Ads delivery with live AI search visibility and category benchmarks so you see both paid placement economics and organic LLM citations in one view. Reads only; launching or modifying campaigns happens in the ad platform UI or the full Synter product at https://synterai.com.
+Combine OpenAI / ChatGPT Ads delivery with live AI search visibility and category benchmarks so you see both paid placement economics and organic LLM citations in one view. Reads only; launching or modifying campaigns happens in the ad platform UI.
 
 ## 1. Confirm accounts and brand domain
 
@@ -36,7 +36,7 @@ Present:
 
 1. **OpenAI Ads scorecard:** Account ID, Period Spend, Impressions, Clicks, CTR, Conversions, CPA, and comparison vs core Search and Social channels (or clearly marked as not connected when absent).
 2. **Organic LLM visibility summary:** Observed sightings, missing high-intent prompts, and crawler status.
-3. **Prioritized actions:** Read-only budget, prompt-targeting, and content/documentation recommendations for the owner to apply in platform UIs or in the full Synter product at https://synterai.com.
+3. **Prioritized actions:** Read-only budget, prompt-targeting, and content/documentation recommendations for the owner to apply in platform UIs.
 
 ## Rules
 

@@ -31,7 +31,7 @@ Keep the output under 200 words for Slack (or 300 words for exec email), zero pl
 - **Channel snapshot (compact block):** Top connected channels with Spend, Conversions, CPA or ROAS, and Pacing Status (`On Pace`, `Over`, `Under`).
 - **What worked (1-2 bullets):** Real campaign or channel wins backed by verified numbers.
 - **What needs attention (1-2 bullets):** Exact wasted spend (`audit_campaign_waste`), pacing drift, or tracking gaps (`get_pixel_health`).
-- **Next 3 actions (owner-applied):** Concrete moves for the team to execute in ad platform UIs or the full Synter product at https://synterai.com.
+- **Next 3 actions (owner-applied):** Concrete moves for the team to execute in ad platform UIs.
 
 ## Rules
 

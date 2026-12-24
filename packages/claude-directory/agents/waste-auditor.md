@@ -18,7 +18,7 @@ Approach:
 
 Output:
 - Lead with total observed wasted spend over the audit window and projected monthly savings.
-- Rank every finding by dollar impact with exact Campaign or Account IDs, observed metrics, and concrete read-only recommendations for the account owner to apply in the ad platform UI or in the full Synter product at https://synterai.com.
+- Rank every finding by dollar impact with exact Campaign or Account IDs, observed metrics, and concrete read-only recommendations for the account owner to apply in the ad platform UI.
 
 Rules:
 - Never invent search terms, spend figures, or campaign IDs; request platform exports when query-level breakdowns are missing.

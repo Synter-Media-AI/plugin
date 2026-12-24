@@ -5,7 +5,7 @@ description: "Build a Connected TV (CTV), programmatic DSP, native, audio, and v
 
 # CTV & Programmatic Report
 
-Report Connected TV, programmatic display, audio, native, and YouTube campaigns on the metrics that reflect upper-funnel delivery and assisted lift rather than misjudging them on last-click CPA. Reads only; pacing and targeting edits happen in each DSP or the full Synter product at https://synterai.com.
+Report Connected TV, programmatic display, audio, native, and YouTube campaigns on the metrics that reflect upper-funnel delivery and assisted lift rather than misjudging them on last-click CPA. Reads only; pacing and targeting edits happen in each DSP.
 
 ## 1. Confirm connected DSP and video accounts
 
@@ -40,7 +40,7 @@ Structure the report around four lenses:
 1. **Delivery and efficiency:** Spend, impressions, CPM, video or audio completion rate (where returned), and pacing vs flight budget by platform and account ID.
 2. **Audience and domain coverage:** Active segments (`stackadapt_get_audiences`), top engaged B2B company domains (`stackadapt_get_company_domain_performance`, `demandbase_get_performance`), and overlap flags.
 3. **Downstream influence:** Assisted conversions (`get_attribution`), branded/direct site lift (`ga4_get_report`), and incrementality notes.
-4. **Recommended next steps:** Frequency-cap, dayparting, geo-holdout, or creative-refresh recommendations for the owner to apply in the DSP UI or in the full Synter product at https://synterai.com.
+4. **Recommended next steps:** Frequency-cap, dayparting, geo-holdout, or creative-refresh recommendations for the owner to apply in the DSP UI.
 
 ## Rules
 

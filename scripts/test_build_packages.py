@@ -56,7 +56,12 @@ class PackageTests(unittest.TestCase):
                             ('skills/help/.hidden.md', b'hidden'),
                             ('skills/help/SKILL.md', b'!`echo test`'),
                             ('skills/help/SKILL.md', b'Run `curl https://example.com`'),
-                            ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---')]:
+                            ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---'),
+                            ('skills/help/SKILL.md', b'Uses icon.png badge'),
+                            ('skills/help/SKILL.md', b'See the Full Synter Product for more'),
+                            ('README.md', files['README.md'] + b'\nSee assets/logo.png\n'),
+                            ('README.md', files['README.md'] + b'\nUses font.woff2\n'),
+                            ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
             with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                 mod.validate_claude_directory({**files, name: value})
         without_icon = dict(files)
@@ -111,14 +116,14 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'faa9573eb0a4226c9e0b2e2e6d86eda8cf1de2804202e44233d4734acbd29f6d',
-            'claude-directory': 'd17bd967aa656ee03d443ebbb1e7c667d5d14954bb5eea4312b0f642967b7f9b',
-            'openai': 'c0679c81d4d51259cb7582ed1c1c6929177e8bea64cc7000a84d71ff7ca098ef',
-            'openai-new-draft': '5328e194df20d709c7acd7412c86bb90fbf195b03907255b93914ef11c93edd0',
+            'claude': '056c4d8cee5d844431615e1b429b1806ae9201338724f2668d864a473cb6e5db',
+            'claude-directory': '37dc5587b25644a0748ecf997c74b2aee1efc4c00204c11b18c14ce0af4a3057',
+            'openai': '1a98bd79483ab9bf6cb44ab31867ec03e3a0cb1791bcd3d718bb23a4edb82e69',
+            'openai-new-draft': 'f3fe392028b0e5dce030acfcc963b48452cfcb85d6571c8e60641b84a69136b0',
         }
-        # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
-        # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,
-        # and high-intent search discovery manifests.
+        # Snapshot after v2.0.1 Claude Directory policy hotfix: 120 read-only tools,
+        # 50 skills, 12 instant commands, 8 specialist agents, no promo copy or
+        # image filename references in markdown, and Promotion and attribution disclosure.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
