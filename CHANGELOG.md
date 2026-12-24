@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.3] - 2026-12-24
+
+### Fixed
+- Aligned OpenAI listing metadata with the business-verified `Synter` submission on `platform.openai.com`: changed `category` to `"Business & Operations"`, changed `supportURL` to `https://synterai.com/support`, and updated `scripts/build-packages.py` so `openai-new-draft` preserves `interface.developerName` (`"Synter"`).
+- Bumped all plugin and marketplace manifests (`.claude-plugin`, `.cursor-plugin`, `.tessl-plugin`, `plugin.json`) to `2.4.3`.
+
 ## [2.4.2] - 2026-12-24
 
 ### Fixed
