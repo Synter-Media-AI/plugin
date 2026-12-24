@@ -34,7 +34,7 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 50)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 187)
         self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
         self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
         self.assertEqual(len(json.loads(files['tools/directory-tools.json'])), 120)
@@ -111,10 +111,10 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'faa9573eb0a4226c9e0b2e2e6d86eda8cf1de2804202e44233d4734acbd29f6d',
-            'claude-directory': 'd17bd967aa656ee03d443ebbb1e7c667d5d14954bb5eea4312b0f642967b7f9b',
-            'openai': 'c0679c81d4d51259cb7582ed1c1c6929177e8bea64cc7000a84d71ff7ca098ef',
-            'openai-new-draft': '5328e194df20d709c7acd7412c86bb90fbf195b03907255b93914ef11c93edd0',
+            'claude': 'a84f7d7067584e345e62700ff916298c5fbe7f025b9c058be9d54825eb0559b7',
+            'claude-directory': '4d0cf94f697479482fdbba560be14e532ce82f29814797bed8e418b71943dcdd',
+            'openai': 'e5e5b14bfc6534a3d90f1044e710d41ecbc01a4499419f58792538e8ce0dad05',
+            'openai-new-draft': '904bcdd9ae55d290cf1fb3c4a9f06b193ca7128cb676323ecd3aebe4c13f1cc0',
         }
         # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
         # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,
@@ -141,7 +141,7 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('scripts/', '.claude-plugin/', '.git/', 'hooks/')) for name in files))
         self.assertNotIn('.env', files)
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 50)
+        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 187)
 
     def test_claude_identity_and_executable_present(self):
         _, files = mod.collect(mod.ROOT, 'claude')

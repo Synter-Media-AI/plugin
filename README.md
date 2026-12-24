@@ -9,7 +9,7 @@
 > **[Install Synter Ads Free in Claude (1-Click Official Directory)](https://claude.ai/plugins/id/8b373075-58a4-4e75-91ab-cc63b6a3cac2%40anthropic-plugin-directory)**
 >
 > Works across **Claude (web), Claude Desktop, Cowork, Claude Code, Cursor, ChatGPT/Codex, and Grok Build**.
-> **120 read-only MCP tools** · **50 paid media skills** · **12 instant commands** · **8 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
+> **120 read-only MCP tools** · **187 paid media skills** · **12 instant commands** · **8 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
 
 Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, StackAdapt, DV360, The Trade Desk, GA4, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`). This plugin **never** creates, updates, launches, or spends budget. Live campaign writes and execution live in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing).
 
@@ -79,7 +79,7 @@ The advertising tools run on Synter's hosted read-only MCP endpoint (`https://mc
 - [`morning-audit`](commands/morning-audit.md) · [`pacing`](commands/pacing.md) · [`performance-review`](commands/performance-review.md) · [`pixel-check`](commands/pixel-check.md)
 - [`roas`](commands/roas.md) · [`search-terms`](commands/search-terms.md) · [`wasted-spend`](commands/wasted-spend.md) · [`weekly-digest`](commands/weekly-digest.md)
 
-### Bundled skills (50 skills, invoke as `/synter:<name>`)
+### Bundled skills (187 skills, invoke as `/synter:<name>`)
 
 - [`abm-account-engagement`](skills/abm-account-engagement/SKILL.md) · [`ad-policy-compliance`](skills/ad-policy-compliance/SKILL.md) · [`ads-drop-root-cause`](skills/ads-drop-root-cause/SKILL.md) · [`agency-portfolio-sweep`](skills/agency-portfolio-sweep/SKILL.md)
 - [`amazon-retail-media-report`](skills/amazon-retail-media-report/SKILL.md) · [`anomaly-detector`](skills/anomaly-detector/SKILL.md) · [`attribution`](skills/attribution/SKILL.md) · [`audience-expansion-strategy`](skills/audience-expansion-strategy/SKILL.md)

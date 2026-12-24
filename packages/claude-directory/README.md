@@ -12,7 +12,7 @@ Synter Ads is the official free, read-only PPC and marketing analytics plugin fo
 
 ## Package scope and safety
 
-This directory package includes 50 Markdown skills, 12 instant slash commands, 8 specialist agents, the official `.claude-plugin/icon.png` brand mark, and static [brand and safety guidance](context/brand-and-safety.md). Its only service connection is the remote HTTPS MCP server declared in `.mcp.json` (`https://mcp.synterai.com/mcp/directory`). It contains no local lifecycle hooks, executable scripts, or SDK runner. Tool availability follows the bundled [tool directory](tools/directory-tools.json) (120 read-only tools) and the live server schema.
+This directory package includes 187 Markdown skills, 12 instant slash commands, 8 specialist agents, the official `.claude-plugin/icon.png` brand mark, and static [brand and safety guidance](context/brand-and-safety.md). Its only service connection is the remote HTTPS MCP server declared in `.mcp.json` (`https://mcp.synterai.com/mcp/directory`). It contains no local lifecycle hooks, executable scripts, or SDK runner. Tool availability follows the bundled [tool directory](tools/directory-tools.json) (120 read-only tools) and the live server schema.
 
 This listing is strictly read-only: account lookups, audits, forecasts, and reports run directly. It does not create, activate, pause, or change campaign budgets. Use the verified advertiser's brand and original assets; do not substitute Synter's branding for another advertiser.
 
