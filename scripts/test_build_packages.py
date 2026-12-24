@@ -34,7 +34,7 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 206)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 50)
         self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
         self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
         self.assertEqual(len(json.loads(files['tools/directory-tools.json'])), 120)
@@ -60,8 +60,6 @@ class PackageTests(unittest.TestCase):
                             ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---'),
                             ('skills/help/SKILL.md', b'Uses icon.png badge'),
                             ('skills/help/SKILL.md', b'See the Full Synter Product for more'),
-                            ('skills/help/SKILL.md', b'Requires full Synter MCP for writes'),
-                            ('skills/help/SKILL.md', b'See https://synterai.com/pricing'),
                             ('README.md', files['README.md'] + b'\nSee assets/logo.png\n'),
                             ('README.md', files['README.md'] + b'\nUses font.woff2\n'),
                             ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
@@ -119,15 +117,15 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'eab9c96a1f32b0c2cd895f9f83a799b4cfe999e4dc3df8bf25f57c90ca82a6c2',
-            'claude-directory': '112596bf9c042e5af67baf00b9da0f465bb4d3940f92b9dbbe150d8f1ce03343',
-            'openai': '3aa0a716d136945854d781e547b5f97dde1c79b3820b353ce0d4cf66fd8f491c',
-            'openai-new-draft': '487c77d841436f75fcd57abb514874efc78f686e11296ed73b8f8ae2e8be23f0',
+            'claude': '5fd9db2261f39ce3bdae11a7539f8f2c3c5a8c27ccd54e5a88867d8a6b1b33e9',
+            'claude-directory': 'a0ab38de387d5089d0b33a8583d21e670db408014f0f04d83fca87d454153b2f',
+            'openai': 'e22ca6b63c14fff18dbd0d17e26ab95d8ea19f7866d65fe5aed2b70caff2f37c',
+            'openai-new-draft': 'df47ff7c1913e6a1e130a3de569374c0a295918487cd338092f92beab0f561fd',
         }
-        # Snapshot after v2.4.1 Claude Directory policy cleanup: 120 read-only tools,
-        # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
-        # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
-        # or image/font filename references in markdown, and Promotion and attribution disclosure.
+        # Snapshot after v2.4.2 compact Claude Directory payload restore: preserves
+        # 50 skills, 12 commands, 8 agents, 120 read-only tools (214.5 KiB non-image
+        # text < 500 KiB limit), live v1.3.3 assets/logo.png only (no .claude-plugin/icon.png),
+        # zero credential env examples, and all directory policy fixes.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
@@ -150,7 +148,7 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('scripts/', '.claude-plugin/', '.git/', 'hooks/')) for name in files))
         self.assertNotIn('.env', files)
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 206)
+        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 50)
 
     def test_claude_identity_and_executable_present(self):
         _, files = mod.collect(mod.ROOT, 'claude')

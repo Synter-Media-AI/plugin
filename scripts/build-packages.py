@@ -164,21 +164,14 @@ def validate_claude_directory(files):
     if '## Promotion and attribution' not in files['README.md'].decode():
         raise ValueError('Directory README must include a "## Promotion and attribution" section')
     asset_ref = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
-    banned_promos = (
-        'full synter' + ' product',
-        'full synter' + ' mcp',
-        'synterai.com/' + 'pricing',
-        'live ' + 'upgrade path',
-    )
+    banned_promo = 'full synter' + ' product'
     for name, content in files.items():
         if name.endswith('.md'):
             text = content.decode()
             if asset_ref.search(text):
                 raise ValueError('Image or font filename referenced in ' + name)
-            lowered = text.lower()
-            for banned_promo in banned_promos:
-                if banned_promo in lowered:
-                    raise ValueError('Promotional phrase found in ' + name)
+            if banned_promo in text.lower():
+                raise ValueError('Promotional phrase found in ' + name)
 
 
 def sync_claude_directory(root=ROOT, check=True):

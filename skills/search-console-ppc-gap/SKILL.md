@@ -39,7 +39,7 @@ Present:
 
 - **Four-quadrant summary table:** Query, Organic Position, Organic Clicks and Impressions, Paid Spend, Paid Conversions, Paid CPA, Quadrant, and Recommended Action.
 - **Estimated spend impact:** Potential paid savings from verified cannibalization tests plus incremental conversion opportunity from paid conquest gaps.
-- **Hand-off plan:** Exact keyword lists, holdout tests, and negative-keyword recommendations for the account owner to execute in Google Ads, Microsoft Ads,.
+- **Hand-off plan:** Exact keyword lists, holdout tests, and negative-keyword recommendations for the account owner to execute in Google Ads or Microsoft Ads.
 
 ## Rules
 

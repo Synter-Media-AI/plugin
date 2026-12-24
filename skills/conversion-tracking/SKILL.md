@@ -1,44 +1,14 @@
 ---
 name: conversion-tracking
-description: "Verify conversion actions, GA4 events, pixel/CAPI diagnostics, consent settings, UTM/click-ID continuity, and pre-launch tracking readiness across connected ad accounts using Synter MCP; hand off tag changes to the account owner."
+description: Verify available conversion and pixel diagnostics before launch; hand off tag changes to the account owner.
 ---
 
-# Conversion Tracking
+# Conversion tracking
 
-A configured conversion action is not proof that the right event fires, deduplicates properly, or optimizes campaigns toward real revenue. Use this read-only skill to verify tracking health end-to-end before spending or scaling budget. Tag publishing and pixel edits happen in the tag manager or ad platform UI.
+Confirm the account with `list_connected_accounts` and `verify_platform_accounts`. Use `ga4_get_properties` to select the right property, `ga4_get_conversions` to inspect configured conversions, and `ga4_get_report` to check recorded events over a stated period. Read `get_pixel_health` for available pixel diagnostics.
 
-## 1. Confirm Scope and Intended Conversion
+A configured conversion is not proof that the right event fires or that the campaign optimizes toward it. Compare the intended business action with the evidence returned. Use `get_campaign_plan` to review a campaign plan. Mark fields and checks unavailable from the tools as unverified.
 
-1. Call `get_workspaces`, `list_connected_accounts`, and `verify_platform_accounts` to confirm exact workspace and ad account identities.
-2. Call `get_brand_guidelines` to confirm the advertiser domain and primary conversion goal (qualified lead, booked demo, purchase, or subscription).
-3. Inspect any staged campaign plan with `get_campaign_plan` to verify which conversion action campaigns intend to optimize toward.
+For missing tags, event routing, or consent settings, describe the exact gap and have the account owner make the change in the platform or tag manager. This plugin does not publish tags or configure pixel destinations.
 
-## 2. Inspect Analytics and Pixel Diagnostics
-
-Run read-only diagnostics in sequence:
-
-- `ga4_get_properties`: select the exact production property (never mix staging and production).
-- `ga4_get_conversions`: verify primary conversion events are marked accurately and distinguish primary revenue events from micro-conversions (page views, button clicks).
-- `ga4_get_report`: confirm live event volume across the stated date window, checking for sudden zero-volume drops or inflated duplicate spikes.
-- `get_pixel_health`: inspect available pixel and server-side signal diagnostics per connected ad platform.
-- `posthog_get_event_definitions` and `posthog_get_trends`: cross-check product telemetry when connected.
-- `shopify_get_sales_summary` or `get_crm_deals`: verify downstream order or qualified pipeline counts match firing conversion events.
-
-## 3. Audit Signal Quality and Consent
-
-Check every layer against observed evidence (marking unavailable checks as unverified rather than assuming pass):
-
-- **Event deduplication:** browser pixel and server-side CAPI events must share a consistent `event_id` (and `order_id` / `transaction_id` for commerce) so purchases or leads are never double-counted.
-- **Click-ID and UTM continuity:** confirm `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, and platform click IDs (`li_fat_id`, `rdt_cid`) survive redirects and checkout/form handoffs.
-- **Consent mode v2 signals:** verify `ad_storage`, `ad_user_data`, `ad_personalization`, and `analytics_storage` align with regional privacy requirements and are not silently zeroing valid conversions.
-- **Primary vs secondary hygiene:** ensure low-intent events (scroll depth, PDF click, homepage view) are not set as primary bidding targets.
-- **Customer exclusions:** note whether active customers should be excluded from acquisition bidding.
-
-## 4. Report and Hand Off Fixes
-
-Output a structured verification table covering:
-
-- Workspace, account ID, property ID, and date range checked.
-- Each conversion action, observed volume vs downstream CRM/commerce truth, and status (`pass`, `warning`, `broken`, or `unverified`).
-- Exact root cause and step-by-step fix for the account owner in GTM, platform UI,.
-- Pre-launch hold recommendation: do not launch or scale spend until required primary conversion checks pass and a test event is confirmed after changes.
+After changes, repeat the reads and confirm a test conversion in the platform's own diagnostics. Do not launch or scale until required tracking checks pass. Report the workspace, account, property, conversion action, observed evidence, and remaining gaps.
