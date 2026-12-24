@@ -4,7 +4,7 @@ Prepared: 2026-11-17
 
 This is the reviewer-ready copy for the public Synter plugin repository.
 The Claude Directory package lives at `packages/claude-directory`. It is a
-free, read-only listing: 120 hosted MCP tools, 50 skills, 12 commands, and 8 agent
+free, read-only listing: 120 hosted MCP tools, 206 skills, 12 commands, and 8 agent
 instructions, with browser OAuth sign-in to Synter's `/mcp/directory`
 endpoint. Do not merge or publish this listing until the matching
 `/mcp/directory` profile is live in production (synter-media #14019).
@@ -31,13 +31,13 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `2.0.2` |
+| Version | `2.4.1` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
-| Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 50 skills, 12 commands, 8 agents, 120 read-only tools. |
-| Brand icon | `.claude-plugin/icon.png` (official 1024x1024 dark Synter mark) and `assets/logo.png` (transparent 1024x1024 Synter mark) |
+| Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 206 skills, 12 commands, 8 agents, 120 read-only tools. |
+| Brand icon | `assets/logo.png` (transparent 1024x1024 Synter mark, preserved from live `v1.3.3`) |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
 | Terms | `https://synterai.com/terms` |
@@ -50,7 +50,7 @@ Suggested long description:
 > across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads,
 > GA4, Shopify, and 30+ ad platforms. It connects to Synter's hosted MCP service
 > over browser OAuth. Users sign in, verify the connected workspace and
-> advertising accounts, and use the 120-tool `/mcp/directory` surface (with 50
+> advertising accounts, and use the 120-tool `/mcp/directory` surface (with 206
 > skills, 12 instant slash commands, and 8 specialist agents) for lookups and
 > reports. This listing does not include tools that create, update, or change
 > campaigns.
