@@ -47,12 +47,14 @@ def collect(root, target):
         include(relative)
     skill_allow = None
     agent_allow = None
+    command_allow = None
     if target == 'claude-directory':
         skill_allow = set(json.loads((root / 'config/claude-directory/skills-allowlist.json').read_text()))
         agent_allow = set(json.loads((root / 'config/claude-directory/agents-allowlist.json').read_text()))
-        if len(skill_allow) < 10 or len(agent_allow) < 1:
+        command_allow = set(json.loads((root / 'config/claude-directory/commands-allowlist.json').read_text()))
+        if len(skill_allow) < 10 or len(agent_allow) < 1 or len(command_allow) < 1:
             raise ValueError('Claude directory allowlists are too small')
-    for relative in ['skills'] + (['agents', 'output-styles'] if target in ['claude', 'claude-directory'] else []):
+    for relative in ['skills'] + (['agents', 'commands', 'output-styles'] if target in ['claude', 'claude-directory'] else []):
         for source in sorted((root / relative).rglob('*')):
             if source.is_symlink():
                 raise ValueError('Symlinks are not allowed in package sources')
@@ -68,15 +70,21 @@ def collect(root, target):
                     agent_name = Path(rel).stem
                     if agent_name not in agent_allow:
                         continue
+                if command_allow is not None and relative == 'commands':
+                    command_name = Path(rel).stem
+                    if command_name not in command_allow:
+                        continue
                 # Directory package stays markdown-only and skips output-styles (binary-adjacent noise).
                 if target == 'claude-directory' and relative == 'output-styles':
                     continue
                 include(rel)
     if target == 'claude':
         include('.claude-plugin/plugin.json')
+        include('.claude-plugin/icon.png')
         include('.mcp.json')
         include('scripts/session-context.sh')
     elif target == 'claude-directory':
+        include('.claude-plugin/icon.png')
         manifest.pop('hooks', None)
         # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
         # existing listing"), so the directory listing alone carries a distinct
@@ -123,10 +131,12 @@ def collect(root, target):
 
 def validate_claude_directory(files):
     """Reject local execution capabilities in the directory-specific payload."""
-    exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'README.md',
+    exact = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', '.mcp.json', 'LICENSE', 'README.md',
              'assets/logo.png', 'tools/directory-tools.json', 'context/brand-and-safety.md'}
+    if '.claude-plugin/icon.png' not in files or not files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Directory package must include a valid PNG at .claude-plugin/icon.png')
     for name, content in files.items():
-        if name not in exact and not re.fullmatch(r'skills/[a-z0-9][a-z0-9_-]*/SKILL\.md|(?:agents|output-styles)/[a-z0-9][a-z0-9_-]*\.md', name):
+        if name not in exact and not re.fullmatch(r'skills/[a-z0-9][a-z0-9_-]*/SKILL\.md|(?:agents|commands|output-styles)/[a-z0-9][a-z0-9_-]*\.md', name):
             raise ValueError('Unapproved directory file: ' + name)
         if content.startswith(b'version https://git-lfs.github.com/spec/'):
             raise ValueError('Git LFS pointers are not package contents')

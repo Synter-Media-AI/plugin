@@ -49,11 +49,13 @@ function listFiles(dir) {
   });
 }
 
+const EXPECTED_DIRECTORY_TOOL_COUNT = 120;
+
 function readAllowlist(root) {
   const names = JSON.parse(fs.readFileSync(path.join(root, 'tools/directory-tools.json'), 'utf8'));
-  if (!Array.isArray(names) || names.length !== 83 || new Set(names).size !== 83 ||
+  if (!Array.isArray(names) || names.length !== EXPECTED_DIRECTORY_TOOL_COUNT || new Set(names).size !== EXPECTED_DIRECTORY_TOOL_COUNT ||
       names.some(name => typeof name !== 'string' || !/^[a-z][a-z0-9_]+$/.test(name))) {
-    throw new Error('tools/directory-tools.json must contain 83 unique tool names.');
+    throw new Error(`tools/directory-tools.json must contain ${EXPECTED_DIRECTORY_TOOL_COUNT} unique tool names.`);
   }
   return new Set(names);
 }

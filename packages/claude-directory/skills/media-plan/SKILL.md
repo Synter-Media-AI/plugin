@@ -1,11 +1,11 @@
 ---
 name: media-plan
-description: Build a full media plan — objective, channel mix, budget split, projected CPM/CPC/CPA, and a first test flight — before any campaign is built. Use when a user wants a media plan, a budget allocation across platforms, or a go-to-market for a launch.
+description: "Build a full media plan: objective, channel mix, budget split, projected CPM/CPC/CPA, and a first test flight, before any campaign is built. Use when a user wants a media plan, a budget allocation across platforms, or a go-to-market for a launch."
 ---
 
 # Media Plan Builder
 
-Turn a goal and a budget into a defensible plan across platforms, with the math shown, before anything is built. Planning only; building and spending are the **launch** skill's job and wait for approval.
+Turn a goal and a budget into a defensible plan across platforms, with the math shown, before anything is built. Planning only; this read-only surface does not build or spend. Hand the plan to the account owner to apply in the platform.
 
 Confirm what is available first: `list_connected_accounts`.
 
@@ -27,7 +27,7 @@ State which conversion, which tracking (see **conversion-tracking**), and how su
 
 ## Output
 
-Objective → audience → channel mix and budget split → projected CPA/ROAS per channel → creative direction → measurement → first-flight test. Lead with the recommendation, then the reasoning. Hand off to **launch** to build and ship on approval.
+Objective → audience → channel mix and budget split → projected CPA/ROAS per channel → creative direction → measurement → first-flight test. Lead with the recommendation, then the reasoning. Hand the plan to the account owner to build and ship in the platform.
 
 ## Rules
 

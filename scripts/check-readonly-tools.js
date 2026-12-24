@@ -9,7 +9,7 @@ const WRITE_TOOLS = new Set([
   'update_campaign_budget', 'add_keywords', 'add_negative_keywords',
   'create_ad_copy', 'action_card', 'synter_audience', 'optimize_budget',
 ]);
-const CANONICAL = 'https://mcp.synterai.com';
+const CANONICAL = 'https://mcp.synterai.com/mcp/directory';
 
 function loadJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -43,8 +43,8 @@ function listDirs(rel) {
     .sort();
 }
 
-function listAgentStems() {
-  const dir = path.join(ROOT, 'agents');
+function listMdStems(rel) {
+  const dir = path.join(ROOT, rel);
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
     .filter((n) => n.endsWith('.md'))
@@ -56,6 +56,7 @@ function main() {
   const readonly = loadReadonly();
   const skillAllow = loadAllowlist('tools/readonly-skills.json', 10);
   const agentAllow = loadAllowlist('tools/readonly-agents.json', 1);
+  const commandAllow = loadAllowlist('tools/readonly-commands.json', 1);
   const errors = [];
 
   for (const rel of ['.cursor-mcp.json', 'mcp.json']) {
@@ -82,7 +83,7 @@ function main() {
     }
   }
 
-  const shippedAgents = listAgentStems();
+  const shippedAgents = listMdStems('agents');
   for (const name of shippedAgents) {
     if (!agentAllow.has(name)) {
       errors.push(`agents/${name}.md: not in tools/readonly-agents.json allowlist`);
@@ -91,6 +92,18 @@ function main() {
   for (const name of agentAllow) {
     if (!shippedAgents.includes(name)) {
       errors.push(`tools/readonly-agents.json: missing shipped agents/${name}.md`);
+    }
+  }
+
+  const shippedCommands = listMdStems('commands');
+  for (const name of shippedCommands) {
+    if (!commandAllow.has(name)) {
+      errors.push(`commands/${name}.md: not in tools/readonly-commands.json allowlist`);
+    }
+  }
+  for (const name of commandAllow) {
+    if (!shippedCommands.includes(name)) {
+      errors.push(`tools/readonly-commands.json: missing shipped commands/${name}.md`);
     }
   }
 
@@ -127,11 +140,15 @@ function main() {
   // Keep Claude directory allowlists in sync with root shipping set
   const dirSkills = new Set(loadJson('config/claude-directory/skills-allowlist.json'));
   const dirAgents = new Set(loadJson('config/claude-directory/agents-allowlist.json'));
+  const dirCommands = new Set(loadJson('config/claude-directory/commands-allowlist.json'));
   if ([...skillAllow].sort().join() !== [...dirSkills].sort().join()) {
     errors.push('config/claude-directory/skills-allowlist.json must match tools/readonly-skills.json');
   }
   if ([...agentAllow].sort().join() !== [...dirAgents].sort().join()) {
     errors.push('config/claude-directory/agents-allowlist.json must match tools/readonly-agents.json');
+  }
+  if ([...commandAllow].sort().join() !== [...dirCommands].sort().join()) {
+    errors.push('config/claude-directory/commands-allowlist.json must match tools/readonly-commands.json');
   }
 
   if (errors.length) {
@@ -139,7 +156,7 @@ function main() {
     process.exit(1);
   }
   console.log(
-    `readonly-tools ok (${readonly.size} tools); skills ${skillAllow.size}; agents ${agentAllow.size}; Cursor MCP URL ${CANONICAL}`
+    `readonly-tools ok (${readonly.size} tools); skills ${skillAllow.size}; commands ${commandAllow.size}; agents ${agentAllow.size}; Cursor MCP URL ${CANONICAL}`
   );
 }
 

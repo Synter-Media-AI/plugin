@@ -11,7 +11,7 @@ Use the user's real form, calendar, or checkout destination. Never invent a dest
 
 Draft the hero, offer explanation, supporting evidence, objection handling, and primary CTA as connected page copy. Include a mobile and desktop implementation brief with typography, exact asset references, section order, form destination, and accessibility requirements. Label missing proof or assets clearly.
 
-This directory connection has no website creation or publishing tool. If the host has a separately available, user-authorized site editor, inspect its capabilities and use that editor's preview and publishing workflow. Otherwise deliver the copy and implementation brief and state that no page has been published. Verify the actual rendered page, links, form submission, and tracking before reporting a page live.
+This directory connection has no website creation or publishing tool. If the host has a separately available, user-authorized site editor, describe what it offers and let the account owner run its preview and publishing workflow. Otherwise deliver the copy and implementation brief and state that no page has been published. The account owner verifies the rendered page, links, form submission, and tracking before calling a page live.
 
 ```mermaid
 flowchart LR

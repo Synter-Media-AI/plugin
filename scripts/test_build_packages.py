@@ -34,12 +34,16 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 27)
-        self.assertEqual(sum(name.startswith('agents/') for name in files), 3)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 50)
+        self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
+        self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
+        self.assertEqual(len(json.loads(files['tools/directory-tools.json'])), 120)
         self.assertNotIn('hooks', json.loads(files['.claude-plugin/plugin.json']))
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
         self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
+        self.assertEqual(files['.claude-plugin/icon.png'], (mod.ROOT / '.claude-plugin/icon.png').read_bytes())
+        self.assertTrue(files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'))
         self.assertNotIn(b'SessionStart shell hook', files['skills/help/SKILL.md'])
         for name in files:
             self.assertFalse((mod.ROOT / 'packages/claude-directory' / name).stat().st_mode & 0o111)
@@ -48,12 +52,17 @@ class PackageTests(unittest.TestCase):
     def test_directory_rejects_local_execution_and_unknown_files(self):
         _, files = mod.collect(mod.ROOT, 'claude-directory')
         for name, value in [('scripts/run.sh', b'echo test'), ('.env', b'fake'),
+                            ('.claude-plugin/icon.png', b'not-a-png'),
                             ('skills/help/.hidden.md', b'hidden'),
                             ('skills/help/SKILL.md', b'!`echo test`'),
                             ('skills/help/SKILL.md', b'Run `curl https://example.com`'),
                             ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---')]:
             with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                 mod.validate_claude_directory({**files, name: value})
+        without_icon = dict(files)
+        without_icon.pop('.claude-plugin/icon.png')
+        with self.assertRaises(ValueError):
+            mod.validate_claude_directory(without_icon)
         changed = dict(files)
         manifest = json.loads(files['.claude-plugin/plugin.json'])
         manifest['hooks'] = {}
@@ -84,7 +93,7 @@ class PackageTests(unittest.TestCase):
     def test_directory_generated_source_detects_drift_and_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for name in ['.claude-plugin', 'config', 'context', 'assets', 'tools', 'skills', 'agents', 'output-styles']:
+            for name in ['.claude-plugin', 'config', 'context', 'assets', 'tools', 'skills', 'agents', 'commands', 'output-styles']:
                 shutil.copytree(mod.ROOT / name, root / name)
             for name in ['LICENSE', '.mcp.json']:
                 shutil.copyfile(mod.ROOT / name, root / name)
@@ -102,12 +111,14 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'd9f5d6c18ba0cf4f261e5d91e72611cc956e85f7acc263c4063cef7a32a3326d',
-            'claude-directory': '2edf4425c0125a1e5991906ce1e39f5ba42ef5816b78982fff1e1c8ba594f6cd',
-            'openai': '0b2bd0e326d1eeba360a59df8f8efb8b3a7138a71492a6e70e6d34f1efc36bb4',
-            'openai-new-draft': '7c00028456423fe99d307ef432e285a2b3f9550904d5a53b1a378855e97f75f9',
+            'claude': 'faa9573eb0a4226c9e0b2e2e6d86eda8cf1de2804202e44233d4734acbd29f6d',
+            'claude-directory': 'd17bd967aa656ee03d443ebbb1e7c667d5d14954bb5eea4312b0f642967b7f9b',
+            'openai': 'c0679c81d4d51259cb7582ed1c1c6929177e8bea64cc7000a84d71ff7ca098ef',
+            'openai-new-draft': '5328e194df20d709c7acd7412c86bb90fbf195b03907255b93914ef11c93edd0',
         }
-        # Snapshot after the approved RSA/bidding correction across all hosts.
+        # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
+        # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,
+        # and high-intent search discovery manifests.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)
@@ -130,11 +141,14 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('scripts/', '.claude-plugin/', '.git/', 'hooks/')) for name in files))
         self.assertNotIn('.env', files)
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 27)
+        self.assertEqual(len([n for n in files if n.endswith('/SKILL.md')]), 50)
 
     def test_claude_identity_and_executable_present(self):
         _, files = mod.collect(mod.ROOT, 'claude')
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['name'], 'synter')
+        self.assertEqual(files['.claude-plugin/icon.png'], (mod.ROOT / '.claude-plugin/icon.png').read_bytes())
+        self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
+        self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
         self.assertIn('scripts/session-context.sh', files)
         self.assertNotIn('plugin.json', files)
         self.assertNotIn('mcp.json', files)

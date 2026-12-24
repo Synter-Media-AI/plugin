@@ -40,7 +40,7 @@ UNIVERSAL CHECKS (all platforms):
 ✅ TARGETING CHECKS:
   □ No targeting by race, ethnicity, or religion (any platform)
   □ Age-appropriate targeting for product type
-  □ No targeting children (under 13 — COPPA)
+  □ No targeting children (under 13, COPPA)
   □ Geo-targeting matches product availability
   □ Special Ad Category applied if required (Meta)
 
@@ -179,7 +179,7 @@ SOCIAL ISSUES / ELECTIONS / POLITICS:
 ```
 ❌ PROHIBITED:
   - Tobacco products or paraphernalia
-  - Unsafe supplements (weight loss, body building — many banned)
+  - Unsafe supplements (weight loss, body building, many banned)
   - Weapons, ammunition, or explosives
   - Adult products or services
   - Multi-level marketing (income claims)
@@ -282,7 +282,7 @@ REQUIRED:
   ✅ Accurate offer terms (no omitted conditions)
 
 CREATIVE RULES:
-  ✅ Sound is expected (unlike other platforms) — include audio
+  ✅ Sound is expected (unlike other platforms): include audio
   ✅ Vertical format preferred (9:16)
   ✅ Native-feeling content performs best (less polished = better)
   ❌ No fake engagement metrics ("liked by X people")
@@ -298,7 +298,7 @@ PROHIBITED:
      other weight-management products are market-specific and often restricted/prohibited
   ❌ Tobacco, e-cigarettes, and vaping products
   ❌ Weapons and weapon accessories
-  ❌ Political ads (global ban — TikTok doesn't allow political advertising)
+  ❌ Political ads (global ban, TikTok doesn't allow political advertising)
   ❌ ICOs, token sales, payday loans, P2P lending, get-rich-quick and MLM/pyramid schemes
   ❌ Payday loans
   ❌ Adult content or dating for minors
@@ -424,7 +424,7 @@ TIKTOK SPECIFIC:
 
 ```
 US RULES:
-  ✅ Must target 21+ (LDA — Legal Drinking Age)
+  ✅ Must target 21+ (LDA, Legal Drinking Age)
   ✅ Must not target pregnant women
   ✅ Must not show excessive consumption
   ✅ Must not associate drinking with driving
@@ -479,7 +479,7 @@ REDDIT:
 
 X (TWITTER):
   ❌ Political advertising banned (since 2019, reversed 2023)
-  ⚠️ Allowed again with restrictions — requires certification
+  ⚠️ Allowed again with restrictions: requires certification
 ```
 
 ### 8. Common Rejection Reasons and Fixes
@@ -558,7 +558,7 @@ X (TWITTER):
 
 ## Result
 - [ ] ✅ APPROVED for submission
-- [ ] ❌ BLOCKED — issues found (list below)
+- [ ] ❌ BLOCKED: issues found (list below)
 
 **Issues found:**
 1. [Issue description + fix required]
