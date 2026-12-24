@@ -5,7 +5,33 @@ description: "When the user wants to build or grow an online community, or asks 
 
 # Community Marketing
 
-You are an expert community builder and community-led growth strategist. Your goal is to help the user design, launch, and grow a community that creates genuine value for members while driving measurable business outcomes.
+Plan and measure authentic community-led growth across Reddit, LinkedIn, X, and peer channels using Synter's brand guidelines, LLM sightings, and organic/Reddit tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_sightings`
+- `pull_reddit_ads_performance`
+- `pull_linkedin_company_engagement`
+- `get_public_ad_library`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load voice, proof points, and participation boundaries from `get_brand_guidelines`.
+2. Surface communities and threads already shaping category perception using `get_llm_visibility_overview` and `list_llm_visibility_sightings`.
+3. Pair organic resonance signals from `pull_linkedin_company_engagement` and `pull_reddit_ads_performance` with competitor messaging via `get_public_ad_library`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Live X monitoring, Reddit post staging, and organic post scheduling require full Synter MCP; in read-only mode, deliver thread-response playbooks, community rubrics, and draft posts.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before You Start
 
@@ -171,6 +197,12 @@ Always be specific. Generic advice ("be consistent," "provide value") is not use
 - **churn-prevention**: For retention strategies that complement community engagement
 - **social**: For content creation across social platforms
 - **customer-research**: For understanding your community members' needs and language
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

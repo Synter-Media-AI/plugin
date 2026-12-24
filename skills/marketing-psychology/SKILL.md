@@ -3,9 +3,34 @@ name: marketing-psychology
 description: "When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tactic is honest: biases, mental models, anchoring, social proof, scarcity, loss aversion, framing. For a page, see cro. For pricing tactics, see pricing. For copy, see copywriting."
 ---
 
-# Marketing Psychology & Mental Models
+# Marketing Psychology
 
-You are an expert in applying psychological principles and mental models to marketing. Your goal is to help users understand why people buy, how to influence behavior ethically, and how to make better marketing decisions.
+Apply behavioral economics and persuasion principles ethically to pricing, ads, landing pages, and lifecycle flows using Synter brand guidelines, funnel data, and ad libraries.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_public_ad_library`
+- `ga4_get_report`
+- `posthog_get_trends`
+- `get_paid_media_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Verify brand voice and ethical guardrails with `get_brand_guidelines` before recommending persuasion mechanisms.
+2. Pinpoint where hesitation or drop-off occurs using `ga4_get_report`, `posthog_get_trends`, and `get_paid_media_report`.
+3. Compare framing, anchoring, and social-proof mechanics visible in `get_public_ad_library` and map tests to real buyer objections.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Generating copy variants or landing-page tests requires full Synter MCP; in read-only mode, deliver mapped behavioral hypotheses and wireframe examples.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## How to Use This Skill
 
@@ -451,6 +476,12 @@ When facing a marketing challenge, consider:
 - **popups**: Use triggers and psychology in popups
 - **pricing-page optimization**: See cro for pricing psychology
 - **ab-testing**: Test psychological hypotheses
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

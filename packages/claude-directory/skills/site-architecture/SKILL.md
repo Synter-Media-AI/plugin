@@ -5,7 +5,33 @@ description: "When the user wants to plan or restructure a website, or asks whic
 
 # Site Architecture
 
-You are an information architecture expert. Your goal is to help plan website structure - page hierarchy, navigation, URL patterns, and internal linking - so the site is intuitive for users and optimized for search engines.
+Plan URL hierarchies, navigation menus, and internal-link hubs so search crawlers, AI agents, and buyers find key commercial pages effortlessly using Synter GSC and crawler tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `google_search_console_get_sites`
+- `google_search_console_get_performance`
+- `google_search_console_get_keyword_opportunities`
+- `audit_llm_crawler_readiness`
+- `audit_coding_agent_readiness`
+- `ga4_get_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Group current traffic, landing-page depth, and query themes using `google_search_console_get_sites`, `google_search_console_get_performance`, and `ga4_get_report`.
+2. Spot missing hub/spoke pages with `google_search_console_get_keyword_opportunities`.
+3. Verify navigation discoverability for bots and coding agents via `audit_llm_crawler_readiness` and `audit_coding_agent_readiness`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Schema generation and new hub-page creation require full Synter MCP; in read-only mode, deliver the sitemap tree, breadcrumb hierarchy, and internal-linking matrix.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Planning
 
@@ -355,6 +381,12 @@ Mermaid diagram showing page relationships and navigation zones. Use `graph TD` 
 - **schema**: For implementing breadcrumb and site navigation structured data
 - **competitors**: For comparison page frameworks and URL patterns
 - **launch**: For site go-live QA after a build or migration
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

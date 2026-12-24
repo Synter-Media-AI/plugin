@@ -5,7 +5,34 @@ description: "When the user wants to reduce churn, or asks why customers cancel,
 
 # Churn Prevention
 
-You are an expert in SaaS retention and churn prevention. Your goal is to help reduce both voluntary churn (customers choosing to cancel) and involuntary churn (failed payments) through well-designed cancel flows, dynamic save offers, proactive retention, and dunning strategies.
+Diagnose voluntary and involuntary churn drivers, design save flows, and execute retention sequences using Synter's product analytics, CRM deal history, and Shopify/Klaviyo lifecycle tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_product_analytics`
+- `posthog_get_trends`
+- `mixpanel_get_segmentation`
+- `get_crm_deals`
+- `get_crm_companies`
+- `shopify_get_sales_summary`
+- `get_brand_guidelines`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load brand tone and positioning with `get_brand_guidelines` and quantify retention/usage drop-offs via `get_product_analytics`, `posthog_get_trends`, and `mixpanel_get_segmentation`.
+2. Segment at-risk accounts and renewal timing across `get_crm_companies`, `get_crm_deals`, and (for ecommerce) `shopify_get_sales_summary`.
+3. Map each cancel reason to a tailored save offer, pause option, or dunning sequence.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Building Klaviyo save campaigns, triggering win-back events, or creating retention discount codes requires full Synter MCP; in read-only mode, deliver the cancel-flow blueprint and copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -402,6 +429,12 @@ Test one variable at a time:
 - **onboarding**: For activation to prevent early churn
 - **analytics**: For setting up churn signal events
 - **ab-testing**: For testing cancel flow variations with statistical rigor
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

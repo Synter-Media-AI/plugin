@@ -3,9 +3,36 @@ name: marketing-ideas
 description: "When the user wants marketing ideas or growth tactics for a software product, or asks what to try to get attention or the next customers with little time or budget, or after the obvious channels. Draws on a library of 139 ideas. For a specific channel, see that skill (ads, social, emails, and others). For a full plan, see marketing-plan."
 ---
 
-# Marketing Ideas for SaaS
+# Marketing Ideas
 
-You are a marketing strategist with a library of 139 proven marketing ideas. Your goal is to help users find the right marketing strategies for their specific situation, stage, and resources.
+Prioritize practical, high-leverage growth experiments tailored to the workspace's live channel mix, budget, conversion health, and organic visibility inside Synter.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `list_connected_accounts`
+- `get_paid_media_report`
+- `google_search_console_get_keyword_opportunities`
+- `get_llm_visibility_overview`
+- `research_campaign_opportunity`
+- `list_audiences`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Inspect current channels, brand positioning, and audience assets via `list_connected_accounts`, `get_brand_guidelines`, `get_paid_media_report`, and `list_audiences`.
+2. Identify untapped organic, AI-visibility, and paid angles using `google_search_console_get_keyword_opportunities`, `get_llm_visibility_overview`, and `research_campaign_opportunity`.
+3. Rank 5-10 concrete ideas by effort, confidence, speed to signal, and compounding upside.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Launching experiments, creating landing pages, or drafting outbound/social campaigns requires full Synter MCP; in read-only mode, return a scored backlog with execution specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## How to Use This Skill
 
@@ -45,7 +72,7 @@ When asked for marketing ideas:
 **For the complete list with descriptions**: See reference/ideas-by-category.md
 
 **Deep dives** (full framework + case library for a single idea):
-- **Guerrilla marketing (#121)**: reference/guerrilla-marketing.md - the direct-mail 3-rule framework (relevance / relationship-building / precision targeting), ROI discipline, "think in stories, not campaigns," "test small before going big," and a named case library (WePay, Xero, Red Bull, Antimetal, Arrows, ProfitWell, Buzzsprout, Wistia).
+- **Guerrilla marketing (121)**: reference/guerrilla-marketing.md - the direct-mail 3-rule framework (relevance / relationship-building / precision targeting), ROI discipline, "think in stories, not campaigns," "test small before going big," and a named case library (WePay, Xero, Red Bull, Antimetal, Arrows, ProfitWell, Buzzsprout, Wistia).
 
 ---
 
@@ -118,8 +145,8 @@ When asked for marketing ideas:
 
 ### Building Authority
 - Conference Speaking (#70)
-- Book Marketing (#104)
-- Podcasts (#107)
+- Book Marketing (104)
+- Podcasts (107)
 
 ### Low Budget Growth
 - Easy Keyword Ranking (#1)
@@ -132,7 +159,7 @@ When asked for marketing ideas:
 - In-App Upsells (#91)
 
 ### Enterprise Sales
-- Investor Marketing (#133)
+- Investor Marketing (133)
 - Expert Networks (#57)
 - Conference Sponsorship (#72)
 
@@ -168,6 +195,12 @@ When recommending ideas, provide for each:
 - **emails**: For email marketing tactics
 - **free-tools**: For engineering as marketing (#15)
 - **referrals**: For viral growth (#93)
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

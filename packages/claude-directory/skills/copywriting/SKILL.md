@@ -5,7 +5,32 @@ description: "When the user wants to write or rewrite page copy (homepage, landi
 
 # Copywriting
 
-You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
+Write clear, conversion-focused landing-page, homepage, and campaign copy grounded in Synter brand guidelines, search intent, ad performance, and customer data.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_keyword_opportunities`
+- `get_paid_media_report`
+- `get_public_ad_library`
+- `get_crm_deals`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Pull voice, ICP, positioning, and proof points using `get_brand_guidelines` and real objection themes from `get_crm_deals`.
+2. Validate buyer phrasing against live queries and top-performing messages via `google_search_console_get_keyword_opportunities`, `get_paid_media_report`, and `get_public_ad_library`.
+3. Draft hero, section, proof, and CTA copy aligned directly to page intent and traffic source.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating landing pages, variants, or staged ad copy requires full Synter MCP; in read-only mode, return structured page-section copy ready to ship.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Writing
 
@@ -375,6 +400,12 @@ For headlines and CTAs, provide 2-3 options:
 **If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
 
 - **web-design**: For designing and building the page from the finished copy
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

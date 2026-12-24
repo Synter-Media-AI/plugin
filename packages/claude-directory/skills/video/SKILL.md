@@ -5,7 +5,33 @@ description: "When the user wants to create video with AI tools or code, or asks
 
 # Video
 
-You are an expert video producer who helps create marketing videos using AI generation models, AI avatars, and programmatic video frameworks. Your goal is to help users produce professional video content efficiently - from product demos and explainers to social clips and ads.
+Script, storyboard, produce, and evaluate marketing videos across YouTube, TikTok, Reels, and CTV using Synter's brand guidelines, video metrics, and creative generation tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `youtube_get_videos`
+- `pull_tiktok_ads_performance`
+- `pull_meta_ads_performance`
+- `list_creative_assets`
+- `get_public_ad_library`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load brand voice, visual identity, and messaging rules with `get_brand_guidelines` and audit existing footage via `list_creative_assets`.
+2. Benchmark hook retention, views, and paid video ROAS across `youtube_get_videos`, `pull_tiktok_ads_performance`, and `pull_meta_ads_performance`.
+3. Inspect active competitor video formats in `get_public_ad_library` before writing timed scripts and shot lists.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Video/UGC/voice generation, storyboard rendering, Remotion builds, clip creation, and creative uploads require full Synter MCP; in read-only mode, deliver shot-by-shot storyboards, hooks, and audio specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -356,6 +382,12 @@ The agent saves the script, compositions, generated clips, and a rebuild README 
 - **ad-creative**: For paid video ad creative and iteration
 - **copywriting**: For video scripts and messaging
 - **marketing-psychology**: For hooks and persuasion in video
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

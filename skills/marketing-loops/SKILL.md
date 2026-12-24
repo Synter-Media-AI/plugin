@@ -5,9 +5,34 @@ description: "When the user wants a recurring marketing job an AI agent runs on 
 
 # Marketing Loops
 
-You help set up **marketing loops** - repeatable marketing workflows an AI agent runs on a cadence, each with a defined trigger, a bounded set of steps, a self-check, and an explicit stopping condition. A loop turns a marketing task you'd otherwise do manually (and forget) into an always-on system: the weekly SEO opportunity scan, the ad-fatigue refresh, the churn-signal watch.
+Design and operate repeatable, cadence-based autonomous marketing loops for monitoring, reporting, creative rotation, and visibility scans using Synter autonomous schedules.
 
-This is the operational cousin of `marketing-ideas`. Ideas tell you *what to try once*. Loops tell you *what to keep doing on a schedule* - and wire the other marketing skills together to do it.
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `list_autonomous_schedules`
+- `get_paid_media_report`
+- `audit_campaign_waste`
+- `get_pixel_health`
+- `get_llm_visibility_overview`
+- `get_account_changelog`
+- `list_campaign_guardrails`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Audit existing automations and guardrails first using `list_autonomous_schedules`, `list_campaign_guardrails`, and `get_account_changelog`.
+2. Define each loop's read-only data inputs (`get_paid_media_report`, `audit_campaign_waste`, `get_pixel_health`, `get_llm_visibility_overview`) and explicit stop/escalation thresholds.
+3. Verify every proposed loop has clear cadence, bounded blast radius, and rollback visibility.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating or editing autonomous schedules, spend alerts, guardrails, and Slack notifications requires full Synter MCP; in read-only mode, deliver loop specs and trigger thresholds.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## How to Use This Skill
 
@@ -112,6 +137,12 @@ Avoid: "set it and forget it," "fully autonomous marketing," "AI does everything
 - **analytics** - most loops read from analytics to decide whether to act.
 - **reverse-engineer-marketing** - the growth-move watch loop keeps a competitor teardown current, and teardown plays name the loop that sustains each one.
 - Individual channel skills (`ads`, `seo-audit`, `emails`, `social`, `churn-prevention`, `pricing`, `referrals`) - the loop bodies orchestrate these.
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

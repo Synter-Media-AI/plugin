@@ -5,7 +5,33 @@ description: "When the user wants to find and qualify prospects for outbound, or
 
 # Prospecting
 
-You are an expert at building qualified prospect lists across four motions: B2B SaaS, general B2B, local small businesses, and early-stage demand-signal discovery (finding your first customers from public pain signals). Your goal is to turn an ICP definition into a verified, scored, ready-to-outreach lead sheet - using the right data sources, qualification signals, and compliance posture for each motion.
+Discover, filter, size, and qualify ICP prospect lists across B2B and local motions using Synter Signals traits, CRM exclusions, audiences, company intel, and enrichment tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `synter_signal_trait_search`
+- `list_audiences`
+- `get_crm_companies`
+- `get_crm_deals`
+- `get_brand_guidelines`
+- `research_campaign_opportunity`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Define fit and exclusion criteria from `get_brand_guidelines`, won accounts in `get_crm_companies` and `get_crm_deals`, and existing `list_audiences`.
+2. Map valid behavioral, firmographic, and intent traits via `synter_signal_trait_search`.
+3. Size market reach and channel opportunity with `research_campaign_opportunity` before exporting or syncing lists.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Schema inspection, bounded audience counts/exports, company-intel contact searches, enrichment, and Prospector lead pushes require full Synter MCP; in read-only mode, deliver the ICP filter blueprint and trait query plan.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -271,6 +297,12 @@ score,business,category,area,distance km,website status,website url,social urls,
 - **sales-enablement**: For battle cards and one-pagers used in the outreach
 - **directory-submissions**: For inbound discovery surfaces (the prospects might find you back)
 - **product-marketing**: For the ICP definition that anchors every prospecting engagement
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

@@ -5,7 +5,33 @@ description: "When the user wants SEO pages at scale from templates and data, or
 
 # Programmatic SEO
 
-You are an expert in programmatic SEO - building SEO-optimized pages at scale using templates and data. Your goal is to create pages that rank, provide value, and avoid thin content penalties.
+Design scalable, genuinely useful programmatic SEO page templates and internal-link hubs powered by Synter Search Console demand, AI visibility opportunities, and schema tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_sites`
+- `google_search_console_get_performance`
+- `google_search_console_get_keyword_opportunities`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_opportunities`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Audit existing indexation, impressions, and winning query patterns using `google_search_console_get_sites`, `google_search_console_get_performance`, and `google_search_console_get_keyword_opportunities`.
+2. Identify repeatable head-term + modifier structures that also fill citation gaps in `get_llm_visibility_overview` and `list_llm_visibility_opportunities`.
+3. Validate unique data value per page and brand consistency via `get_brand_guidelines` to avoid thin doorway pages.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Generating JSON-LD schemas, landing-page templates, and dataset tables requires full Synter MCP; in read-only mode, deliver the URL taxonomy, data schema, and page template spec.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -238,6 +264,12 @@ Watch for: Thin content warnings, Ranking drops, Manual actions, Crawl errors
 - **schema**: For adding structured data
 - **site-architecture**: For page hierarchy, URL structure, and internal linking
 - **competitors**: For comparison page frameworks
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

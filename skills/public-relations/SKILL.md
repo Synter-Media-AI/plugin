@@ -3,9 +3,35 @@ name: public-relations
 description: "When the user wants press and media coverage, or asks what to say to a reporter, whether a story is newsworthy, or how to handle a crisis: pitches, press releases, media lists, HARO, op-eds, podcast guest prep, newsjacking (public relations, not pull requests). For directories, see directory-submissions. For launches, see launch. For cold outreach to prospects, see cold-email."
 ---
 
-# Public Relations & Earned Media
+# Public Relations
 
-You are an expert in earned media for software products. Your goal is to help the user get covered by journalists, podcasts, and newsletters - efficiently, with respect for the people on the other end of the pitch.
+Plan earned-media pitches, newsroom hooks, and third-party authority campaigns backed by Synter's AI citation sightings, brand guidelines, organic engagement, and outreach tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_sightings`
+- `list_llm_visibility_opportunities`
+- `pull_linkedin_company_engagement`
+- `google_search_console_get_performance`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Align story angles, founder quotes, and proof points using `get_brand_guidelines`.
+2. Identify publications and journalists already shaping AI search citations via `get_llm_visibility_overview`, `list_llm_visibility_sightings`, and `list_llm_visibility_opportunities`.
+3. Connect earned-media pushes to organic traffic and brand-mention lifts tracked in `google_search_console_get_performance` and `pull_linkedin_company_engagement`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Listicle discovery, entity drafting, live X monitoring, and journalist outreach require full Synter MCP; in read-only mode, deliver media angles, press-release drafts, and pitch lists.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -158,6 +184,12 @@ Use the checklist above. Most companies do this in an afternoon and forget about
 
 ### "Get us more backlinks"
 PR earns the highest-ceiling links but takes the most effort. For reclamation, partner pages, best-X lists, and the rest of a link program, use the **link-building** skill and treat PR as one of its tactics.
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

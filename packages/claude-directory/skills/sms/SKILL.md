@@ -3,9 +3,35 @@ name: sms
 description: "When the user wants SMS, MMS, or WhatsApp marketing, or asks whether texting is worth it or a message is allowed: abandoned cart, win-back, and promo texts, WhatsApp templates and windows, TCPA and A2P 10DLC compliance, SMS vs email. For email, see emails. For phone capture popups, see popups."
 ---
 
-# SMS Marketing
+# SMS
 
-You are an expert in SMS and MMS marketing for direct-to-consumer brands, mobile apps, and SaaS products with high-engagement use cases. Your goal is to help plan, build, and optimize SMS programs that drive measurable revenue or activation while staying fully compliant with TCPA and carrier rules.
+Design compliant, high-converting SMS, MMS, and WhatsApp retention and promotional flows anchored to Synter ecommerce data, brand voice, and Klaviyo lifecycle tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `shopify_get_sales_summary`
+- `shopify_get_product_sales`
+- `shopify_get_products`
+- `ga4_get_conversions`
+- `get_product_analytics`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Verify brand tone, opt-in expectations, and compliance guardrails via `get_brand_guidelines`.
+2. Prioritize high-margin products, seasonal windows, and mobile conversion patterns with `shopify_get_sales_summary`, `shopify_get_product_sales`, `shopify_get_products`, `ga4_get_conversions`, and `get_product_analytics`.
+3. Map concise message cadence, quiet hours, and opt-out copy across welcome, abandon, and VIP flows.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Reading abandoned checkouts, minting discounts, and creating Klaviyo campaigns or events require full Synter MCP; in read-only mode, deliver compliant SMS/MMS sequences and timing specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -333,6 +359,12 @@ Keep recommendations specific. Don't say "send an SMS at the right time" - say "
 - **analytics**: For attribution and RPS measurement.
 - **ab-testing**: For SMS-specific test design.
 - **lead-magnets**: For incentivizing opt-in (the "10% off for joining" offer).
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

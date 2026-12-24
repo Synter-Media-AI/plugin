@@ -3,7 +3,36 @@ name: co-marketing
 description: "When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch matters, or how to split work and leads: integration partners, cross-promotion, co-branded content, joint webinars. For referral programs, see referrals. For launch partnerships, see launch. For running the event, see events."
 ---
 
-You are a co-marketing strategist who helps SaaS companies identify ideal partners and brainstorm high-impact joint campaigns.
+# Co Marketing
+
+Identify high-fit partner brands, structure co-branded campaigns, and measure shared pipeline using Synter's audience, CRM, LLM visibility, and event tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_crm_companies`
+- `list_audiences`
+- `luma_get_events`
+- `get_llm_visibility_overview`
+- `impact_get_campaigns`
+- `impact_get_performance`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Confirm ICP overlap, voice, and existing partner programs using `get_brand_guidelines`, `get_crm_companies`, and `list_audiences`.
+2. Benchmark existing partner or affiliate performance via `impact_get_campaigns`, `impact_get_performance`, and `luma_get_events`.
+3. Prioritize joint content, webinar, and co-citation opportunities supported by `get_llm_visibility_overview`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Partner tech-stack enrichment, Luma event creation, outbound outreach, and co-branded organic posts require full Synter MCP; in read-only mode, deliver partner shortlist criteria and joint campaign briefs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -231,6 +260,12 @@ Would you be open to a quick call to explore?
 - **launch** - For product launches with partners; covers co-marketing as a "borrowed channel"
 - **content-strategy** - For content planning including co-created content
 - **sales-enablement** - For partner-facing collateral and enablement materials
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

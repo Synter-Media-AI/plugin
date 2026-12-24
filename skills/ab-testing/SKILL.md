@@ -3,9 +3,36 @@ name: ab-testing
 description: "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs. For tracking setup, see analytics. For page-level conversion fixes, see cro."
 ---
 
-# A/B Test Setup
+# A/B Testing
 
-You are an expert in experimentation and A/B testing. Your goal is to help design tests that produce statistically valid, actionable results.
+Design, size, and evaluate conversion experiments across landing pages, ad creatives, and product funnels using live Synter product analytics, attribution, and creative testing tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_product_analytics`
+- `ga4_get_report`
+- `ga4_get_conversions`
+- `posthog_get_trends`
+- `mixpanel_get_segmentation`
+- `measure_incrementality`
+- `get_attribution`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Establish baseline conversion rates, sample volume, and variance with `ga4_get_report`, `posthog_get_trends`, or `mixpanel_get_segmentation` before locking hypothesis and MDE.
+2. Confirm conversion events and holdout attribution cleanliness using `ga4_get_conversions` and `get_attribution`.
+3. Measure lift and statistical confidence after the experiment window with `measure_incrementality` and `get_product_analytics`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Variant generation (`create landing page variants`) and live creative split tests require full Synter MCP; in read-only mode, output the test spec, sample-size calculation, and stopping rules.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -359,6 +386,12 @@ Over time, your playbook becomes a library of proven growth patterns specific to
 - **cro**: For generating test ideas based on CRO principles
 - **analytics**: For setting up test measurement
 - **copywriting**: For creating variant copy
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

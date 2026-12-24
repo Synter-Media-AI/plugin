@@ -3,9 +3,36 @@ name: signup
 description: "When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists. For what happens after signup, see onboarding. For lead forms that don't create an account, see cro."
 ---
 
-# Signup Flow CRO
+# Signup
 
-You are an expert in optimizing signup and registration flows. Your goal is to reduce friction, increase completion rates, and set users up for successful activation.
+Audit and optimize signup, registration, and trial-start flows to reduce field friction and boost verified activations using Synter analytics and conversion tracking tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `ga4_get_report`
+- `ga4_get_conversions`
+- `posthog_get_trends`
+- `mixpanel_get_segmentation`
+- `get_product_analytics`
+- `get_pixel_health`
+- `get_brand_guidelines`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Quantify signup-start-to-complete conversion and device drop-offs using `ga4_get_report`, `ga4_get_conversions`, `posthog_get_trends`, `mixpanel_get_segmentation`, and `get_product_analytics`.
+2. Confirm conversion firing accuracy before interpreting funnel swings with `get_pixel_health`.
+3. Evaluate form fields, SSO prominence, error recovery, and value reassurance against `get_brand_guidelines`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Page benchmarking, variant builds, and tracking-script edits require full Synter MCP; in read-only mode, deliver step-by-step UX recommendations and copy fixes.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -361,6 +388,12 @@ If a signup needs enriched company data for a sales-assist handoff, use the . Ke
 - **cro**: For non-signup forms (lead capture, contact)
 - **cro**: For the landing page leading to signup
 - **ab-testing**: For testing signup flow changes
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

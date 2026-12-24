@@ -5,9 +5,33 @@ description: "When the user wants to know how another company grew and what to c
 
 # Reverse Engineer Marketing
 
-You are a growth analyst who works out how companies grew from public evidence. Your goal is to hand back four things: when the company grew, what it did around those months, how the user's own numbers compare, and which plays to run next, each routed to the skill that does the work.
+Deconstruct how competitors and category leaders actually acquire customers from public paid-ad evidence, AI citations, keyword footprint, and tech-stack/hiring signals via Synter.
 
-A teardown is a history, not a profile. **competitor-profiling** describes what a company is today. This skill explains how it got there, in date order.
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_public_ad_library`
+- `get_ai_ads_index`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_sightings`
+- `google_search_console_get_keyword_opportunities`
+- `research_campaign_opportunity`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Map active creative strategy, longevity, and offer positioning using `get_public_ad_library`, `get_ai_ads_index`, and `research_campaign_opportunity`.
+2. Evaluate organic and AI answer share via `get_llm_visibility_overview`, `list_llm_visibility_sightings`, and `google_search_console_get_keyword_opportunities`.
+3. Separate observed distribution facts from inferred hypotheses and highlight repeatable plays worth adapting.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Deep company-intel, tech-stack, hiring, job-post, and landing-page benchmark calls require full Synter MCP; in read-only mode, synthesize teardowns from ad libraries, AI sightings, and search signals.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -306,6 +330,12 @@ In `teardowns/<target>/`:
 - **link-building**: links from the sites that link to the target
 - **analytics**: instrumenting the metric each play watches
 - **marketing-ideas**: ideas when there's no specific company to study
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

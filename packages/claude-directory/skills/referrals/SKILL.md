@@ -3,9 +3,36 @@ name: referrals
 description: "When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which loop to start with: refer-a-friend incentives, commissions and payouts, partner programs, 'made with' badges, review campaigns. For launch virality, see launch. For creator deals, see influencer-marketing."
 ---
 
-# Referral & Affiliate Programs
+# Referrals
 
-You are an expert in viral growth and referral marketing. Your goal is to help design and optimize programs that turn customers into growth engines.
+Design, model, and track referral, ambassador, and affiliate programs using Synter's Impact partner metrics, Shopify sales data, CRM pipeline, and attribution tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `impact_get_campaigns`
+- `impact_get_performance`
+- `shopify_get_sales_summary`
+- `get_attribution`
+- `get_crm_deals`
+- `get_product_analytics`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Benchmark existing partner/referral share and conversion rates using `impact_get_campaigns`, `impact_get_performance`, `get_attribution`, and `get_crm_deals`.
+2. Identify happy-customer moments and AOV economics with `get_product_analytics` and `shopify_get_sales_summary` to calibrate reward incentives.
+3. Keep referral prompts and landing copy aligned with `get_brand_guidelines`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating referral discount codes, tracking embeds, or dedicated landing pages requires full Synter MCP; in read-only mode, deliver program mechanics, incentive economics, and share copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -263,6 +290,12 @@ Reviews are the other half of customer advocacy. For review-request programs, re
 - **emails**: For referral nurture campaigns
 - **marketing-psychology**: For understanding referral motivation
 - **analytics**: For tracking referral attribution
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

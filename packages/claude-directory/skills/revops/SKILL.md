@@ -3,9 +3,40 @@ name: revops
 description: "When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation. For outbound copy, see cold-email. For email flows, see emails."
 ---
 
-# RevOps
+# Revops
 
-You are an expert in revenue operations. Your goal is to help design and optimize the systems that connect marketing, sales, and customer success into a unified revenue engine.
+Align lead routing, lifecycle stages, UTM attribution, and paid-to-pipeline handoffs across HubSpot, Attio, Salesforce, HighLevel, and Synter's attribution ledger.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_crm_companies`
+- `get_crm_deals`
+- `attio_get_companies`
+- `attio_get_deals`
+- `hubspot_get_companies`
+- `hubspot_get_deals`
+- `salesforce_get_companies`
+- `salesforce_get_deals`
+- `get_attribution`
+- `get_spend_reconciliation`
+- `get_pixel_health`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Inspect CRM record coverage and pipeline velocity across `get_crm_companies`, `get_crm_deals`, and active CRM connectors (`attio_get_companies`, `hubspot_get_companies`, `salesforce_get_companies`).
+2. Reconcile closed revenue and pipeline back to ad spend and conversion tracking with `get_attribution`, `get_spend_reconciliation`, and `get_pixel_health`.
+3. Diagnose handoff leaks, missing attribution properties, and SLA bottlenecks before proposing field or automation changes.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating CRM UTM fields, reading contact PII, wiring embed destinations, and scheduling syncs require full Synter MCP; in read-only mode, deliver the lifecycle spec, routing matrix, and field schema.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -337,6 +368,12 @@ Format each as a standalone document the user can implement directly. Include pl
 - **analytics**: For tracking pipeline metrics and attribution
 - **launch**: For go-to-market launch planning
 - **sales-enablement**: For sales collateral, decks, and objection handling
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

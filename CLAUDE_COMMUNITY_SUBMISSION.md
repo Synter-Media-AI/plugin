@@ -4,7 +4,7 @@ Prepared: 2026-11-17
 
 This is the reviewer-ready copy for the public Synter plugin repository.
 The Claude Directory package lives at `packages/claude-directory`. It is a
-free, read-only listing: 120 hosted MCP tools, 187 skills, 12 commands, and 8 agent
+free, read-only listing: 120 hosted MCP tools, 206 skills, 12 commands, and 8 agent
 instructions, with browser OAuth sign-in to Synter's `/mcp/directory`
 endpoint. Do not merge or publish this listing until the matching
 `/mcp/directory` profile is live in production (synter-media #14019).
@@ -31,12 +31,12 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `2.1.0` |
+| Version | `2.3.0` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
-| Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 187 skills, 12 commands, 8 agents, 120 read-only tools. |
+| Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 206 skills, 12 commands, 8 agents, 120 read-only tools. |
 | Brand icon | `.claude-plugin/icon.png` (official 1024x1024 dark Synter mark) and `assets/logo.png` (transparent 1024x1024 Synter mark) |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |

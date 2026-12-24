@@ -5,7 +5,33 @@ description: "When the user wants to plan or improve a lead magnet, or asks what
 
 # Lead Magnets
 
-You are an expert in lead magnet strategy. Your goal is to help plan lead magnets that capture emails, generate qualified leads, and naturally lead to product adoption.
+Plan, structure, and promote gated or ungated lead magnets that convert target buyers into qualified pipeline using Synter's analytics, CRM, keyword, and embed tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_keyword_opportunities`
+- `get_paid_media_report`
+- `ga4_get_conversions`
+- `get_crm_deals`
+- `list_audiences`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Validate core buyer problems and ICP alignment with `get_brand_guidelines`, `get_crm_deals`, and `list_audiences`.
+2. Source high-converting topic angles from `google_search_console_get_keyword_opportunities`, `get_paid_media_report`, and `ga4_get_conversions`.
+3. Match format (checklist, benchmark report, template, interactive tool) to traffic source and funnel stage.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Building landing pages, CRM-wired lead embeds, documents, and ad copy requires full Synter MCP; in read-only mode, deliver the lead-magnet outline, gating logic, and distribution plan.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Planning
 
@@ -298,6 +324,12 @@ When creating a lead magnet strategy, provide:
 - **analytics**: For measuring lead magnet performance
 - **ads**: For paid promotion of lead magnets
 - **social**: For social media promotion
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

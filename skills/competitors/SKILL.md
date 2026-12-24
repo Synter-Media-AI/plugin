@@ -3,9 +3,35 @@ name: competitors
 description: "When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a public page may say about a competitor: page formats, fair claims, and outdated pages. For researching competitors, see competitor-profiling. For internal battle cards, see sales-enablement."
 ---
 
-# Competitor & Alternative Pages
+# Competitors
 
-You are an expert in creating competitor comparison and alternative pages. Your goal is to build pages that rank for competitive search terms, provide genuine value to evaluators, and position your product effectively.
+Research, structure, and ship high-converting comparison and alternative pages backed by Synter's keyword opportunities, ad libraries, AI visibility sightings, and landing-page builder.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_keyword_opportunities`
+- `google_search_console_get_performance`
+- `get_public_ad_library`
+- `list_llm_visibility_sightings`
+- `list_llm_visibility_opportunities`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load differentiators and brand voice with `get_brand_guidelines`.
+2. Mine high-intent comparison and alternative queries using `google_search_console_get_keyword_opportunities` and `google_search_console_get_performance`.
+3. Contrast live competitor promises and AI citations via `get_public_ad_library`, `list_llm_visibility_sightings`, and `list_llm_visibility_opportunities`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Landing-page creation, schema markup generation, and live page benchmarking require full Synter MCP; in read-only mode, deliver page outlines, comparison tables, and draft copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -283,6 +309,12 @@ Claims checked per asset, status counts (current / changed / unverifiable / over
 - **seo-audit**: For optimizing competitor pages
 - **schema**: For supported structured data and Google feature-support guidance
 - **sales-enablement**: For battle cards and internal sales collateral, decks, and objection docs
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

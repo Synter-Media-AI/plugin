@@ -3,9 +3,36 @@ name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 ---
 
-# Email Sequence Design
+# Emails
 
-You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
+Design lifecycle, onboarding, nurture, and win-back email sequences anchored to Synter brand voice, product analytics triggers, Shopify sales data, and Klaviyo/Loops tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_product_analytics`
+- `posthog_get_trends`
+- `mixpanel_get_segmentation`
+- `shopify_get_sales_summary`
+- `shopify_get_product_sales`
+- `get_crm_deals`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load sender voice, proof points, and banned phrases from `get_brand_guidelines`.
+2. Identify activation milestones, drop-off timing, and repurchase cycles using `get_product_analytics`, `posthog_get_trends`, `mixpanel_get_segmentation`, and `shopify_get_sales_summary`.
+3. Align sequence offers to revenue stages in `get_crm_deals` and `shopify_get_product_sales`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Reading or creating Klaviyo flows, campaigns, events, and Loops mailing lists requires full Synter MCP; in read-only mode, deliver complete email triggers, timing, and HTML-ready copy specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Reference Routing
 
@@ -343,6 +370,12 @@ What to measure and benchmarks
 - **ab-testing**: For testing email elements
 - **popups**: For email capture popups
 - **revops**: For lifecycle stages that trigger email sequences
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

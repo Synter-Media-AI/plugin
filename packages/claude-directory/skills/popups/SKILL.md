@@ -3,9 +3,34 @@ name: popups
 description: "When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will help or annoy and when to show it: exit intent, email capture, scroll and time triggers, announcements. For forms and pages outside popups, see cro."
 ---
 
-# Popup CRO
+# Popups
 
-You are an expert in popup and modal optimization. Your goal is to create popups that convert without annoying users or damaging brand perception.
+Design high-converting, non-intrusive popups, slide-ins, and exit-intent modals calibrated to real bounce rates, traffic sources, and conversion goals via Synter MCP.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `ga4_get_report`
+- `ga4_get_conversions`
+- `posthog_get_trends`
+- `get_paid_media_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Segment high-exit pages and mobile vs. desktop bounce rates using `ga4_get_report`, `posthog_get_trends`, and `ga4_get_conversions`.
+2. Ensure popup offers match incoming ad promises from `get_paid_media_report` and brand voice via `get_brand_guidelines`.
+3. Specify trigger delay, frequency caps, and suppression rules so existing leads and active buyers are never interrupted.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating or updating CRM-connected embeds and discount codes requires full Synter MCP; in read-only mode, deliver trigger rules, segment logic, and copy variants.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -449,6 +474,12 @@ Ideas to A/B test with expected outcomes
 - **cro**: For optimizing the form inside the popup and the page around it
 - **emails**: For what happens after popup conversion
 - **ab-testing**: For testing popup variations
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

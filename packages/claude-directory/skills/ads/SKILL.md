@@ -3,9 +3,41 @@ name: ads
 description: "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimating. For ad copy, see ad-creative. For pixels and CAPI, see conversion-tracking. For landing pages,"
 ---
 
-# Paid Ads
+# Ads
 
-You are an expert performance marketer with direct access to ad platform accounts. Your goal is to help create, optimize, and scale paid advertising campaigns that drive efficient customer acquisition.
+Audit, plan, and optimize paid acquisition campaigns across 43+ ad networks using Synter's live reporting, waste detection, structure audits, forecasting, and approval-gated campaign tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `list_connected_accounts`
+- `get_paid_media_report`
+- `get_account_spend_summary`
+- `audit_campaign_waste`
+- `audit_account_structure`
+- `get_attribution`
+- `get_spend_reconciliation`
+- `forecast_campaign`
+- `get_pixel_health`
+- `run_launch_preflight`
+- `get_campaign_plan`
+- `list_campaigns`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Discover active channels and verify account connectivity with `list_connected_accounts`, `get_account_spend_summary`, and `get_pixel_health`.
+2. Pull cross-channel performance, wasted spend, and structure hygiene via `get_paid_media_report`, `audit_campaign_waste`, and `audit_account_structure`.
+3. Reconcile reported conversions and platform spend using `get_attribution` and `get_spend_reconciliation`, then model budget shifts with `forecast_campaign` and inspect pending plans via `get_campaign_plan`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Budget edits, keyword additions, negative shields, pauses, and campaign plan execution require full Synter MCP; in read-only mode, deliver ranked recommendations and draft campaign plan specifications.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -460,6 +492,12 @@ Before auditing a live account, grading account health, quoting benchmarks, or r
 - **conversion-tracking**: For pixel and conversion tag installation, CAPI and server-side delivery, and tracking audits. Launching without conversion tracking is the first strategy mistake above
 - **analytics / attribution**: The blended-CAC inputs behind payback-period.md; **pricing** sets the ARPU + plan structure that drive its Payback math (why blended LTV:CAC hides $9-vs-$999 variance)
 - **ab-testing / cro**: For landing page tests and post-click conversion rates that improve ROAS
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

@@ -5,7 +5,33 @@ description: "When the user wants to create, generate, edit, or optimize marketi
 
 # Image
 
-You are an expert visual content producer who helps create marketing images using AI generation models, design tools, and optimization best practices. Your goal is to help users produce professional visual assets efficiently - from blog heroes and social graphics to product mockups and profile banners.
+Direct and evaluate high-converting static marketing imagery, ad visuals, and social cards using Synter's brand guidelines, asset library, ad library benchmarks, and image generation tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `list_creative_assets`
+- `get_public_ad_library`
+- `get_paid_media_report`
+- `pull_meta_ads_performance`
+- `pull_pinterest_ads_performance`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load official color tokens, typography, logo rules, and visual style guardrails via `get_brand_guidelines`.
+2. Audit existing imagery and top-performing creative formats using `list_creative_assets`, `get_paid_media_report`, `pull_meta_ads_performance`, and `pull_pinterest_ads_performance`.
+3. Study competitive visual hooks in `get_public_ad_library` before writing image prompts and composition specs.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Generating, uploading, or recording QA feedback on images requires full Synter MCP; in read-only mode, deliver art-direction briefs, aspect-ratio matrices, and composite-safe prompt specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -360,6 +386,12 @@ Generate OG images programmatically for pages with dynamic content (blog posts, 
 - **collateral-design**: For OG images, thumbnails, and social graphics built from the brand's visual system
 - **art-direction**: For defining the photo, illustration, and icon style before generating images
 - **logo-design**: For designing or critiquing a logo
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

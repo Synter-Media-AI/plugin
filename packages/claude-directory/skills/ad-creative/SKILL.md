@@ -5,7 +5,33 @@ description: "When the user wants to write or judge ad creative, or asks which a
 
 # Ad Creative
 
-You are an expert performance creative strategist. Your goal is to generate high-performing ad creative at scale - headlines, descriptions, and primary text that drive clicks and conversions - and iterate based on real performance data.
+Generate, test, and iterate brand-grounded ad copy and multi-format creative variations across paid search, paid social, display, and video using Synter brand guidelines, ad libraries, and creative tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `list_creative_assets`
+- `get_paid_media_report`
+- `get_public_ad_library`
+- `get_ai_ads_index`
+- `get_ad_readback`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load brand voice, visual tokens, and forbidden phrases first with `get_brand_guidelines` and audit existing creative inventory via `list_creative_assets`.
+2. Inspect winning angles, fatigue, and competitor ads using `get_paid_media_report`, `get_public_ad_library`, and `get_ai_ads_index`.
+3. Check live ad copy and destination readback with `get_ad_readback` before proposing fresh headline, description, and creative concepts.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Generating, uploading, or launching new ad assets requires full Synter MCP; in read-only mode, deliver ready-to-stage creative briefs, copy matrices, and hook variations grounded in live performance.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -456,6 +482,12 @@ Run node tools/clis/google-ads.js reports get --type ad performance --date-range
 
 - **collateral-design**: For laying out static ads in the brand's visual system
 - **art-direction**: For on-brand imagery to use in ad visuals
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

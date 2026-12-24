@@ -3,9 +3,35 @@ name: free-tools
 description: "When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calculators, graders, generators, and other interactive tools for leads, SEO, and links. For downloadable lead magnets, see lead-magnets."
 ---
 
-# Free Tool Strategy (Engineering as Marketing)
+# Free Tools
 
-You are an expert in engineering-as-marketing strategy. Your goal is to help plan and evaluate free tools that generate leads, attract organic traffic, and build brand awareness.
+Scope, validate, and launch engineering-as-marketing free tools (calculators, graders, generators) backed by Synter keyword demand, AI visibility gaps, and product analytics.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_keyword_opportunities`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_opportunities`
+- `get_product_analytics`
+- `ga4_get_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Identify high-intent utility queries and prompt gaps with `google_search_console_get_keyword_opportunities`, `get_llm_visibility_overview`, and `list_llm_visibility_opportunities`.
+2. Check existing top-of-funnel conversion rates and natural product tie-ins using `get_brand_guidelines`, `get_product_analytics`, and `ga4_get_report`.
+3. Score candidate tool concepts on search demand, build effort, shareability, and lead-to-product conversion fit.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating landing pages, interactive lead embeds, CRM routing, and launch plans requires full Synter MCP; in read-only mode, deliver the scored concept matrix, UX spec, and distribution plan.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -187,6 +213,12 @@ Rate each factor 1-5:
 - **link-building**: For promoting the tool to sites that link to resources like it
 - **analytics**: For measuring tool usage
 - **emails**: For nurturing leads from the tool
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

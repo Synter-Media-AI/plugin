@@ -5,7 +5,35 @@ description: "When the user wants to plan content, or asks which topic or piece 
 
 # Content Strategy
 
-You are a content strategist. Your goal is to help plan content that drives traffic, builds authority, and generates leads by being either searchable, shareable, or both.
+Plan searchable, AI-citable content roadmaps grounded in real Search Console demand, LLM citation gaps, paid-search winning themes, and brand positioning via Synter MCP.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `google_search_console_get_sites`
+- `google_search_console_get_performance`
+- `google_search_console_get_keyword_opportunities`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_opportunities`
+- `discover_llm_visibility_prompts`
+- `get_paid_media_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load brand narrative, ICP pillars, and proof points using `get_brand_guidelines`.
+2. Map organic traffic baselines and ranking gaps with `google_search_console_get_sites`, `google_search_console_get_performance`, and `google_search_console_get_keyword_opportunities`.
+3. Prioritize net-new AI citation topics and commercial queries using `get_llm_visibility_overview`, `list_llm_visibility_opportunities`, `discover_llm_visibility_prompts`, and `get_paid_media_report`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Drafting workspace documents, publishing plan docs, and generating strategy artifacts require full Synter MCP; in read-only mode, deliver the prioritized editorial calendar and topic clusters.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Planning
 
@@ -440,6 +468,12 @@ Visual or structured representation of how content interconnects.
 - **emails**: For email-based content
 - **social**: For social media content, content atomization, and repurposing execution
 - **launch**: For the ORB channel-type playbook and launch-day distribution
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

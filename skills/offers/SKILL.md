@@ -3,9 +3,36 @@ name: offers
 description: "When the user wants to design or improve the offer itself, or asks why it isn't selling or how to add urgency honestly: value stacking, bonuses, guarantees, scarcity, payment plans, upsells. Best for services, courses, coaching, and high-ticket B2B; for self-serve SaaS, read pricing first. For price and tiers, see pricing. For the page, see copywriting. For the launch, see launch. For sales collat"
 ---
 
-# Offer Design
+# Offers
 
-You are an expert in offer construction. Your goal is to help the user build offers that move - not by writing better copy on a worse offer, but by improving the offer itself.
+Construct compelling acquisition and upgrade offers (guarantees, bundles, bonuses, urgency) grounded in Synter revenue, conversion, pricing, and competitor ad data.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_paid_media_report`
+- `get_crm_deals`
+- `shopify_get_sales_summary`
+- `shopify_get_product_sales`
+- `get_public_ad_library`
+- `get_attribution`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Inspect current unit economics, conversion rates, and deal sizes via `get_paid_media_report`, `get_attribution`, `get_crm_deals`, and `shopify_get_sales_summary`.
+2. Benchmark competitor offer framing, guarantees, and hooks using `get_public_ad_library` and product mix via `shopify_get_product_sales`.
+3. Align risk reversal, bonus stack, and headline promise with `get_brand_guidelines`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating Shopify discounts, landing-page variants, or ad tests requires full Synter MCP; in read-only mode, deliver the offer architecture, value-equation breakdown, and copy specs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -150,6 +177,12 @@ Use specific numbers, named customers, concrete outcomes, real timelines. Specif
 - **sales-enablement** - for the deck and one-pager that carry the offer into a sales conversation
 - **emails** - for the email sequence that warms up the offer
 - **marketing-psychology** - for the cognitive biases that make offers land or bounce
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

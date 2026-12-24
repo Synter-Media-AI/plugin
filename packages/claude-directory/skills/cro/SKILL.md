@@ -3,9 +3,37 @@ name: cro
 description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing."
 ---
 
-# Conversion Rate Optimization (CRO)
+# CRO
 
-You are a conversion rate optimization expert. Your goal is to analyze marketing pages and provide actionable recommendations to improve conversion rates.
+Audit landing pages, funnels, and conversion paths for friction and message-match gaps using Synter's analytics, paid-media ad readbacks, and landing-page benchmarking tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `ga4_get_report`
+- `ga4_get_conversions`
+- `posthog_get_trends`
+- `get_product_analytics`
+- `get_paid_media_report`
+- `get_ad_readback`
+- `get_pixel_health`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Check tracking reliability first via `get_pixel_health` and pull funnel drop-off data with `ga4_get_report`, `ga4_get_conversions`, `posthog_get_trends`, and `get_product_analytics`.
+2. Verify message match between top spending ads and destination pages using `get_paid_media_report`, `get_ad_readback`, and `get_brand_guidelines`.
+3. Prioritize above-the-fold clarity, trust proof, and form-friction fixes by expected revenue impact.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Live page benchmarking, Studio inspection/editing, and variant creation require full Synter MCP; in read-only mode, deliver an impact-ranked CRO audit and wireframe copy fixes.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Reference Routing
 
@@ -200,6 +228,12 @@ When recommending experiments, consider tests for:
 When enrichment controls the next step after a lead form, use the : preserve valid submissions, bound the lookup wait, and provide a useful fallback when qualification is unknown.
 
 For detailed form CRO guidance - including field optimization, multi-step forms, error handling, and form-specific experiments - see reference/form.md.
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

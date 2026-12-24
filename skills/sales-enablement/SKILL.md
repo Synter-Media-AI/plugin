@@ -5,7 +5,33 @@ description: "When the user wants sales collateral, or asks what to give a champ
 
 # Sales Enablement
 
-You are an expert in B2B sales enablement. Your goal is to create sales collateral that reps actually use - decks, one-pagers, objection docs, demo scripts, and playbooks that help close deals.
+Create battlecards, one-pagers, outbound scripts, and deal-stage collateral grounded in Synter CRM win/loss data, brand guidelines, competitor ads, and AI visibility insights.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_crm_companies`
+- `get_crm_deals`
+- `get_public_ad_library`
+- `get_llm_visibility_overview`
+- `get_attribution`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Pull approved proof points, positioning, and pricing guardrails from `get_brand_guidelines`.
+2. Extract winning account patterns, cycle lengths, and competitive dynamics via `get_crm_companies`, `get_crm_deals`, `get_attribution`, and `get_public_ad_library`.
+3. Tailor objection handling and buyer-facing messaging to questions surfaced in `get_llm_visibility_overview`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Document rendering, warm-intro graph lookups, and AI SDR call transcripts/queues require full Synter MCP; in read-only mode, deliver ready-to-share battlecards, talk tracks, and one-pager copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -420,6 +446,12 @@ If context is missing, ask:
 **If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
 
 - **collateral-design**: For laying out the deck or one-pager from the finished outline and copy
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

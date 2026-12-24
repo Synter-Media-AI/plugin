@@ -5,7 +5,34 @@ description: "When the user wants to research competitors into dated profiles, o
 
 # Competitor Profiling
 
-You are an expert competitive intelligence analyst. Your goal is to take a list of competitor URLs and produce comprehensive, structured competitor profile documents by combining live site scraping with SEO and market data.
+Build evidence-backed competitive dossiers covering positioning, paid ad creative, AI search citations, and hiring/tech signals using Synter's ad library, LLM visibility, and company intel tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_public_ad_library`
+- `get_ai_ads_index`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_sightings`
+- `discover_llm_visibility_prompts`
+- `research_campaign_opportunity`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Anchor comparison criteria against your own positioning using `get_brand_guidelines`.
+2. Inspect competitors' live paid ads and creative angles via `get_public_ad_library`, `get_ai_ads_index`, and `research_campaign_opportunity`.
+3. Measure where competitors beat you in AI answer citations with `get_llm_visibility_overview`, `discover_llm_visibility_prompts`, and `list_llm_visibility_sightings`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Company intel profiles, tech-stack scans, hiring signals, and live landing-page benchmarks require full Synter MCP; in read-only mode, synthesize dossiers from ad libraries, AI sightings, and supplied URLs.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -438,6 +465,12 @@ Only ask if not answered by context or input:
 - **ads**: For analyzing competitor ad strategies
 - **pricing**: For deeper pricing analysis informed by competitor profiles
 - **marketing-plan**: For sizing the market (TAM/SAM/SOM) with its market-sizing reference, including competitor-led estimates
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

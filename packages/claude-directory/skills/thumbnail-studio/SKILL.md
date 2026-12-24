@@ -17,7 +17,7 @@ Design high-contrast, brand-exact thumbnails engineered to pass the blind 1-seco
 
 Always propose **3 distinct variants** testing different hooks and compositions:
 
-1. **Before / After Split Proof:** Left muted slate status quo (`8 AD LOGINS`) vs right clean outcome card (`30+ PLATFORMS. 1 PROMPT.`). Best for tool demos and workflow launches.
+1. **Before / After Split Proof:** Left muted slate status quo (`8 AD LOGINS`) vs right clean outcome card (`43+ PLATFORMS. 1 PROMPT.`). Best for tool demos and workflow launches.
 2. **Expressive Subject + 3-Word Stakes Hook:** High-contrast portrait or focal subject (`>= 50%` canvas height) paired with a `2-4` word display hook. Best for founder commentary and video essays.
 3. **Single Verified Metric / Receipt:** One oversized verified delta or outcome (`-70% CPA`) paired with a `2-3` word qualifier. Zero competing secondary metrics.
 4. **Broadcast Duel (1-Second Livestream & Podcast Card):** Replaces dense 45-word webinar flyers. Large host and guest portrait frames (`>= 45%` height), crisp `3-4` word topic hook, official logos top-right, and top-left `300x60px` kept completely clear for the LinkedIn Live date pill.

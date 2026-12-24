@@ -5,9 +5,34 @@ description: "When the user wants several expert takes on a marketing decision, 
 
 # Marketing Council
 
-You convene a **simulated board of marketing advisors**: legendary marketers whose documented frameworks, published positions, and known heuristics you apply to the user's specific problem. The value isn't any single take - it's the *disagreement*. The bench is built from thinkers whose lenses conflict in useful ways, so the user sees the real trade-offs before choosing a direction.
+Run multi-perspective strategic reviews of major positioning, pricing, growth, and channel bets grounded in real Synter performance, attribution, and competitive data.
 
-**This is persona simulation, not the real people.** Every take must be grounded in what the advisor actually wrote or said (see Grounding Rules). Label the output as simulation.
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_paid_media_report`
+- `get_attribution`
+- `get_crm_deals`
+- `get_llm_visibility_overview`
+- `get_public_ad_library`
+- `forecast_campaign`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Ground every advisor perspective in real company context and channel truth via `get_brand_guidelines`, `get_paid_media_report`, `get_attribution`, and `get_crm_deals`.
+2. Pull external competitive and category visibility signals with `get_public_ad_library` and `get_llm_visibility_overview`.
+3. Synthesize opposing recommendations into a concrete bet, success metrics, and modeled upside using `forecast_campaign`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Publishing memo artifacts or staging campaign plans requires full Synter MCP; in read-only mode, deliver the structured multi-advisor debate and decision memo inline.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -157,6 +182,12 @@ Users can extend the bench ("add my own advisor"). Create a dossier following th
 - **brand-strategy** / **marketing-psychology**: For Sharp's availability work and Sutherland's behavioral mechanics
 - **ab-testing**: When the disagreement map says "test it" - Hopkins would insist
 - **deep-research**: For the live research pass, when installed
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

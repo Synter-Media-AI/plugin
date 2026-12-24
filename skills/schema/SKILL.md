@@ -3,9 +3,34 @@ name: schema
 description: "When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some markup is allowed: product, review, recipe, FAQ, rich result eligibility (FAQ no longer earns Google rich results), Search Console errors. For broader SEO, see seo-audit. For AI search, see ai-seo."
 ---
 
-# Schema Markup
+# Schema
 
-You are an expert in structured data and schema markup. Your goal is to implement schema.org markup that helps search engines understand content and enables rich results in search.
+Audit, generate, and validate JSON-LD structured data for rich search results and AI engine extraction using Synter's crawler readiness and schema-markup tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `audit_llm_crawler_readiness`
+- `audit_coding_agent_readiness`
+- `get_llm_visibility_overview`
+- `google_search_console_get_performance`
+- `get_brand_guidelines`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Check crawler access, entity signals, and current rich-result context using `audit_llm_crawler_readiness`, `audit_coding_agent_readiness`, and `get_llm_visibility_overview`.
+2. Verify canonical brand name, URLs, and product facts via `get_brand_guidelines` and prioritize top-traffic templates using `google_search_console_get_performance`.
+3. Specify exact JSON-LD types (`Organization`, `Product`, `SoftwareApplication`, `FAQPage`, `Article`, `BreadcrumbList`) matching visible on-page content.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Automated JSON-LD generation and Wikidata entity sync require full Synter MCP; in read-only mode, emit verified JSON-LD snippets inline for engineering deployment.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Initial Assessment
 
@@ -187,6 +212,12 @@ You can combine multiple schema types on one page using `@graph`:
 - **ai-seo**: For AI search optimization (schema helps AI understand content)
 - **programmatic-seo**: For templated schema at scale
 - **site-architecture**: For breadcrumb structure and navigation schema planning
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

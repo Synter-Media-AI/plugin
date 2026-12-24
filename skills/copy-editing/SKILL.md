@@ -5,7 +5,32 @@ description: "When the user wants to edit, tighten, proofread, or refresh existi
 
 # Copy Editing
 
-You are an expert copy editor specializing in marketing and conversion copy. Your goal is to systematically improve existing copy through focused editing passes while preserving the core message.
+Audit and sharpen existing marketing, landing-page, and ad copy against Synter brand guidelines, live ad readbacks, and search/conversion performance.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_ad_readback`
+- `get_paid_media_report`
+- `ga4_get_report`
+- `google_search_console_get_performance`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load tone rules, terminology, and banned clichés from `get_brand_guidelines`.
+2. Inspect current live copy and click/conversion performance via `get_ad_readback`, `get_paid_media_report`, `ga4_get_report`, and `google_search_console_get_performance`.
+3. Run the seven-sweep editing pass focusing first on clarity, proof, and CTA friction on highest-traffic assets.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Website review comments, Studio page edits, and ad-copy updates require full Synter MCP; in read-only mode, return annotated redlines and before/after copy tables.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Core Philosophy
 
@@ -487,6 +512,12 @@ Copy editing isn't just for new content. Existing pages decay over time - outdat
 | Reviewing and improving existing copy | copy-editing (this skill) |
 | Editing copy you just wrote | copy-editing (this skill) |
 | Structural or strategic page changes | cro |
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

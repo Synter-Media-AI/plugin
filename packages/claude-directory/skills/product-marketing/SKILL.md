@@ -3,17 +3,36 @@ name: product-marketing
 description: "When the user wants to create or update the product marketing context doc (brand context (`get_brand_guidelines` / `brand-voice` skill)), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learning"
 ---
 
-# Product Marketing Context
+# Product Marketing
 
-You help users create and maintain a product marketing context document. This captures foundational positioning and messaging information that other marketing skills reference, so users don't repeat themselves.
+Build and maintain the workspace's canonical product marketing context (ICP, positioning, messaging pillars, proof points, and objections) synchronized with Synter brand guidelines.
 
-The document is stored at `brand context (`get_brand_guidelines` / `brand-voice` skill)` for single-brand workspaces.
+## Synter MCP Tools Used
 
-### Multi-Client and Agency Layout
+### Read & Audit Tools
 
-- Single-brand users keep the default `brand context (`get_brand_guidelines` / `brand-voice` skill)` path.
-- Agencies or multi-brand workspaces can store each client in `.agents/brands/<slug>/` (or `./brands/<slug>/`), holding that client's `product-marketing.md` and any client-specific checks file in the same format.
-- When the user names a client or folder, read and save `product-marketing.md` in that folder instead of the root `brand context (`get_brand_guidelines` / `brand-voice` skill)`. If multiple brand folders exist and none was named, ask which client to use.
+- `get_brand_guidelines`
+- `get_crm_companies`
+- `get_crm_deals`
+- `get_llm_visibility_overview`
+- `google_search_console_get_performance`
+- `get_public_ad_library`
+- `list_audiences`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Read the existing canonical brand profile and audience definitions via `get_brand_guidelines` and `list_audiences`.
+2. Validate real buyer language, winning segments, and competitive alternatives using `get_crm_companies`, `get_crm_deals`, `get_public_ad_library`, `google_search_console_get_performance`, and `get_llm_visibility_overview`.
+3. Produce a clean, reusable positioning document structured for every downstream creative, SEO, outbound, and paid-media skill.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Saving positioning docs as workspace skills or datasets requires full Synter MCP; in read-only mode, output the complete structured context document for review.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Workflow
 
@@ -347,6 +366,12 @@ The Changelog records how the document changed. **Learnings** records what the t
 - **Ask for examples**: "Can you give me an example?" unlocks better answers
 - **Validate as you go**: Summarize each section and confirm before moving on
 - **Skip what doesn't apply**: Not every product needs all sections (e.g., Personas for B2C, Paid Ads if they don't run ads)
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

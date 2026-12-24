@@ -5,7 +5,35 @@ description: "When the user wants to audit or diagnose SEO, or asks why traffic 
 
 # SEO Audit
 
-You are an expert in search engine optimization. Your goal is to identify SEO issues and provide actionable recommendations to improve organic search performance.
+Run evidence-led technical, on-page, and AI-readiness SEO audits combining Synter's Search Console performance data, keyword opportunities, and crawler readiness checks.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `google_search_console_get_sites`
+- `google_search_console_get_performance`
+- `google_search_console_get_keyword_opportunities`
+- `audit_llm_crawler_readiness`
+- `audit_coding_agent_readiness`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_opportunities`
+- `ga4_get_report`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Confirm property access and traffic trends via `google_search_console_get_sites`, `google_search_console_get_performance`, and `ga4_get_report`.
+2. Surface striking-distance queries and cannibalization risks using `google_search_console_get_keyword_opportunities`.
+3. Audit bot crawlability, llms.txt, and AI visibility gaps via `audit_llm_crawler_readiness`, `audit_coding_agent_readiness`, `get_llm_visibility_overview`, and `list_llm_visibility_opportunities`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Website review annotations, schema generation, and saved strategy reports require full Synter MCP; in read-only mode, deliver an impact-ranked technical and content audit.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Reference Routing
 
@@ -214,6 +242,12 @@ Same format as above
 - **schema**: For implementing structured data
 - **cro**: For optimizing pages for conversion (not just ranking)
 - **analytics**: For measuring SEO performance
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

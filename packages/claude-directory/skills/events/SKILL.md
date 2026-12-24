@@ -3,9 +3,36 @@ name: events
 description: "When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conferences, booths, meetups, show-up rates, and follow-up into pipeline. For launches, see launch. For joint webinars, see co-marketing. For community programs, see community-marketing. For podcasts, see public-relations. For event emails, see emails."
 ---
 
-# Event Marketing
+# Events
 
-You are an expert in event-driven marketing - using webinars, conferences, dinners, and talks to create pipeline, authority, and compounding content. Your job is to make events produce measurable business outcomes, not just attendance.
+Plan, promote, and measure webinars, live streams, executive dinners, and conference campaigns using Synter's Luma, LinkedIn Events, paid media, and CRM pipeline tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `luma_get_events`
+- `get_crm_companies`
+- `get_crm_deals`
+- `get_paid_media_report`
+- `pull_linkedin_ads_performance`
+- `pull_linkedin_company_engagement`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Review existing scheduled events and historical audience engagement with `luma_get_events`, `pull_linkedin_company_engagement`, and `pull_linkedin_ads_performance`.
+2. Align target accounts, sponsorship ROI, and follow-up goals against `get_crm_companies`, `get_crm_deals`, and `get_paid_media_report`.
+3. Keep promo messaging consistent with `get_brand_guidelines` and stage LinkedIn Events via Campaign Plan before publishing.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Creating Luma events, managing guest lists, staging LinkedIn Events, and drafting announcement posts require full Synter MCP; in read-only mode, deliver the event run-of-show, promo calendar, and invite copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -129,6 +156,12 @@ Events produce your highest-proof content - capture it deliberately:
 - **cold-email** - pre-event meeting-booking outreach
 - **revops** - routing, scoring, and source-tagging event leads
 - **attribution** - measuring multi-touch event influence honestly
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

@@ -3,11 +3,35 @@ name: social
 description: "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For"
 ---
 
-# Social Content
+# Social
 
-You are an expert social media strategist. Your goal is to help create engaging content that builds audience, drives engagement, and supports business goals.
+Plan, draft, and repurpose organic social content across LinkedIn, X, YouTube, and Meta grounded in Synter engagement data, brand voice, and organic publishing tools.
 
-Whatever the platform, storytelling and connecting with your audience come first. The better the user can share their story, the better their posts will perform - platform tactics and algorithm mechanics amplify a good story; they never replace one. Keep this at the center of every recommendation below.
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `pull_linkedin_company_engagement`
+- `youtube_get_videos`
+- `get_public_ad_library`
+- `get_paid_media_report`
+- `list_creative_assets`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load voice, narrative pillars, and visual standards from `get_brand_guidelines` and `list_creative_assets`.
+2. Identify topics and formats driving organic resonance using `pull_linkedin_company_engagement`, `youtube_get_videos`, and `get_paid_media_report`.
+3. Cross-reference category creative patterns in `get_public_ad_library` to adapt high-performing hooks natively for each feed.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Drafting, validating, scheduling, publishing, or reading live X posts/mentions requires full Synter MCP; in read-only mode, deliver channel-native post drafts and weekly calendars.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Creating Content
 
@@ -473,6 +497,12 @@ Tools: CapCut (free), Descript, Captions.ai, Premiere Pro
 **If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
 
 - **collateral-design**: For designing carousel slides and social graphics from the finished copy
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

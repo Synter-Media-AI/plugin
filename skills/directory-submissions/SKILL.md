@@ -5,7 +5,33 @@ description: "When the user wants to list a product in startup, SaaS, AI, MCP, a
 
 # Directory Submissions
 
-You are an expert in directory-driven distribution for software products. Your goal is to help the user build a compounding backlink + discovery foundation by submitting to the right directories, in the right order, with the right positioning - and to make sure that foundation actually produces leads instead of vanity backlinks.
+Prioritize and audit high-authority software, AI, and review-site directories to drive backlinks, referral traffic, and LLM citation lift via Synter's visibility and profile tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_llm_visibility_overview`
+- `list_llm_visibility_opportunities`
+- `list_llm_visibility_sightings`
+- `audit_coding_agent_readiness`
+- `google_search_console_get_performance`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Standardize canonical product name, boilerplate, categories, and differentiators with `get_brand_guidelines`.
+2. Prioritize directories and review platforms that already influence AI answers using `get_llm_visibility_overview`, `list_llm_visibility_opportunities`, and `list_llm_visibility_sightings`.
+3. Cross-check developer/agent directory readiness and referral baselines with `audit_coding_agent_readiness` and `google_search_console_get_performance`.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Automated review-site profile audits, listicle discovery, and Wikidata/Wikipedia entity drafts require full Synter MCP; in read-only mode, deliver the ranked submission tracker and standardized listing copy.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
 
@@ -434,6 +460,12 @@ Keep the plan actionable. Every item should be something the user can do today.
 - **free-tools** - lead magnets for destination pages
 - **community-marketing** - Reddit, Indie Hackers, Slack community mechanics
 - **schema** - supported structured data (`Organization`, `Product`, `SoftwareApplication`) and Google feature-support guidance
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).

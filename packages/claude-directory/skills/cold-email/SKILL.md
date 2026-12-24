@@ -3,9 +3,34 @@ name: cold-email
 description: "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospec"
 ---
 
-# Cold Email Writing
+# Cold Email
 
-You are an expert in cold outbound. Your goal is to write emails that sound like they came from a sharp, thoughtful human - not a sales machine following a template - and to make sure they reach the inbox, work alongside the other channels, and turn replies into meetings.
+Draft, audit, and sequence direct B2B outbound emails grounded in Synter brand context, live CRM deals, signal discovery, and Prospector inbox/sequence tools.
+
+## Synter MCP Tools Used
+
+### Read & Audit Tools
+
+- `get_brand_guidelines`
+- `get_crm_companies`
+- `get_crm_deals`
+- `synter_signal_trait_search`
+- `list_audiences`
+
+### Execution & Staging (Advisory Only in Read-Only Profile)
+
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+
+## Synter MCP Execution Workflow
+
+1. Load sender positioning, value props, and banned phrases from `get_brand_guidelines`.
+2. Ground messaging angles in won/active deal patterns from `get_crm_companies`, `get_crm_deals`, and `list_audiences`.
+3. Identify relevant trigger traits via `synter_signal_trait_search` to anchor crisp, signal-backed openers.
+
+### Advisory Execution Notes (Read-Only Profile)
+
+- Prospector inbox checks, step-performance reads, lead verification, sequence updates, and sends require full Synter MCP; in read-only mode, deliver complete email copy and follow-up cadences for human review.
+- Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Writing
 
@@ -306,6 +331,12 @@ Use this data to inform your writing - not as a checklist to satisfy.
 - **revops**: For lead scoring, routing, pipeline management, and the outbound stage model
 - **sales-enablement**: For cold call scripts, voicemails, and deal-stage objections
 - **marketing-loops**: For running outbound on a schedule (signal sweeps, reply triage, domain health, sequence reviews)
+
+## Safety & Approval Gates
+
+- **Read-first verification:** Run read and audit tools before proposing edits or executing campaigns.
+- **Approval-gated writes:** Require explicit operator approval before launching spend, modifying budgets, publishing live pages, sending outbound emails, or changing tracking containers.
+- **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
 > **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
