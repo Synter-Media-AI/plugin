@@ -42,8 +42,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
         self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(files['.claude-plugin/icon.png'], (mod.ROOT / '.claude-plugin/icon.png').read_bytes())
-        self.assertTrue(files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'))
+        self.assertTrue(files['assets/logo.png'].startswith(b'\x89PNG\r\n\x1a\n'))
+        self.assertNotIn('.claude-plugin/icon.png', files)
         self.assertNotIn(b'SessionStart shell hook', files['skills/help/SKILL.md'])
         for name in files:
             self.assertFalse((mod.ROOT / 'packages/claude-directory' / name).stat().st_mode & 0o111)
@@ -52,7 +52,8 @@ class PackageTests(unittest.TestCase):
     def test_directory_rejects_local_execution_and_unknown_files(self):
         _, files = mod.collect(mod.ROOT, 'claude-directory')
         for name, value in [('scripts/run.sh', b'echo test'), ('.env', b'fake'),
-                            ('.claude-plugin/icon.png', b'not-a-png'),
+                            ('.claude-plugin/icon.png', b'\x89PNG\r\n\x1a\n'),
+                            ('assets/logo.png', b'not-a-png'),
                             ('skills/help/.hidden.md', b'hidden'),
                             ('skills/help/SKILL.md', b'!`echo test`'),
                             ('skills/help/SKILL.md', b'Run `curl https://example.com`'),
@@ -64,10 +65,10 @@ class PackageTests(unittest.TestCase):
                             ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
             with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                 mod.validate_claude_directory({**files, name: value})
-        without_icon = dict(files)
-        without_icon.pop('.claude-plugin/icon.png')
+        without_logo = dict(files)
+        without_logo.pop('assets/logo.png')
         with self.assertRaises(ValueError):
-            mod.validate_claude_directory(without_icon)
+            mod.validate_claude_directory(without_logo)
         changed = dict(files)
         manifest = json.loads(files['.claude-plugin/plugin.json'])
         manifest['hooks'] = {}
@@ -116,14 +117,14 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '056c4d8cee5d844431615e1b429b1806ae9201338724f2668d864a473cb6e5db',
-            'claude-directory': '37dc5587b25644a0748ecf997c74b2aee1efc4c00204c11b18c14ce0af4a3057',
-            'openai': '1a98bd79483ab9bf6cb44ab31867ec03e3a0cb1791bcd3d718bb23a4edb82e69',
-            'openai-new-draft': 'f3fe392028b0e5dce030acfcc963b48452cfcb85d6571c8e60641b84a69136b0',
+            'claude': 'd01f2f7495d8accbd253725244c0f9c1c2699d7f2a8fdb801c94fd738257bdae',
+            'claude-directory': '84b31a4fd174fb707ca144cc41b502ff610909d4c3340e493c4728b2a6b369bb',
+            'openai': '23c6df4357ed2a7f264d29ee4c19dd2233f32e345b054c22d667e0f42e08dc53',
+            'openai-new-draft': '25b6035a7c2992841c73b31ed9aa2be2feb8ad51245f3f84a2e675b19013328e',
         }
-        # Snapshot after v2.0.1 Claude Directory policy hotfix: 120 read-only tools,
-        # 50 skills, 12 instant commands, 8 specialist agents, no promo copy or
-        # image filename references in markdown, and Promotion and attribution disclosure.
+        # Snapshot after v2.0.2 Claude Directory image-set fix: preserves live
+        # v1.3.3 assets/logo.png only (no .claude-plugin/icon.png), keeping all
+        # 120 read-only tools, 50 skills, 12 commands, 8 agents, and v2.0.1 policy fixes.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

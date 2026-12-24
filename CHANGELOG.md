@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.2] - 2026-12-24
+
+### Changed
+- Removed `packages/claude-directory/.claude-plugin/icon.png` so the Claude Directory update preserves the exact live `v1.3.3` image set (`assets/logo.png`, blob `42ca40564c257ecd4a37052a2a56e4c772f0e305`) and clears the automatic `AUTO_REFUSED` ("Images or fonts that can't be checked") check.
+- Updated `scripts/build-packages.py` (`validate_claude_directory`) and `scripts/test_build_packages.py` to enforce `assets/logo.png` only in `packages/claude-directory/` (keeping root `.claude-plugin/icon.png` untouched for other targets) and bumped manifests to `2.0.2`.
+
 ## [2.0.1] - 2026-12-24
 
 ### Changed
