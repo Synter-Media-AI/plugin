@@ -119,12 +119,13 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '7a0b5b39b5d4262f2bb5f6dd7d81212860933ad093a4e7bd99cea45a75d58697',
-            'claude-directory': '28da30cc80f39ddff15afac272e87171d326a7142fe381b1977e69789c1f17c4',
-            'openai': 'f385ff3325e2cb366db7498da8dd01c691af913f1d80708c6bd64dc6b86f49ed',
-            'openai-new-draft': 'c743363026cdc8873c510e1050f3de33deef7445434e6ebef44e6b98b30fc055',
+            'claude': '5d08eb2c37a0c1c74a81e06759aa6ac0ac7092557f6bea3072a327cdbed00e15',
+            'claude-directory': '759647b5ccf3ef7fae68a089e21480c0a6c6d45e765f8a756ed90db2e2ac84a3',
+            'openai': 'dff2d860c54fad2f3b3de103a79d342e6fc5aa5bf1478676bcfb1b9bbb9edf68',
+            'openai-new-draft': '7f7c0c0870500469b1c4475e4c0a1b66e8ea2c890fea7f61caeeaa2f4ef3a8fb',
         }
-        # Snapshot after v2.4.1 Claude Directory policy cleanup: 120 read-only tools,
+        # Snapshot after v2.4.3 OpenAI Org #1 listing alignment (Business & Operations,
+        # /support, and developerName "Synter" preserved on openai-new-draft). 120 read-only tools,
         # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
         # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
         # or image/font filename references in markdown, and Promotion and attribution disclosure.
@@ -166,7 +167,9 @@ class PackageTests(unittest.TestCase):
         _, files = mod.collect(mod.ROOT, 'openai-new-draft')
         manifest = json.loads(files['plugin.json'])
         self.assertEqual(manifest['name'], 'synter')
-        self.assertEqual(manifest['extensions']['com.openai']['interface']['developerName'], 'JOEL SAMUEL HORWITZ')
+        self.assertEqual(manifest['extensions']['com.openai']['interface']['developerName'], 'Synter')
+        self.assertEqual(manifest['extensions']['com.openai']['interface']['category'], 'Business & Operations')
+        self.assertEqual(manifest['extensions']['com.openai']['interface']['supportURL'], 'https://synterai.com/support')
         mcp = json.loads(files['mcp.json'])
         self.assertEqual(mcp['mcpServers']['synter']['extensions']['com.openai']['auth'], mod.OPENAI_AUTH)
         mod.validate_openai_mcp(mcp)

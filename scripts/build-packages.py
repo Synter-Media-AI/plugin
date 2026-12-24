@@ -127,7 +127,7 @@ def collect(root, target):
         listing = portable['extensions']['com.openai']['interface']
         if target == 'openai':
             listing['displayName'] = submission['displayName']
-        listing['developerName'] = submission['developerName']
+            listing['developerName'] = submission['developerName']
         files['plugin.json'] = encoded(portable)
     else:
         raise ValueError('Unknown build target')
