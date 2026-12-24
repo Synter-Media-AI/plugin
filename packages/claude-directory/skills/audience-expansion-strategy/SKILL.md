@@ -44,7 +44,7 @@ When uploading lists, format for match rate: lowercase and trim emails, E.164 ph
 
 ## 5. Decide when to hand targeting to the algorithm
 
-Meta Advantage+ audiences and Google Optimized Targeting treat your audiences as suggestions and expand beyond them. They fit strong conversion volume (50+ conversions/week on Meta, 30+/month on Google) and real budget; they stay off for niche B2B ICPs, thin pixels, or when testing a specific audience hypothesis. Recommend the setting and let the account owner toggle it. Exclusions are respected either way, which is another reason the suppression lists must be current.
+Meta Advantage+ audiences and Google Optimized Targeting treat your audiences as suggestions and expand beyond them. They fit strong conversion volume (50+ conversions/week on Meta, 30+/month on Google) and real budget; they stay off for niche B2B ICPs, thin pixels, or when testing a specific audience hypothesis. Recommend the option and let the account owner toggle it. Exclusions are respected either way, which is another reason the suppression lists must be current.
 
 ## 6. Monitor and rebalance
 

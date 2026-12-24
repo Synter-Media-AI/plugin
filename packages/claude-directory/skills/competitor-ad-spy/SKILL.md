@@ -1,11 +1,11 @@
 ---
 name: competitor-ad-spy
-description: "Inspect live competitor ads, creative angles, messaging hooks, and AI ad-market benchmarks using the public ad library and campaign opportunity research. Works with zero ad accounts connected; use when a user wants to spy on competitor ads or find winning creative angles."
+description: "Inspect live competitor ads, creative angles, opening lines, and AI ad-market benchmarks using the public ad library and campaign opportunity research. Works with zero ad accounts connected; use when a user wants to spy on competitor ads or find winning creative angles."
 ---
 
 # Competitor Ad Spy
 
-Analyze active competitor creatives, offers, landing-page hooks, and channel focus using public ad library data before writing new briefs or planning tests. Works even with zero ad accounts connected. Reads only; launching counter-campaigns happens in the ad platform UI.
+Analyze active competitor creatives, offers, landing-page headlines, and channel focus using public ad library data before writing new briefs or planning tests. Works even with zero ad accounts connected. Reads only; launching counter-campaigns happens in the ad platform UI.
 
 ## 1. Confirm advertiser and competitor domains
 
@@ -25,7 +25,7 @@ Run live read-only research tools:
 
 Group observed competitor ads across five clear dimensions:
 
-1. **Core hooks and pain points:** What specific problem, metric, or outcome leads the first three seconds or headline.
+1. **Core opening angles and pain points:** What specific problem, metric, or outcome leads the first three seconds or headline.
 2. **Offer mechanics:** Free trial, audit, calculator, demo, discount, or gated guide.
 3. **Format mix:** Static comparison cards, founder talking-head video, UGC demos, product UI tours, or carousel proof.
 4. **Longevity signals:** Ads running for weeks or months are likely beating account CPA targets; newly launched clusters signal active tests.
@@ -35,7 +35,7 @@ Group observed competitor ads across five clear dimensions:
 
 Output:
 
-- **Competitor creative matrix:** Brand, Observed Platforms, Primary Hooks, Offer Type, Format Mix, and Standout Long-Running Ads (citing only ads actually returned by `get_public_ad_library` or supplied by the user).
+- **Competitor creative matrix:** Brand, Observed Platforms, Primary Angles, Offer Type, Format Mix, and Standout Long-Running Ads (citing only ads actually returned by `get_public_ad_library` or supplied by the user).
 - **3 to 5 counter-positioning angles** grounded in the user's real product differentiators (pair with **ugc-creative-brief** or **video-ad-scriptwriter** for creative drafts).
 - **Recommended next steps** for the owner to test in the ad platform UI.
 

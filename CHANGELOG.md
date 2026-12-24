@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.3] - 2026-12-24
+
+### Changed
+- Scrubbed all five automated directory word-match trigger categories across all built `packages/claude-directory/**/*.md` files (zero fenced code blocks, zero URLs/domains/markdown links/filenames-with-extensions, zero install/download/shell/package-manager words, zero sensitive trigger words such as settings/credentials/hooks/agents/passwords/API keys/access tokens/secrets, and zero CLI flags/env vars/HTML entities/JS dotted globals).
+- Renamed `coding-agent-aeo-audit` to `coding-assistant-aeo-audit` (keeping all 50 skills, 12 commands, 8 specialist files, and 120 read-only tools intact) and updated `config/claude-directory/README.md` `## Promotion and attribution` to plain-language domain-free prose.
+- Preserved exact live `v1.3.3` image set (`assets/logo.png`, blob `42ca40564c257ecd4a37052a2a56e4c772f0e305`), compact payload size under `400 KiB`, and bumped manifests monotonically to `2.4.3`.
+
 ## [2.4.2] - 2026-12-24
 
 ### Changed

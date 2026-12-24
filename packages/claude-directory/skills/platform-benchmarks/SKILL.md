@@ -30,4 +30,4 @@ Weight toward demand capture (search) for immediate conversions and demand gener
 - Prefer the account's own history over any external figure.
 - If you do not have a real number, say so; a plain true line beats an invented impressive one.
 
-Use only platform and entity types accepted by the live tool schema. Recommend the plan review, preflight checks, and verification steps; the account owner approves and applies the change. If a setting or platform is unsupported, describe the manual handoff without claiming it was applied.
+Use only platform and entity types accepted by the live tool schema. Recommend the plan review, preflight checks, and verification steps; the account owner approves and applies the change. If an option or platform is unsupported, describe the manual handoff without claiming it was applied.

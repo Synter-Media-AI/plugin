@@ -1,6 +1,6 @@
 ---
 name: tiktok-creative-insights
-description: "Audit TikTok Ads campaign performance, creative insights, hook retention, fatigue signals, and CPA efficiency across connected TikTok ad accounts. Use when a user asks how TikTok ads are performing, which videos are fatiguing, or what hooks to brief next."
+description: "Audit TikTok Ads campaign performance, creative insights, 3-second thumbstop retention, fatigue signals, and CPA efficiency across connected TikTok ad accounts. Use when a user asks how TikTok ads are performing, which videos are fatiguing, or what opening angles to brief next."
 ---
 
 # TikTok Creative Insights Audit
@@ -11,7 +11,7 @@ Diagnose which TikTok creatives drive profitable conversions and which videos ar
 
 Call `list_connected_accounts` and confirm **Platform**, **Account Name**, and **Account ID** for TikTok Ads.
 
-No TikTok Ads account connected yet? Paste a TikTok Ads Manager CSV export or creative-level screenshot for an instant hook, hold, and CPA audit (see **csv-screenshot-ad-audit**), or connect read-only via `get_connect_link`.
+No TikTok Ads account connected yet? Paste a TikTok Ads Manager CSV export or creative-level screenshot for an instant thumbstop, hold, and CPA audit (see **csv-screenshot-ad-audit**), or connect read-only via `get_connect_link`.
 
 ## 2. Pull TikTok performance, creative insights, and assets
 
@@ -25,10 +25,10 @@ Query comparable windows (last 7 days vs prior 7 days, plus last 30 days) so cre
 
 Classify active TikTok creatives by where viewers drop off:
 
-- **Weak hook (low thumbstop / low CTR, rising CPM):** The first 2 to 3 seconds fail to interrupt scroll. Recommend testing 3 new visual or verbal opening hooks on the same core body.
+- **Weak opening (low thumbstop / low CTR, rising CPM):** The first 2 to 3 seconds fail to interrupt scroll. Recommend testing 3 new visual or verbal opening angles on the same core body.
 - **Weak body or offer (strong CTR, weak conversion rate):** Viewers click out of curiosity, but the landing page or offer fails to match the video promise (see **landing-page-cro-audit**).
 - **Creative fatigue (rising frequency + climbing CPA over 7 to 14 days):** Former winner is saturating its audience (see **creative-fatigue-detector**). Recommend fresh UGC iterations rather than raising bids.
-- **Scale winner (stable CPA at or below target with repeatable conversions):** Recommend graduating into controlled budget steps (see **kill-or-scale**) and producing sibling hook variants (see **ugc-creative-brief** and **video-ad-scriptwriter**).
+- **Scale winner (stable CPA at or below target with repeatable conversions):** Recommend graduating into controlled budget steps (see **kill-or-scale**) and producing sibling opening-line variants (see **ugc-creative-brief** and **video-ad-scriptwriter**).
 
 ## 4. Deliver the TikTok creative scorecard
 
@@ -36,7 +36,7 @@ Output:
 
 1. **Account and creative summary:** Account ID, Spend, Impressions, CTR, CPM, Conversions, CPA/ROAS, and 7-day trend.
 2. **Winner vs Fatigue table:** Top creatives to keep scaling, fatiguing creatives to refresh, and bleeders to pause.
-3. **Next creative batch brief:** 3 concrete hook and angle tests grounded in observed winners for the owner to produce and upload in TikTok Ads Manager.
+3. **Next creative batch brief:** 3 concrete opening-line and angle tests grounded in observed winners for the owner to produce and upload in TikTok Ads Manager.
 
 ## Rules
 

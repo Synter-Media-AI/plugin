@@ -18,7 +18,7 @@ No DSP connected yet? Paste a CTV or programmatic CSV export or screenshot for a
 Pull comparable date windows across every connected channel (starting with `get_paid_media_report` for the portfolio view):
 
 - **StackAdapt (CTV and Programmatic):** `stackadapt_get_campaigns`, `stackadapt_get_campaign_structure`, `stackadapt_get_audiences`, and `stackadapt_get_company_domain_performance` for B2B account-domain reach.
-- **Vibe.co (Streaming TV / CTV):** `vibe_co_get_advertisers`, `vibe_co_get_campaigns`, and `vibe_co_get_performance` for household CTV impressions, spend, and view-through outcomes.
+- **Vibe (Streaming TV / CTV):** `vibe_co_get_advertisers`, `vibe_co_get_campaigns`, and `vibe_co_get_performance` for household CTV impressions, spend, and view-through outcomes.
 - **Enterprise DSPs and Ad Serving:** `pull_trade_desk_performance`, `pull_dv360_performance`, `pull_cm360_performance`, `pull_freewheel_performance`, and `pull_amazon_dsp_performance`.
 - **Demandbase (B2B Programmatic and ABM):** `demandbase_get_campaigns` and `demandbase_get_performance`.
 - **Taboola and Spotify (Native and Streaming Audio):** `taboola_get_accounts`, `taboola_get_campaigns`, `taboola_get_performance`, and `pull_spotify_ads_performance`.

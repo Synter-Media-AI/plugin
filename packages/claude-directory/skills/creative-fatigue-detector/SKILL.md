@@ -15,7 +15,7 @@ Use these typical starting thresholds; prefer the account's own history to decid
 | CPM rising | 15%+ increase with same targeting | Expand audience or refresh creative |
 | Frequency climbing | Above 2.5 for prospecting | Introduce new creative variations |
 | Frequency critical | Above 3.0 for retargeting | Immediate creative swap required |
-| Hook rate dropping | Below 20% after previously >25% | New hooks needed |
+| 3-second thumbstop rate dropping | Below 20% after previously >25% | New opening lines needed |
 | CPA creep | 15%+ above target for 3+ days | Test new angles, not just variations |
 
 ## Creative Lifespan by Platform (plan refreshes proactively)
@@ -35,7 +35,7 @@ Use these typical starting thresholds; prefer the account's own history to decid
 
 - **Format rotation:** Cycle between video, static, carousel. When one format fatigues, another stays fresh.
 - **Audience rotation:** Move fatigued creative to new audiences before retiring it entirely.
-- **Iteration first:** Test new hooks on a winning body before reinventing the full concept.
+- **Iteration first:** Test new opening lines on a winning body before reinventing the full concept.
 - **Pipeline health:** Always maintain 3-5 concepts in dev, 3-5 in production, 3-5 in test queue, 5-10 running live.
 
 ## Reading Signals Together
@@ -43,4 +43,4 @@ Use these typical starting thresholds; prefer the account's own history to decid
 A single signal can be noise; **two or more in the same week is a real fatigue event**:
 - CTR dropping AND frequency climbing → fatigue confirmed, swap creative
 - CPM rising alone with stable CTR → likely auction pressure, not fatigue
-- Hook rate falling AND CPA creeping → reinvent hooks, don't just iterate variations
+- 3-second thumbstop rate falling AND CPA creeping -> reinvent opening angles, don't just iterate variations

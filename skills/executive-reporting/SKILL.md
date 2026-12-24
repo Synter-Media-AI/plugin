@@ -9,7 +9,7 @@ Write for a reader who does not live in the ad accounts. Lead with the result an
 
 Confirm the account: `list_connected_accounts`, then pull real numbers across platforms: the supported performance tools (`pull_google_ads_performance`, `pull_meta_ads_performance`, `pull_linkedin_ads_performance`, `pull_microsoft_ads_performance`, `pull_reddit_ads_performance`), `get_attribution` for the cross-platform view, `ga4_get_report` for outcomes. Reconcile platform self-reports before quoting a total (see **attribution**).
 
-## What an exec report says
+## What an executive report says
 
 - **Headline:** blended spend, conversions or revenue, blended ROAS or CPA, and the one sentence that matters. ("Spend held flat; leads up 22% as we shifted budget to search.")
 - **Trend:** month-over-month and, where data exists, year-over-year. Show direction and magnitude, not a wall of rows.

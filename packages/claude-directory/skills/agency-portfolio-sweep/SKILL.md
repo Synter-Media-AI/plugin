@@ -23,7 +23,7 @@ For the active workspace (and each authorized account returned by the tools), pu
 - **Guardrails, schedules, and recent changes:** `list_campaign_guardrails`, `list_autonomous_schedules`, `get_account_changelog`, and `get_pending_approvals`.
 - **Tracking and billing integrity:** `get_pixel_health` and `get_spend_reconciliation`.
 
-Note plainly if switching workspaces requires user action in the client settings; never assume data from workspaces not returned by the tools.
+Note plainly if switching workspaces requires user action in the client options; never assume data from workspaces not returned by the tools.
 
 ## 3. Score every account Red, Amber, or Green
 

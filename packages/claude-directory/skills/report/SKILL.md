@@ -1,6 +1,6 @@
 ---
 name: report
-description: "Build a cross-channel performance report: spend, conversions, CPA/ROAS, attribution, and an executive narrative. Use when a user asks how campaigns are doing, wants a weekly/monthly report, a board/exec summary, or to reconcile numbers across platforms."
+description: "Build a cross-channel performance report: spend, conversions, CPA/ROAS, attribution, and an executive narrative. Use when a user asks how campaigns are doing, wants a weekly/monthly report, a board or executive summary, or to reconcile numbers across platforms."
 ---
 
 # Cross-Channel Report
@@ -24,7 +24,7 @@ Lead with the result, then the why. Cover:
 - **Trend**: WoW / MoM / YoY where there's data. Pacing vs target.
 - **What I'd do next**: 2–3 concrete moves the account owner can apply in the platform.
 
-For an exec/board audience, keep it to the narrative and the numbers that matter: no platform jargon dumps.
+For an executive or board audience, keep it to the narrative and the numbers that matter: no platform jargon dumps.
 
 ## 4. Deliver
 

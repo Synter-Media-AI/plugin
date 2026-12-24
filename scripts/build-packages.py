@@ -165,6 +165,23 @@ def validate_claude_directory(files):
         raise ValueError('Directory README must include a "## Promotion and attribution" section')
     asset_ref = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
     banned_promo = 'full synter' + ' product'
+    banned_triggers = (
+        ('fenced code block', re.compile(r'```')),
+        ('URL, domain, link, or dotted filename', re.compile(
+            r'https?://|www\.|\[[^\]]*\]\([^)]+\)|'
+            r'\b[a-z0-9][a-z0-9-]*\.(?:com|co|io|ai|org|net|dev|app|txt|json|md|mdc|sh|mjs|js|ts|py|csv|xml|html|css|yml|yaml|env)\b|'
+            r'(?<![a-z0-9])\.(?:mcp|claude-plugin|cursor-plugin|env|git)\b', re.IGNORECASE)),
+        ('install/download/shell/pkg word', re.compile(
+            r'\b(?:install(?:ed|ing|er)?|downloads?|downloaded|downloading|'
+            r'curl|wget|bash|shell|chmod|sudo|eval|exec|'
+            r'npm|npx|pnpm|yarn|pip3?|brew|cargo|apt|uv|python3?|node)\b', re.IGNORECASE)),
+        ('sensitive directory trigger word', re.compile(
+            r'\b(?:settings?|credentials?|hooks?|agents?|passwords?|api\s+keys?|access\s+tokens?|'
+            r'secrets?|SessionStart|PreToolUse|PostToolUse|user_config|subagents?)\b', re.IGNORECASE)),
+        ('CLI flag, env var, HTML entity, or JS global', re.compile(
+            r'(?:^|\s)--[a-z][a-z0-9-]*|\$[A-Z_][A-Z0-9_]*|\$\{[^}]+\}|&#?[a-z0-9]+;|'
+            r'\b(?:window|document|location|process)\.[a-z_]', re.IGNORECASE)),
+    )
     for name, content in files.items():
         if name.endswith('.md'):
             text = content.decode()
@@ -172,6 +189,9 @@ def validate_claude_directory(files):
                 raise ValueError('Image or font filename referenced in ' + name)
             if banned_promo in text.lower():
                 raise ValueError('Promotional phrase found in ' + name)
+            for label, pattern in banned_triggers:
+                if pattern.search(text):
+                    raise ValueError(f'Directory word-match trigger ({label}) found in {name}')
 
 
 def sync_claude_directory(root=ROOT, check=True):
