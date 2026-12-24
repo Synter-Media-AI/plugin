@@ -31,7 +31,7 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `2.0.1` |
+| Version | `2.0.2` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
