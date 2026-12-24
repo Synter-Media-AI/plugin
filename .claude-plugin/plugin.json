@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "synter",
   "displayName": "Synter",
-  "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 187 skills, 12 commands, 8 agents, 120 read-only tools.",
-  "version": "2.1.0",
+  "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 206 skills, 12 commands, 8 agents, 120 read-only tools.",
+  "version": "2.2.0",
   "license": "MIT",
   "author": {
     "name": "Synter",
