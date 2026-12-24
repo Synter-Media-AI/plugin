@@ -1,0 +1,922 @@
+{
+  "profile": "claude",
+  "endpoint": "https://mcp.synterai.com/mcp/claude",
+  "sourceCommit": "94d2cd2ef46e43607e47592a166f4ff3e38815f0",
+  "counts": {
+    "total": 126,
+    "read": 120,
+    "write": 6
+  },
+  "excludedMutators": [
+    "add_keywords",
+    "add_negative_keywords",
+    "enable_campaign",
+    "execute_campaign_plan",
+    "pause_campaign",
+    "update_campaign_budget"
+  ],
+  "tools": [
+    {
+      "name": "angstrom_verify_output",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "apple_ads_get_accounts",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "apple_ads_get_ad_groups",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "apple_ads_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "apple_ads_get_keywords",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "apple_ads_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "approve_campaign_plan",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "gated": true,
+      "gate": "Refuses execute=True on /mcp/claude (returns CLAUDE_PLUGIN_EXECUTE_NOT_ALLOWED). Only records approval (in_review -> approved with required expected_version); launching approved plans happens in Synter web UI."
+    },
+    {
+      "name": "attio_get_companies",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "attio_get_deals",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "audit_account_structure",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "audit_campaign_waste",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "audit_coding_agent_readiness",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "audit_llm_crawler_readiness",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_ad_copy",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "note": "Generates draft headlines, descriptions, and CTAs inside Synter. Does not publish live ads."
+    },
+    {
+      "name": "create_campaign_plan",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "note": "Creates or updates a draft campaign plan inside Synter. Does not touch live ad networks."
+    },
+    {
+      "name": "demandbase_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "demandbase_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "discover_llm_visibility_prompts",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "ebay_ads_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "ebay_ads_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "forecast_campaign",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "ga4_get_conversions",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "ga4_get_properties",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "ga4_get_report",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_account_changelog",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_account_spend_summary",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_ad_readback",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_ai_ads_index",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_attribution",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_brand_guidelines",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_campaign_plan",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_coding_agent_visibility",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_connect_link",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_connection_status",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_crm_companies",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_crm_deals",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_daily_spend",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_job_status",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_llm_visibility_overview",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_paid_media_report",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_pending_approvals",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_pixel_health",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_plan_execution",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_product_analytics",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_public_ad_library",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_spend_reconciliation",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_workspaces",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "google_search_console_get_keyword_opportunities",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "google_search_console_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "google_search_console_get_sites",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "hubspot_get_companies",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "hubspot_get_deals",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "impact_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "impact_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_audiences",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_autonomous_schedules",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_campaign_guardrails",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_connected_accounts",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_creative_assets",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_llm_visibility_opportunities",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_llm_visibility_sightings",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "luma_get_events",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "measure_coding_agent_discovery",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "measure_incrementality",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "microsoft_ads_get_keyword_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "microsoft_ads_get_keywords",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "microsoft_ads_get_search_terms",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "mixpanel_get_events",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "mixpanel_get_projects",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "mixpanel_get_segmentation",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "posthog_get_event_definitions",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "posthog_get_projects",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "posthog_get_trends",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "publish_plan_document",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "note": "Publishes a draft campaign plan document to a Synter review URL (moves plan to in_review). Does not launch live spend."
+    },
+    {
+      "name": "pull_amazon_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_amazon_dsp_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_cm360_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_criteo_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_dv360_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_freewheel_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_google_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_home_depot_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_instacart_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_linkedin_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_linkedin_company_engagement",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_meta_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_microsoft_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_openai_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_pinterest_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_reddit_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_snap_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_spotify_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_target_roundel_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_tiktok_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_trade_desk_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_walmart_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "pull_x_ads_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "research_campaign_opportunity",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "run_gaql_query",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "run_launch_preflight",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "sa360_get_campaign_verification",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "sa360_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "salesforce_get_companies",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "salesforce_get_deals",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "shopify_get_collections",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "shopify_get_inventory_status",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "shopify_get_product_sales",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "shopify_get_products",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "shopify_get_sales_summary",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "stackadapt_get_audiences",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "stackadapt_get_campaign_structure",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "stackadapt_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "stackadapt_get_company_domain_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "synter_signal_trait_search",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "taboola_get_accounts",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "taboola_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "taboola_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "tiktok_ads_get_insights",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_pending_approval",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "gated": true,
+      "gate": "Restricted on /mcp/claude to kind in {safety, campaign_plan, pending_action} (or matching audit_id prefix). Rejects organic_post and audience_purchase with CLAUDE_PLUGIN_KIND_NOT_ALLOWED. Requires explicit human confirmation (I approve or reject)."
+    },
+    {
+      "name": "upsert_plan_entity",
+      "classification": "write",
+      "scope": "tools:write",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "note": "Adds or updates an entity in a draft campaign plan (defaults to desired_state=paused). Does not touch live ad networks."
+    },
+    {
+      "name": "verify_platform_accounts",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "vibe_co_get_advertisers",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "vibe_co_get_campaigns",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "vibe_co_get_performance",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "youtube_get_videos",
+      "classification": "read",
+      "scope": "tools:read",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  ]
+}

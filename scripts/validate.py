@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_URL = 'https://mcp.synterai.com/mcp/directory'
+CLAUDE_DIRECTORY_URL = 'https://mcp.synterai.com/mcp/claude'
 
 MCP_CONFIG_PATHS = [
     'mcp.json',
@@ -30,6 +31,12 @@ MCP_CONFIG_PATHS = [
     '.cursor-mcp.json',
     'packages/claude-directory/.mcp.json',
 ]
+MCP_URL_BY_PATH = {
+    'mcp.json': CANONICAL_URL,
+    '.mcp.json': CANONICAL_URL,
+    '.cursor-mcp.json': CANONICAL_URL,
+    'packages/claude-directory/.mcp.json': CLAUDE_DIRECTORY_URL,
+}
 MANIFEST_PATHS = [
     '.cursor-plugin/plugin.json',
     '.claude-plugin/plugin.json',
@@ -138,6 +145,10 @@ def check_frontmatter(files, errors):
             targets.append(name)
         elif name == 'config/claude-directory/help.md':
             targets.append(name)
+        elif len(parts) == 5 and parts[:3] == ('config', 'claude-directory', 'skills') and parts[4] == 'SKILL.md':
+            targets.append(name)
+        elif len(parts) == 4 and parts[:3] == ('config', 'claude-directory', 'commands') and name.endswith('.md'):
+            targets.append(name)
     for name in sorted(set(targets)):
         text = dict(files)[name]
         block = split_frontmatter(text)
@@ -167,13 +178,13 @@ def check_json(files, errors):
     return parsed
 
 
-def server_problems(server):
+def server_problems(server, expected_url=CANONICAL_URL):
     problems = []
     if not isinstance(server, dict):
         return ['server entry is not an object']
     url = server.get('url')
-    if url != CANONICAL_URL:
-        problems.append('server url must be ' + CANONICAL_URL + ', got ' + repr(url))
+    if url != expected_url:
+        problems.append('server url must be ' + expected_url + ', got ' + repr(url))
     for key in server:
         if key.lower() in FORBIDDEN_SERVER_KEYS:
             problems.append('server key "' + key + '" is not allowed (no headers, env, tokens, or commands)')
@@ -195,8 +206,9 @@ def check_mcp_configs(parsed, errors):
         if not isinstance(servers, dict) or not servers:
             errors.append(name + ': mcpServers must be a non-empty object')
             continue
+        expected_url = MCP_URL_BY_PATH.get(name, CANONICAL_URL)
         for server_name, server in servers.items():
-            for problem in server_problems(server):
+            for problem in server_problems(server, expected_url=expected_url):
                 errors.append(name + ': ' + server_name + ' ' + problem)
 
 
@@ -212,8 +224,9 @@ def check_manifests(parsed, errors):
                 errors.append(name + ': needs a non-empty string "' + key + '"')
         servers = manifest.get('mcpServers')
         if isinstance(servers, dict):
+            expected_url = CLAUDE_DIRECTORY_URL if name.startswith('packages/claude-directory/') else CANONICAL_URL
             for server_name, server in servers.items():
-                for problem in server_problems(server):
+                for problem in server_problems(server, expected_url=expected_url):
                     errors.append(name + ': mcpServers.' + server_name + ' ' + problem)
 
 
@@ -335,6 +348,7 @@ def check_directory_policy(files, errors):
         is_dir_doc = (
             name == 'config/claude-directory/README.md'
             or name == 'config/claude-directory/help.md'
+            or (name.startswith('config/claude-directory/') and name.endswith('.md'))
             or (name.startswith('packages/claude-directory/') and name.endswith('.md'))
         )
         is_source_doc = (

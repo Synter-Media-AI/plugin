@@ -50,6 +50,24 @@ function listFiles(dir) {
 }
 
 const EXPECTED_DIRECTORY_TOOL_COUNT = 120;
+const EXPECTED_CLAUDE_TOOL_COUNT = 126;
+const EXPECTED_CLAUDE_WRITE_TOOLS = new Set([
+  'approve_campaign_plan',
+  'create_ad_copy',
+  'create_campaign_plan',
+  'publish_plan_document',
+  'update_pending_approval',
+  'upsert_plan_entity',
+]);
+const CLAUDE_EXCLUDED_MUTATORS = new Set([
+  'add_keywords',
+  'add_negative_keywords',
+  'enable_campaign',
+  'execute_campaign_plan',
+  'pause_campaign',
+  'update_campaign_budget',
+]);
+const CLAUDE_MCP_URL = 'https://mcp.synterai.com/mcp/claude';
 
 function readAllowlist(root) {
   const names = JSON.parse(fs.readFileSync(path.join(root, 'tools/directory-tools.json'), 'utf8'));
@@ -58,6 +76,62 @@ function readAllowlist(root) {
     throw new Error(`tools/directory-tools.json must contain ${EXPECTED_DIRECTORY_TOOL_COUNT} unique tool names.`);
   }
   return new Set(names);
+}
+
+function readClaudePluginTools(root) {
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'tools/claude-plugin-tools.json'), 'utf8'));
+  if (!catalog || catalog.endpoint !== CLAUDE_MCP_URL || !Array.isArray(catalog.tools)) {
+    throw new Error(`tools/claude-plugin-tools.json must declare endpoint ${CLAUDE_MCP_URL} and a tools array.`);
+  }
+  const names = new Set();
+  const readNames = new Set();
+  const writeNames = new Set();
+  for (const entry of catalog.tools) {
+    if (!entry || typeof entry.name !== 'string' || !/^[a-z][a-z0-9_]+$/.test(entry.name) || names.has(entry.name)) {
+      throw new Error('tools/claude-plugin-tools.json contains an invalid or duplicate tool name.');
+    }
+    if (CLAUDE_EXCLUDED_MUTATORS.has(entry.name)) {
+      throw new Error(`tools/claude-plugin-tools.json must not include excluded mutator ${entry.name}.`);
+    }
+    names.add(entry.name);
+    if (entry.classification === 'write') writeNames.add(entry.name);
+    else if (entry.classification === 'read') readNames.add(entry.name);
+    else throw new Error(`tools/claude-plugin-tools.json invalid classification for ${entry.name}.`);
+  }
+  const baseRead = readAllowlist(root);
+  if (names.size !== EXPECTED_CLAUDE_TOOL_COUNT || readNames.size !== EXPECTED_DIRECTORY_TOOL_COUNT ||
+      writeNames.size !== EXPECTED_CLAUDE_WRITE_TOOLS.size ||
+      [...EXPECTED_CLAUDE_WRITE_TOOLS].some(name => !writeNames.has(name)) ||
+      [...baseRead].some(name => !readNames.has(name))) {
+    throw new Error(`tools/claude-plugin-tools.json must contain the exact ${EXPECTED_CLAUDE_TOOL_COUNT} /mcp/claude tools (120 read + 6 write).`);
+  }
+  return { allowed: names, writeNames };
+}
+
+function scanClaudeDirectory(root = ROOT) {
+  const { allowed } = readClaudePluginTools(root);
+  const errors = [];
+  const references = new Set();
+  const dirs = [
+    'config/claude-directory/skills',
+    'config/claude-directory/commands',
+    'packages/claude-directory/skills',
+    'packages/claude-directory/commands',
+    'packages/claude-directory/agents',
+  ];
+  const files = dirs.flatMap(rel => listFiles(path.join(root, rel)));
+  if (!files.length) throw new Error('No Claude directory instruction files found.');
+  for (const filename of files) {
+    for (const ref of extractReferences(fs.readFileSync(filename, 'utf8'))) {
+      references.add(ref.name);
+      if (CLAUDE_EXCLUDED_MUTATORS.has(ref.name)) {
+        errors.push(`${path.relative(root, filename)}:${ref.line}: forbidden excluded mutator ${ref.name}`);
+      } else if (!allowed.has(ref.name)) {
+        errors.push(`${path.relative(root, filename)}:${ref.line}: unlisted /mcp/claude tool ${ref.name}`);
+      }
+    }
+  }
+  return { allowed, references, errors, fileCount: files.length };
 }
 
 function scan(root = ROOT) {
@@ -181,6 +255,8 @@ async function main() {
   if (args.some(arg => arg !== '--live')) throw new Error('Usage: node scripts/check-directory-tools.js [--live]');
   const result = scan();
   if (result.errors.length) throw new Error(result.errors.join('\n'));
+  const claudeResult = scanClaudeDirectory();
+  if (claudeResult.errors.length) throw new Error(claudeResult.errors.join('\n'));
   if (args.includes('--live') || process.env.SYNTER_MCP_TOKEN) {
     const live = await readLiveTools({
       token: process.env.SYNTER_MCP_TOKEN,
@@ -190,9 +266,10 @@ async function main() {
     console.log(`Live tools/list matches the ${result.allowed.size}-tool directory with required annotations.`);
   }
   console.log(`Checked ${result.fileCount} instruction files: ${result.references.size} referenced tools, all in the ${result.allowed.size}-tool directory.`);
+  console.log(`Checked ${claudeResult.fileCount} Claude directory instruction files: ${claudeResult.references.size} referenced tools, all in the ${claudeResult.allowed.size}-tool /mcp/claude catalog.`);
 }
 
-module.exports = { extractReferences, scan, readLiveTools, assertLiveDirectory, DIRECTORY_LIVE_URL };
+module.exports = { extractReferences, scan, scanClaudeDirectory, readClaudePluginTools, readLiveTools, assertLiveDirectory, DIRECTORY_LIVE_URL, CLAUDE_MCP_URL };
 if (require.main === module) main().catch(error => {
   // Mask the OAuth token even if a lower-level library includes it in an error.
   const message = process.env.SYNTER_MCP_TOKEN
