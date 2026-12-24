@@ -168,6 +168,12 @@ for (const asset of ['logo', 'composerIcon']) {
   const value = listing?.[asset];
   if (typeof value !== 'string' || !value.startsWith('./assets/') || value.includes('..') || !fs.existsSync(path.join(REPO_ROOT, value))) errors.push(`plugin.json: missing packaged ${asset}`);
 }
+if (!Array.isArray(portable?.keywords) || portable.keywords.length > 25) {
+  errors.push('plugin.json: keywords must be an array with at most 25 entries for OpenAI public submission');
+}
+if (typeof openai?.publication?.release_notes !== 'string' || !openai.publication.release_notes.trim()) {
+  errors.push('plugin.json: missing extensions.com.openai.publication.release_notes');
+}
 if (openai?.hooks || openai?.apps || fs.existsSync(path.join(REPO_ROOT, '.app.json'))) errors.push('plugin.json: public OpenAI package cannot declare hooks or app references');
 const portableServer = portableMcp?.mcpServers?.synter;
 if (portableMcp?.$schema !== 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json' ||
