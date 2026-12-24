@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.2] - 2026-12-24
+
+### Fixed
+- OpenAI public plugin ZIP compliance: added explicit HTTPS `authorizationUrl`, `tokenUrl`, and `registrationUrl` alongside `client.mode: "dcr"` in generated `mcp.json` (`scripts/build-packages.py`).
+- Trimmed `plugin.json` `keywords` from 32 to 25 (OpenAI public submission cap), added `brandColor` / `brandColorDark`, `review.commerce` / `review.commerce_description`, and `publication.release_notes`.
+- Enforced `keywords.length <= 25` and non-empty `publication.release_notes` in `scripts/validate-manifests.js`.
+
 ## [2.4.1] - 2026-12-24
 
 ### Changed

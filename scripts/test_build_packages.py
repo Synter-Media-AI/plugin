@@ -119,10 +119,10 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'eab9c96a1f32b0c2cd895f9f83a799b4cfe999e4dc3df8bf25f57c90ca82a6c2',
-            'claude-directory': '112596bf9c042e5af67baf00b9da0f465bb4d3940f92b9dbbe150d8f1ce03343',
-            'openai': '3aa0a716d136945854d781e547b5f97dde1c79b3820b353ce0d4cf66fd8f491c',
-            'openai-new-draft': '487c77d841436f75fcd57abb514874efc78f686e11296ed73b8f8ae2e8be23f0',
+            'claude': '7a0b5b39b5d4262f2bb5f6dd7d81212860933ad093a4e7bd99cea45a75d58697',
+            'claude-directory': '28da30cc80f39ddff15afac272e87171d326a7142fe381b1977e69789c1f17c4',
+            'openai': 'f385ff3325e2cb366db7498da8dd01c691af913f1d80708c6bd64dc6b86f49ed',
+            'openai-new-draft': 'c743363026cdc8873c510e1050f3de33deef7445434e6ebef44e6b98b30fc055',
         }
         # Snapshot after v2.4.1 Claude Directory policy cleanup: 120 read-only tools,
         # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
@@ -168,7 +168,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(manifest['name'], 'synter')
         self.assertEqual(manifest['extensions']['com.openai']['interface']['developerName'], 'JOEL SAMUEL HORWITZ')
         mcp = json.loads(files['mcp.json'])
-        self.assertEqual(mcp['mcpServers']['synter']['extensions']['com.openai']['auth'], {'type': 'oauth', 'client': {'mode': 'dcr'}})
+        self.assertEqual(mcp['mcpServers']['synter']['extensions']['com.openai']['auth'], mod.OPENAI_AUTH)
         mod.validate_openai_mcp(mcp)
         for key, value in [('clientSecret', 'not-a-real-secret'), ('type', 'none'), ('client', {'mode': 'provided', 'clientId': 'wrong'})]:
             changed = copy.deepcopy(mcp)

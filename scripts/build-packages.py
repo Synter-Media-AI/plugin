@@ -16,7 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/directory'
 DIRECTORY_DISPLAY_NAME = 'Synter Ads'
 
-OPENAI_AUTH = {'type': 'oauth', 'client': {'mode': 'dcr'}}
+OPENAI_AUTH = {
+    'type': 'oauth',
+    'authorizationUrl': 'https://mcp.synterai.com/oauth/authorize',
+    'tokenUrl': 'https://mcp.synterai.com/oauth/token',
+    'registrationUrl': 'https://mcp.synterai.com/oauth/register',
+    'client': {'mode': 'dcr'},
+}
 
 
 def validate_openai_mcp(value):
