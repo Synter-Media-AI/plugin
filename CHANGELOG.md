@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0] - 2026-12-24
+
+### Added
+- Completed all 53 MIT-licensed marketing skills adapted from `coreyhaines31/marketingskills` for Synter's MCP tools and brand context: added `launch-strategy`, enriched `attribution` and `conversion-tracking`, and added verbatim MIT attribution in `THIRD_PARTY_NOTICES.md`.
+- Added 20 public ad-platform, analytics, CRM, and strategy skills so every connector in `tools/directory-tools.json` (120 read-only tools) has dedicated guidance: `apple-ads-mcp`, `ebay-ads-mcp`, `vibe-co-ads-mcp`, `home-depot-ads-mcp`, `google-analytics-mcp`, `google-search-console-mcp`, `shopify-commerce-mcp`, `attio-crm-mcp`, `hubspot-crm-mcp`, `salesforce-crm-mcp`, `luma-events-mcp`, `youtube-analytics-mcp`, `brand-guidelines`, `brand-agency-os`, `preflight-audit`, `incrementality-testing`, `mmm-budget-planner`, `public-ad-library-intelligence`, `keyword-research`, and `ad-copy-briefs`.
+- Added `.tessl-plugin/plugin.json` for publishing clean `synter/synter@2.2.0` to the Tessl Registry linked to `https://github.com/Synter-Media-AI/plugin`.
+
+### Removed
+- Removed two internal-only ops skills (`agent-log-sentinel`, `lead-qualification-qa-gate`) that should not ship in the public plugin.
+
+### Changed
+- Bumped all plugin and marketplace manifests to `2.2.0` (206 skills, 12 commands, 8 agents, 120 read-only tools).
+- Rewrote `README.md` as clean public documentation covering Claude, Claude Code, Tessl Registry, Cursor, Grok Build, ChatGPT & Codex, VS Code, Gemini CLI, and Google Antigravity, with zero internal submission notes.
+- Normalized remaining stale platform counts (`43+` -> `30+ ad platforms`) and legacy `syntermedia.ai` links (`-> synterai.com`) across bundled skills.
+- Regenerated `packages/claude-directory/` and updated `tools/readonly-skills.json` and `config/claude-directory/skills-allowlist.json`.
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
@@ -52,7 +68,7 @@
 ## [1.3.1] (2026-11-09)
 
 ### Changed
-- Root `skills/` and `agents/` trimmed to the free read-only allowlist (27 skills, 3 agents). Removed write-flavored skills including `launch` and `optimize`, and agents `budget-optimizer`, `creative-director`, `media-buyer`.
+- Root `skills/` and `agents/` trimmed to the free read-only allowlist (27 skills, 3 agents). Removed write-flavored skills including `launch-strategy` and `optimize`, and agents `budget-optimizer`, `creative-director`, `media-buyer`.
 - README no longer lists write skills or describes the launch/write workflow.
 - CI (`scripts/check-readonly-tools.js`) fails if any non-allowlisted skill/agent ships.
 - Cursor MCP URL remains `https://mcp.synterai.com` until prod path-PRM for `/mcp/directory` matches staging (see PR notes).
@@ -133,8 +149,8 @@ All notable changes to the Synter plugin are documented here. This project follo
 RSA asset floor: the Google Ads API accepts as few as 3 headlines and 2 descriptions, but ads built at that minimum score "Poor" on Google Ad Strength and get throttled in the auction. The plugin now enforces a real floor everywhere ad copy is created or reviewed.
 
 ### Changed
-- **`ad-copy-generation`**: RSAs require **11 headlines / 4 descriptions minimum (15/4 recommended)**, every slot filled, the ad group's actual keywords echoed in at least 5 headlines, no filler padding, no truncation (rewrite to the character limit instead).
-- **`campaign-preflight`**: new blocking "Creative asset completeness" check: per-ad asset counts read from the platform and compared against the floor; Google Ad Strength POOR/AVERAGE must be fixed before launch; the same fill-every-slot rule applies on every platform at its own ceiling.
+- **`ad-copy-briefs`**: RSAs require **11 headlines / 4 descriptions minimum (15/4 recommended)**, every slot filled, the ad group's actual keywords echoed in at least 5 headlines, no filler padding, no truncation (rewrite to the character limit instead).
+- **`preflight-audit`**: new blocking "Creative asset completeness" check: per-ad asset counts read from the platform and compared against the floor; Google Ad Strength POOR/AVERAGE must be fixed before launch; the same fill-every-slot rule applies on every platform at its own ceiling.
 - **`creative-director`** and **`media-buyer`** agents: carry the floor rule wherever they direct ad creation or launch.
 
 ## [0.3.0] (2026-07-25)
@@ -153,11 +169,11 @@ Broadened skill and agent coverage so the operator can plan, port, and run campa
 ### Added
 - **`replicate` workflow skill** (`/synter:replicate`): rebuild an existing campaign from one platform onto another (read the source structure, map it to the target, preflight, ship). Fixes the gap where "build my Google campaign on Microsoft" had no guided path.
 - **Platform playbooks**: `platform-google`, `platform-microsoft`, `platform-meta`, `platform-linkedin`, `platform-tiktok`, `platform-reddit`, `platform-x`, `platform-amazon`, `platform-openai`. Structure, targeting, and the real cross-platform mapping differences per channel.
-- **Operational skills**: `media-plan`, `keyword-research`, `negative-keywords`, `bid-optimization`, `dayparting`, `kill-scale-rules`, `pre-pause-analysis`, `platform-benchmarks`, `conversion-tracking`, `attribution`, `utm-builder`, `competitor-analysis`, `creative-testing`, `ad-copy-generation`.
+- **Operational skills**: `media-plan`, `keyword-research`, `negative-keywords`, `bid-optimization`, `dayparting`, `kill-scale-rules`, `pre-pause-analysis`, `platform-benchmarks`, `conversion-tracking`, `attribution`, `utm-builder`, `competitor-analysis`, `creative-testing`, `ad-copy-briefs`.
 - Agents `media-buyer` and `campaign-strategist` now point at the `replicate` workflow and the platform playbooks.
 
 ### Changed
-- **`campaign-preflight`** moved from internal backend scripts to public MCP checks.
+- **`preflight-audit`** moved from internal backend scripts to public MCP checks.
 - **`mmm-budget-planner`** rewritten around the public `optimize_budget`, `get_attribution`, and `measure_incrementality` tools instead of internal scripts that are not available through the MCP.
 
 ### Note on exclusions

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "synter",
-  "version": "2.1.0",
-  "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms. 187 skills, 120 read-only OAuth MCP tools.",
+  "version": "2.2.0",
+  "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms. 206 skills, 120 read-only OAuth MCP tools.",
   "author": {
     "name": "Synter",
     "email": "joel@synterai.com",
@@ -50,7 +50,7 @@
       "interface": {
         "displayName": "Synter",
         "shortDescription": "Free PPC & ad analytics",
-        "longDescription": "Connect your Synter workspace for free PPC and marketing analytics across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, Shopify, and 30+ ad platforms with 50 bundled skills and 120 read-only tools. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
+        "longDescription": "Connect your Synter workspace for free PPC and marketing analytics across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, Shopify, and 30+ ad platforms with 206 bundled skills and 120 read-only tools. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
         "developerName": "Synter",
         "category": "Productivity",
         "capabilities": [
