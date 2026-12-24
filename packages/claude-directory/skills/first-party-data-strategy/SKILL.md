@@ -25,7 +25,7 @@ Inspect the available diagnostics with `get_pixel_health`. Have the account owne
 
 ## 3. Move tracking server-side
 
-Client-only tags lose data to ad blockers and 7-day browser cookie caps. A server-side GTM container on a first-party subdomain (track.yourdomain.com) extends cookie lifespan to 1-2 years, enriches events before forwarding (LTV, customer segment), and sends once to the platforms Synter connects to. This is the single highest-leverage tracking improvement for a returning-visitor business.
+Client-only tags lose data to ad blockers and 7-day browser cookie caps. A server-side GTM container on a first-party tracking subdomain extends cookie lifespan to 1-2 years, enriches events before forwarding (LTV, customer segment), and sends once to the platforms Synter connects to. This is the single highest-leverage tracking improvement for a returning-visitor business.
 
 ## 4. Implement Consent Mode v2
 

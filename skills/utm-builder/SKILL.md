@@ -20,7 +20,7 @@ Clean UTMs are why analytics can tell platforms apart. Inconsistent tags turn re
 - One convention, applied everywhere. Lowercase, no spaces, hyphens or underscores, never both by accident.
 - Same value for the same thing every time; "facebook" and "fb" split one source into two rows.
 - Match utm_campaign to the real campaign name so ad-platform data and analytics reconcile.
-- Never put PII or secrets in a UTM; the URL is public.
+- Never put PII or sensitive values in a UTM; the URL is public.
 
 ## Wire it up
 

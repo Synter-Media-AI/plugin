@@ -11,12 +11,4 @@ Review the website's clarity about the company, product, pricing, and supported 
 
 Separate the report into observations supported by evidence, missing measurements, and proposed fixes. Prioritize incorrect entity details, inaccessible relevant content, and unsupported claims. Make factual recommendations specific to the page or query and link the evidence. Re-run the same dated queries after changes before describing an improvement.
 
-```mermaid
-flowchart LR
-  A["Define brand and queries"] --> B["Collect dated evidence"]
-  B --> C["Separate findings from gaps"]
-  C --> D["Propose content fixes"]
-  D --> E["Repeat measurements"]
-  classDef step fill:#1e293b,stroke:#38bdf8,color:#fff;
-  class A,B,C,D,E step;
-```
+Workflow: define brand and queries -> collect dated evidence -> separate findings from gaps -> propose content fixes -> repeat measurements.

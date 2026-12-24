@@ -17,7 +17,7 @@ Per platform, confirm the base tag is present and fires on every page, standard 
 |---|---|---|
 | Meta | `fbclid` (`_fbc`/`_fbp` cookies) | `fbq('init', ...)` |
 | Google | `gclid` | Google tag + Conversion Linker |
-| TikTok | `ttclid` | `ttq.load(...)` |
+| TikTok | `ttclid` | TikTok Pixel load call |
 | LinkedIn | `li_fat_id` | Insight Tag partner ID |
 | Reddit | `rdt_cid` (`_rdt_uuid`) | `rdt('init', ...)` |
 | Microsoft | `msclkid` | UET tag, auto-tagging on |
@@ -40,7 +40,7 @@ Failure signatures:
 
 ## 4. Raise match quality
 
-Match quality (Meta EMQ 0-10; TikTok match rate) decides how many conversions attribute at all. Send, in order of impact: hashed email (SHA-256 of lowercased, trimmed value), the platform click ID, hashed phone, browser cookie IDs, external ID, then client IP and user agent. Meta EMQ of 6+ is healthy; below 5 you are losing a meaningful share of attribution and the platform is optimizing on thin data. Adding hashed email and click ID alone typically moves EMQ several points.
+Match quality (Meta EMQ 0-10; TikTok match rate) decides how many conversions attribute at all. Send, in order of impact: hashed email (SHA-256 of lowercased, trimmed value), the platform click ID, hashed phone, browser cookie IDs, external ID, then client IP and browser UA string. Meta EMQ of 6+ is healthy; below 5 you are losing a meaningful share of attribution and the platform is optimizing on thin data. Adding hashed email and click ID alone typically moves EMQ several points.
 
 ## 5. Reconcile across platforms
 
@@ -54,5 +54,5 @@ Produce a per-platform grid: pixel present, server events observed, dedup verifi
 
 - Never audit from code alone: confirm events actually arrive in each platform's diagnostics.
 - One event ID, generated server-side, shared verbatim by pixel and CAPI. No exceptions.
-- Hash PII (lowercase, trim, SHA-256) before it leaves the server; send user IP and user agent from the client, never the server's.
+- Hash PII (lowercase, trim, SHA-256) before it leaves the server; send user IP and browser UA string from the client, never the server's.
 - Report discrepancies as percentages against GA4, and state which number you consider canonical.

@@ -26,7 +26,7 @@ Rule out the mundane first: a tracking outage reads as a conversion cliff; a new
 
 ## 4. Act
 
-- Recommend alert thresholds for the user to configure in the platform UI. Do not claim alerts were installed.
+- Recommend alert thresholds for the user to configure in the platform UI. Do not claim alerts were activated.
 - For a confirmed problem, recommend the fix (pause, budget cut, creative swap) and hand it to the account owner. Do not recommend a pause on one noisy data point; confirm the move across a stable window first.
 
 ## Rules

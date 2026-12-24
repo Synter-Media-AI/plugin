@@ -26,7 +26,7 @@ Gather a full picture before interpreting movement:
 
 ## 3. Synthesize the weekly narrative
 
-Structure the review so an operator or exec can read it in two minutes:
+Structure the review so an operator or executive can read it in two minutes:
 
 1. **Executive headline:** Blended spend, conversions, CPA, ROAS or MER, and exact WoW percentage delta.
 2. **Channel scorecard:** Platform, Account Name, Account ID, This Week Spend, WoW Delta, Conversions, CPA/ROAS, and Trend.

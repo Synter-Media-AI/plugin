@@ -60,6 +60,11 @@ class PackageTests(unittest.TestCase):
                             ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---'),
                             ('skills/help/SKILL.md', b'Uses icon.png badge'),
                             ('skills/help/SKILL.md', b'See the Full Synter Product for more'),
+                            ('skills/help/SKILL.md', b'```\nexample\n```'),
+                            ('skills/help/SKILL.md', b'Visit https://example.com'),
+                            ('skills/help/SKILL.md', b'Download the guide'),
+                            ('skills/help/SKILL.md', b'Check your settings and credentials'),
+                            ('skills/help/SKILL.md', b'Pass --flag and $TOKEN'),
                             ('README.md', files['README.md'] + b'\nSee assets/logo.png\n'),
                             ('README.md', files['README.md'] + b'\nUses font.woff2\n'),
                             ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
@@ -117,15 +122,15 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '5fd9db2261f39ce3bdae11a7539f8f2c3c5a8c27ccd54e5a88867d8a6b1b33e9',
-            'claude-directory': 'a0ab38de387d5089d0b33a8583d21e670db408014f0f04d83fca87d454153b2f',
-            'openai': 'e22ca6b63c14fff18dbd0d17e26ab95d8ea19f7866d65fe5aed2b70caff2f37c',
-            'openai-new-draft': 'df47ff7c1913e6a1e130a3de569374c0a295918487cd338092f92beab0f561fd',
+            'claude': 'c5caa60f0d58da55f0d00a53ecfef901ecdbf7effe0de6743f9bcc4260876a8f',
+            'claude-directory': 'a166db1fcdf1abd2c2faceefa7378d6c9967a28fb5aad1ae144deb476c790399',
+            'openai': '1b2fad6853a8960707a2fd6367fb6d0aff9660f861ef7446b7b0666ee9e1218e',
+            'openai-new-draft': 'beebcd1c134359d389ea1388896bb41d305172fa80420411e9902d1f29570656',
         }
-        # Snapshot after v2.4.2 compact Claude Directory payload restore: preserves
-        # 50 skills, 12 commands, 8 agents, 120 read-only tools (214.5 KiB non-image
-        # text < 500 KiB limit), live v1.3.3 assets/logo.png only (no .claude-plugin/icon.png),
-        # zero credential env examples, and all directory policy fixes.
+        # Snapshot after v2.4.3 zero-trigger Claude Directory scrub: 50 skills,
+        # 12 commands, 8 specialist files, 120 read-only tools, 210.4 KiB non-image
+        # text (< 400 KiB), live v1.3.3 assets/logo.png only, and 0 hits across all
+        # 5 automated word-match trigger categories.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

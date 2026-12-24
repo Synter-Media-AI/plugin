@@ -1,6 +1,6 @@
 ---
 name: linkedin-ads-targeting
-description: Build LinkedIn Ads audiences with job title, seniority, and company targeting, ABM company lists, lookalikes, and lead gen form optimization. Use when building LinkedIn audiences, setting up ABM, choosing ad formats, optimizing lead gen forms, or estimating LinkedIn costs.
+description: Build LinkedIn Ads audiences with job title, seniority, and company targeting, ABM company lists, lookalikes, and lead gen form optimization. Use when building LinkedIn audiences, configuring ABM, choosing ad formats, optimizing lead gen forms, or estimating LinkedIn costs.
 ---
 
 # LinkedIn Ads Targeting
@@ -43,7 +43,7 @@ Compare CPC, CPM, CPL, and CTR with the account’s recent history for the same 
 
 - Fewer fields, higher conversion: 3 pre-filled fields converts roughly 12-15%, 5 fields 8-12%, 7+ fields drops to 4-8%. Phone number alone cuts conversion 20-30%.
 - Stick to pre-filled fields (name, email, company, title) plus at most one custom qualifying question.
-- Headline states what they get ("Get the ROI Report"), CTA button matches ("Download Now"), thank-you message sets next-step expectations.
+- Headline states what they get ("Get the ROI Report"), CTA button matches ("Get the Guide"), thank-you message sets next-step expectations.
 - Protect lead quality with targeting (seniority, company size) and one qualifying question rather than more form fields.
 - Speed-to-lead matters: sync leads to CRM fast and follow up within 24 hours.
 
