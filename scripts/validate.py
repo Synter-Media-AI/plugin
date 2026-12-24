@@ -41,7 +41,12 @@ FORBIDDEN_SERVER_KEYS = {
     'api_key', 'access_token', 'credentials', 'command', 'args',
 }
 BANNED_SUBSTRINGS = ('skills' + '-write',)  # split so this file does not match its own ban
-BANNED_PROMO_PHRASES = ('full synter' + ' product',)  # split so this file does not match its own ban
+BANNED_PROMO_PHRASES = (
+    'full synter' + ' product',
+    'full synter' + ' mcp',
+    'synterai.com/' + 'pricing',
+    'live ' + 'upgrade path',
+)  # split so this file does not match its own ban
 IMAGE_FONT_REF = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
 REQUIRED_DIRECTORY_HEADING = '## Promotion and attribution'
 INJECTION_PATTERNS = [
@@ -336,7 +341,7 @@ def check_directory_policy(files, errors):
             name == 'README.md'
             or (name.startswith(('skills/', 'agents/', 'commands/', 'context/')) and name.endswith('.md'))
         )
-        if is_dir_doc:
+        if is_dir_doc or (is_source_doc and name != 'README.md'):
             match = IMAGE_FONT_REF.search(text)
             if match:
                 line = text.count('\n', 0, match.start()) + 1

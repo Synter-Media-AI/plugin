@@ -1,0 +1,33 @@
+---
+name: ai-story-shorts
+description: "Transform true customer stories, founder lessons, and campaign turnarounds into 9:16 storyboarded video shorts using Synter Creative Storyboard and Remotion."
+---
+
+# AI Story Shorts
+
+Transform true customer stories, founder lessons, and campaign turnarounds into 9:16 storyboarded video shorts using Synter Creative Storyboard and Remotion.
+
+## Synter MCP Tools Used
+
+- `create creative storyboard`
+- `render approved storyboard`
+- `create social clip`
+- `create remotion video`
+- `get_brand_guidelines`
+
+## Execution Workflow
+
+1. Extract a sharp 3-act narrative hook (tension, turning point, proof) from the user's story or case study.
+2. Load brand colors and typography via `get_brand_guidelines`.
+3. Build a shot-by-shot 9:16 storyboard with `create creative storyboard` and wait for visual approval.
+4. Render the approved video via `render approved storyboard` or `create remotion video`.
+
+## Safety & Approval Gates
+
+- **Read-Only Discovery First:** Inspect live workspace connections, spend, and baseline metrics before staging changes.
+- **Paused-by-Default Mutations:** Any ad campaigns, audiences, or outbound sequences created by this skill start paused or in draft mode pending human approval.
+- **Verified Outputs:** Run `angstrom_verify_output` before reporting live spend, performance deltas, or entity IDs.
+- **1-Second Flash Gate:** Pair every vertical short with a cover frame passing `thumbnail-flash-test` (`0-4` bold words, unmistakable focal subject, `>= 4.5:1` contrast, official logo composite).
+---
+
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.
