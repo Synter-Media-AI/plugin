@@ -119,13 +119,13 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '5d08eb2c37a0c1c74a81e06759aa6ac0ac7092557f6bea3072a327cdbed00e15',
-            'claude-directory': '759647b5ccf3ef7fae68a089e21480c0a6c6d45e765f8a756ed90db2e2ac84a3',
-            'openai': 'dff2d860c54fad2f3b3de103a79d342e6fc5aa5bf1478676bcfb1b9bbb9edf68',
-            'openai-new-draft': '7f7c0c0870500469b1c4475e4c0a1b66e8ea2c890fea7f61caeeaa2f4ef3a8fb',
+            'claude': '6a65885b39cc8cf864447bfe8e77cd27460b28b0de185501a48a4596da33f84d',
+            'claude-directory': '46a828d67697a61c24e38820396222c280ae2c2de3b2d54c41e602ad052efd0a',
+            'openai': '3f5961c70d4bcdf13215b9489ad95553cec6e2ee5196a99c9ec8072ef08e0d66',
+            'openai-new-draft': '2342664652185e157ac79b52c1a4cff51829e66e3eb2d094a20eab8bd31a2752',
         }
-        # Snapshot after v2.4.3 OpenAI Org #1 listing alignment (Business & Operations,
-        # /support, and developerName "Synter" preserved on openai-new-draft). 120 read-only tools,
+        # Snapshot after v2.4.4 OpenAI existing-app MCP URL override (https://mcp.synterai.com)
+        # matching the live ChatGPT v1.0.1 submission. Root mcp.json stays on /mcp/directory.
         # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
         # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
         # or image/font filename references in markdown, and Promotion and attribution disclosure.
@@ -171,6 +171,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(manifest['extensions']['com.openai']['interface']['category'], 'Business & Operations')
         self.assertEqual(manifest['extensions']['com.openai']['interface']['supportURL'], 'https://synterai.com/support')
         mcp = json.loads(files['mcp.json'])
+        self.assertEqual(mcp['mcpServers']['synter']['url'], mod.OPENAI_MCP_URL)
         self.assertEqual(mcp['mcpServers']['synter']['extensions']['com.openai']['auth'], mod.OPENAI_AUTH)
         mod.validate_openai_mcp(mcp)
         for key, value in [('clientSecret', 'not-a-real-secret'), ('type', 'none'), ('client', {'mode': 'provided', 'clientId': 'wrong'})]:
