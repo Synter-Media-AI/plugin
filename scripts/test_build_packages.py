@@ -119,13 +119,12 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': '6a65885b39cc8cf864447bfe8e77cd27460b28b0de185501a48a4596da33f84d',
-            'claude-directory': '46a828d67697a61c24e38820396222c280ae2c2de3b2d54c41e602ad052efd0a',
-            'openai': '3f5961c70d4bcdf13215b9489ad95553cec6e2ee5196a99c9ec8072ef08e0d66',
-            'openai-new-draft': '2342664652185e157ac79b52c1a4cff51829e66e3eb2d094a20eab8bd31a2752',
+            'claude': 'cc95cacd764fbcb63312928cb19da5bd7812983cfc14d437d645b66580aed85a',
+            'claude-directory': '377d5f9eb8e276ad1fa2a555dd0ac68fb96ee40480b0f52c4e2593dbb759dde5',
+            'openai': '657cc059f6d0a0ff0ebc1a947d321b4bfa1c6760b4c4c4282942d50a857f45e2',
+            'openai-new-draft': '35faf355794126aa7b94d27eaa6472b67dc228f03bc05ecafe8ca66f7c7b438e',
         }
-        # Snapshot after v2.4.4 OpenAI existing-app MCP URL override (https://mcp.synterai.com)
-        # matching the live ChatGPT v1.0.1 submission. Root mcp.json stays on /mcp/directory.
+        # Snapshot after v2.4.5 outreach/ABM compliance cleanup & pricing-free OpenAI metadata.
         # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
         # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
         # or image/font filename references in markdown, and Promotion and attribution disclosure.

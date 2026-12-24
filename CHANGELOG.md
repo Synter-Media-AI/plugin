@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.5] - 2026-12-24
+
+### Fixed
+- Rewrote `cold-email` and cleaned `prospecting`, `enrich-linkedin-engagers`, `post-engagers`, `enrichment-tables`, and `tam-map` for strict OpenAI usage-policy compliance: removed bulk-outbound, spintax, secondary-domain warmup, filter-evasion, scraping, and space-mangled write-tool references; enforced CAN-SPAM/GDPR/UK PECR/CASL consent, transparent sender identity, honest subject lines, opt-out disclosure, and read-only company-level ABM analytics.
+- Removed pricing wording (`"free"`) from `plugin.json` listing descriptions and `commerce_description` to clear OpenAI's metadata finding.
+- Normalized remaining `43+` platform counts to `30+ ad platforms` in `analytics-dashboard` and `thumbnail-studio`.
+- Bumped all plugin and marketplace manifests (`.claude-plugin`, `.cursor-plugin`, `.tessl-plugin`, `plugin.json`) to `2.4.5`.
+
 ## [2.4.4] - 2026-12-24
 
 ### Fixed

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "synter",
-  "version": "2.4.4",
-  "description": "Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms. 206 skills, 120 read-only OAuth MCP tools.",
+  "version": "2.4.5",
+  "description": "PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms. 206 skills, 120 read-only OAuth MCP tools.",
   "author": {
     "name": "Synter",
     "email": "joel@synterai.com",
@@ -42,8 +42,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Synter",
-        "shortDescription": "Free PPC & ad analytics",
-        "longDescription": "Connect your Synter workspace for free PPC and marketing analytics across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, Shopify, and 30+ ad platforms with 206 bundled skills and 120 read-only tools. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
+        "shortDescription": "PPC & paid media analytics",
+        "longDescription": "Connect your Synter workspace for PPC and marketing analytics across Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, Shopify, and 30+ ad platforms with 206 bundled skills and 120 read-only tools. Synter uses accounts you have connected and authorized. This listing is read-only and does not create, update, launch, or spend. Results depend on the platforms, data, and permissions available in your workspace. A Synter account and authorized advertising accounts are required.",
         "developerName": "Synter",
         "category": "Business & Operations",
         "capabilities": [
@@ -120,10 +120,10 @@
         },
         "demo_recording_url": "https://drive.google.com/file/d/18cR7q80d0s1ZZsSVIJs3UtbHEaK_PBGf/view?usp=drivesdk",
         "commerce": false,
-        "commerce_description": "This plugin is a free read-only analytics and reporting connector and does not sell products or process payments."
+        "commerce_description": "This plugin is a read-only analytics and reporting connector and does not sell products or process payments inside ChatGPT."
       },
       "publication": {
-        "release_notes": "Synter v2.4.4: sets the OpenAI plugin MCP URL to https://mcp.synterai.com to match the existing ChatGPT app submission while keeping root mcp.json on the read-only /mcp/directory surface. Includes 206 read-only paid media and marketing skills and 120 read-only OAuth MCP tools across 30+ ad platforms, GA4, Search Console, PostHog, Shopify, and CRMs."
+        "release_notes": "Synter v2.4.5: updated B2B outreach and ABM skills for strict consent and anti-abuse compliance, removed pricing wording from listing metadata, and aligned OpenAI MCP configuration across 206 skills and 120 read-only OAuth MCP tools."
       }
     }
   }
