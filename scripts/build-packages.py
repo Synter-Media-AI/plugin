@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/directory'
 DIRECTORY_DISPLAY_NAME = 'Synter Ads'
 
+OPENAI_MCP_URL = 'https://mcp.synterai.com'
 OPENAI_AUTH = {
     'type': 'oauth',
     'authorizationUrl': 'https://mcp.synterai.com/oauth/authorize',
@@ -28,9 +29,10 @@ OPENAI_AUTH = {
 def validate_openai_mcp(value):
     base = json.loads((ROOT / 'mcp.json').read_text())
     expected = json.loads(json.dumps(base))
+    expected['mcpServers']['synter']['url'] = OPENAI_MCP_URL
     expected['mcpServers']['synter']['extensions'] = {'com.openai': {'auth': OPENAI_AUTH}}
     if value != expected:
-        raise ValueError('OpenAI MCP configuration must match the portable base plus credential-free OAuth DCR')
+        raise ValueError('OpenAI MCP configuration must match the portable base plus OpenAI existing-app MCP URL and credential-free OAuth DCR')
 
 
 def encoded(value):
@@ -115,6 +117,7 @@ def collect(root, target):
         validate_claude_directory(files)
     elif target in ['openai', 'openai-new-draft']:
         mcp = json.loads((root / 'mcp.json').read_text())
+        mcp['mcpServers']['synter']['url'] = OPENAI_MCP_URL
         mcp['mcpServers']['synter']['extensions'] = {'com.openai': {'auth': OPENAI_AUTH}}
         validate_openai_mcp(mcp)
         files['mcp.json'] = encoded(mcp)

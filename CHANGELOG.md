@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.4] - 2026-12-24
+
+### Fixed
+- OpenAI existing-app continuity: overridden `mcpServers.synter.url` in `scripts/build-packages.py` to `https://mcp.synterai.com` for `openai` and `openai-new-draft` targets only, matching the live ChatGPT `v1.0.1` submission (`MCP URL must match the existing app`). Root `mcp.json`, `.mcp.json`, and `.cursor-mcp.json` remain on `https://mcp.synterai.com/mcp/directory`.
+- Bumped all plugin and marketplace manifests (`.claude-plugin`, `.cursor-plugin`, `.tessl-plugin`, `plugin.json`) to `2.4.4`.
+
 ## [2.4.3] - 2026-12-24
 
 ### Fixed
