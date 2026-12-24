@@ -17,7 +17,7 @@ Approach:
 
 Output:
 - Clearly separate **observed citations and crawl findings** (with exact URLs, queries, and dates returned by tools), **missing or unverified measurements**, and **prioritized content, documentation, llms.txt, and schema recommendations**.
-- Focus recommendations on factual entity clarity, accessible product and pricing documentation, authoritative comparison pages, and high-intent buyer prompts. Hand all site edits and publishing tasks to the site owner or the full Synter product at https://synterai.com.
+- Focus recommendations on factual entity clarity, accessible product and pricing documentation, authoritative comparison pages, and high-intent buyer prompts. Hand all site edits and publishing tasks to the site owner.
 
 Rules:
 - Never invent a visibility score, citation count, or ranking guarantee.

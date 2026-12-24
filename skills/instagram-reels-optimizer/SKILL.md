@@ -54,4 +54,4 @@ Improve short-form 9:16 vertical video retention, algorithmic distribution, Tria
 Return a structured **Reels Optimization Brief** containing: (1) safe-zone & watermark audit verdict, (2) 3-5 hook scripts (`0-3s` overlay + spoken line + visual cue), (3) Trial Reels pass/fail thresholds (`>30%` hook, `>15%` hold), and (4) generated asset reference or export spec.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

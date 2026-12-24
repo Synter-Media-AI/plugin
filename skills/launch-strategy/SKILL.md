@@ -5,7 +5,7 @@ description: "Plan a product or feature launch, assess launch readiness, and orc
 
 # Launch Strategy
 
-Plan product and feature launches that build compounding momentum and convert launch attention into durable owned audiences and qualified pipeline. This plugin surface is read-only: use it to audit readiness, size opportunities, and produce the launch plan, then execute live campaigns in the full Synter product at https://synterai.com/pricing.
+Plan product and feature launches that build compounding momentum and convert launch attention into durable owned audiences and qualified pipeline. This plugin surface is read-only: use it to audit readiness, size opportunities, and produce the launch plan, then apply approved launch campaigns in each ad platform UI.
 
 ## Before Starting
 
@@ -68,5 +68,5 @@ Output a concise launch brief containing:
 1. **Readiness verdict:** pass or blockers against SLC and tracking diagnostics.
 2. **Phase timeline:** dates, owners, and milestone exit criteria.
 3. **ORB channel matrix:** specific assets, CTAs, and UTM parameters for owned, rented, and borrowed channels.
-4. **Paid amplification brief:** recommended channel mix, budget guardrails, and KPI targets for review in the full Synter product (no live writes occur from this read-only plugin).
+4. **Paid amplification brief:** recommended channel mix, budget guardrails, and KPI targets for the account owner to review and apply in each ad platform UI (no live writes occur from this read-only plugin).
 5. **Post-launch 7-day scorecard:** metrics to track across `get_paid_media_report`, `get_attribution`, and CRM deals (`get_crm_deals`).

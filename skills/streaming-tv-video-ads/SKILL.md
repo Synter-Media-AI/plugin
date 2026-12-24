@@ -27,8 +27,8 @@ Never generate a single frame, storyboard, or voiceover before locking verified 
      > *"I don't see a saved brand kit in your workspace settings yet. What is your website URL? I'll run a quick brand pull to lock your logo, colors, and typography before building your video."*
    - Once the user provides the URL, run website brand extraction (`analyze website` / `extract brand skills` / `fetch website report`), verify the extracted palette, fonts, and logo asset, and confirm them before proceeding to Step 1.
 3. **Strict House-Brand Isolation:**
-   - **Customer Workspaces:** Use ONLY the customer's verified logo, colors, fonts, and destination URL. Never inject Synter `#9CFF5A` lime, Synter logos, or Synter `$20` copy into customer spots.
-   - **Synter Internal Workspaces Only:** Load references/synter-house-rules.md when producing Synter's own campaigns (enforces official atomic S-knot logo files, `$20` Unified Media Platform messaging, ban on direct agency bashing, and `https://synterai.com/signup` QR destinations).
+   - **Customer Workspaces:** Use ONLY the advertiser's verified logo, colors, fonts, and destination URL from `get_brand_guidelines`. Never substitute Synter branding or third-party marks into customer spots.
+   - **Verified Advertiser Brand Rules:** Always enforce the advertiser's official logo assets, approved positioning copy, and verified campaign destination URLs with UTM parameters.
 
 ---
 
@@ -136,7 +136,7 @@ Run python3 .agents/skills/streaming-tv-video-ads/tools/ctv qa gate.py \
 --profile stackadapt ctv \
 --target-duration 30 \
 --expect-qr-prefix "https://clientdomain.com/" \
---contact-sheet deliverables/exports/qa contact sheet.png \
+--contact-sheet "<CONTACT_SHEET_IMAGE_PATH>" \
 --vision-check
 ```
 
@@ -145,7 +145,7 @@ Run python3 .agents/skills/streaming-tv-video-ads/tools/ctv qa gate.py \
 2. **Audio Presence, Loudness & Static Audit:** Confirms active stereo `48kHz` AAC track (non-silent `mean volume > -48 dB`, except `stackadapt dooh`), integrated loudness within target (`-24.0 ± 1.5 LUFS` CTV / `-14.0 ± 1.5 LUFS` Web), true peak within ceiling, and zero PCM click/C2PA static bursts.
 3. **Loop & Dead-Freeze Detection:** Computes 1-FPS frame perceptual diffs; hard-fails if any `>= 3s` clip segment repeats earlier footage (catches clip looping) OR if the endcard stays frozen static `> 6.5s` (30s) / `> 4.5s` (15s) OR if any mid-spot black flash frames exist.
 4. **Programmatic QR Verification:** Decodes QR via `zbarimg`/`pyzbar`/`cv2`, verifies exact destination prefix, and hard-fails on deprecated `/get-started` URLs.
-5. **Visual & Multimodal Inspection:** Generates a timestamped 1-FPS `qa contact sheet.png` (and runs Gemini Vision `--vision-check` when enabled) to flag reversed laptops, UI on laptop lids, deformed hands, hallucinated logos, or setting-vs-dialogue mismatch. **Always inspect `qa contact sheet.png` via `read file`** before approving.
+5. **Visual & Multimodal Inspection:** Generates a timestamped 1-FPS QA contact sheet image (and runs Gemini Vision `--vision-check` when enabled) to flag reversed laptops, UI on laptop lids, deformed hands, hallucinated logos, or setting-vs-dialogue mismatch. **Always inspect the QA contact sheet image via `read file`** before approving.
 
 ### Failure Recovery & Auto-Retry Loop
 - **If a single shot fails QA (wonky hands, prop error, lip-sync drift):** Discard and regenerate ONLY that shot (max 2 retries per shot) with tightened physical constraints - never re-render passing shots or loop a neighbor clip.
@@ -160,13 +160,12 @@ Run python3 .agents/skills/streaming-tv-video-ads/tools/ctv qa gate.py \
 Always return:
 1. **Brand Verification Proof:** Source (`workspace settings` vs `mcp website pull`), verified logo URL, palette, and destination URL.
 2. **Deliverables Table:** Profile ID, file path, resolution, fps, duration, bitrate, measured LUFS / True Peak, caption state, and QR decode URL.
-3. **QA Receipt:** Exit status of `prompt deslop lint.py` and `ctv qa gate.py`, path to `qa contact sheet.png`, and explicit note on programmatic audio checks (`loudnorm`/`volumedetect`/PCM discontinuity) vs human ear check.
+3. **QA Receipt:** Exit status of `prompt deslop lint.py` and `ctv qa gate.py`, path to the QA contact sheet image, and explicit note on programmatic audio checks (`loudnorm`/`volumedetect`/PCM discontinuity) vs human ear check.
 
 ## Reference Files & Executable Scripts
 
 - references/cinema-dramaturgy-and-deslop.md - Film grammar (Murch Rule of Six, Details Law, 1-Action Physics, Separate-Plate UI Rule, de-slop prompt skeletons for Nano Banana 3, Muse Video 2, Seedance 2.5, Gemini Omni 1.1 Flash).
 - references/platform-specs-matrix.md - Complete 2026 technical spec tables for all StackAdapt video/CTV/DOOH/companion formats, Vibe.co, YouTube, TikTok, Reels, Meta, and LinkedIn.
-- references/synter-house-rules.md - Isolated rules for Synter-owned workspaces ONLY (official logo paths, `$20` Unified Media positioning, agency-bashing ban, UTM QR format).
 - tools/prompt deslop lint.py - Deterministic pre-generation linter for shot cards and prompts.
 - tools/master multi format.py - Two-pass linear loudness mastering (`-24 LUFS` CTV / `-14 LUFS` web / silent DOOH) and multi-platform export packager.
 - tools/ctv qa gate.py - Executable post-render broadcast, audio, loop/freeze, QR, and Vision-LLM anti-slop validator.
@@ -176,4 +175,4 @@ Always return:
 Pair every YouTube In-Stream, StackAdapt In-Stream/Out-Stream, LinkedIn, Meta, and TikTok spot with a custom poster/thumbnail passing `thumbnail-flash-test`: `0-4` bold words, `>= 4.5:1` luminance contrast legible at `168x94px`, clear YouTube bottom-right `180x64` and LinkedIn top-left `300x60` safe zones, and programmatically composited official logo (never AI-drawn).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

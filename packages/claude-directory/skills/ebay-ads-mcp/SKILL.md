@@ -5,7 +5,7 @@ description: "Audit eBay Ads campaigns, promoted listings performance, ROAS, and
 
 # eBay Ads (Read-Only MCP)
 
-Review eBay Ads campaign structure and performance alongside cross-channel commerce spend. This plugin surface is read-only; live campaign edits run in the full Synter product at https://synterai.com/pricing.
+Review eBay Ads campaign structure and performance alongside cross-channel commerce spend. This plugin surface is read-only; live campaign edits happen in the ad platform UI.
 
 ## Workflow
 
@@ -19,4 +19,4 @@ Review eBay Ads campaign structure and performance alongside cross-channel comme
 - Account identity, date range, and currency.
 - Campaign performance table with spend, revenue, ROAS, and click-through rate.
 - Flags for campaigns spending without incremental sales or pacing outside target return.
-- Recommended bid, listing, or budget actions for review in the full Synter product.
+- Recommended bid, listing, or budget actions for the account owner to review and apply in eBay Ads.

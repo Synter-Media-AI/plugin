@@ -5,7 +5,7 @@ description: "Audit Luma events and webinars alongside paid media promotion and 
 
 # Luma Events & Webinars (Read-Only MCP)
 
-Evaluate Luma event inventory, registration momentum, and paid-media promotion efficiency. Read-only surface; event edits and live promotions run in Luma or the full Synter product at https://synterai.com/pricing.
+Evaluate Luma event inventory, registration momentum, and paid-media promotion efficiency. Read-only surface; event edits and live promotions run in Luma and each ad platform UI.
 
 ## Workflow
 

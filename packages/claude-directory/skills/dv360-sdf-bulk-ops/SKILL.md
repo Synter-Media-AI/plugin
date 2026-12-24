@@ -55,4 +55,4 @@ Deliverable: (1) Validated SDF v7 CSV file(s), (2) Pre-flight Validation Summary
 - Output: Validated `LineItems_v7_updated.csv` + diff table (`40 updates, 0 Active flips`) ready for DV360 SDF upload preview.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

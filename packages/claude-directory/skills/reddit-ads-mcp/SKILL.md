@@ -41,7 +41,7 @@ For multiple or mixed creatives, make one hierarchy call and repeat `--creative`
 run ppc script reddit ads create campaign hierarchy \
 --campaign-name "Mixed Creative Test" --daily-budget 50 \
 --creative '{"post type":"TEXT","headline":"Ask us anything","text":"Details: https://example.com"}' \
---creative '{"post type":"IMAGE","headline":"See the product","image url":"https://cdn.example.com/ad.png","click url":"https://example.com"}'
+--creative '{"post type":"IMAGE","headline":"See the product","image url":"<CREATIVE_IMAGE_URL>","click url":"https://example.com"}'
 ```
 
 The script validates the entire set before creating anything and returns one
@@ -121,4 +121,4 @@ execute(
 ```
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

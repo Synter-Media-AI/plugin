@@ -99,4 +99,4 @@ Deliverable: (1) **30-Day Recoverable Spend Total (Google-Reported Wasted Search
 - Competitor terms `"hubspot"`, `"marketo"`, `"pardot"` blended in one ad group at `QS = 2/10` (`$19.40` avg CPC) -> Stage split into 3 dedicated competitor STAGs with `/vs/hubspot`, `/vs/marketo`, `/vs/pardot` pages.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

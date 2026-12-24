@@ -5,7 +5,7 @@ description: "Inspect Salesforce accounts and opportunities and tie cross-channe
 
 # Salesforce CRM Revenue Truth (Read-Only MCP)
 
-Reconcile paid media investments against Salesforce accounts, opportunities, and closed-won revenue for enterprise B2B growth teams. Read-only surface; Salesforce updates run in Salesforce or the full Synter product at https://synterai.com/pricing.
+Reconcile paid media investments against Salesforce accounts, opportunities, and closed-won revenue for enterprise B2B growth teams. Read-only surface; Salesforce updates run in Salesforce.
 
 ## Workflow
 

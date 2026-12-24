@@ -21,7 +21,7 @@ Design lifecycle, onboarding, nurture, and win-back email sequences anchored to 
 
 ### Execution & Staging (Advisory Only in Read-Only Profile)
 
-Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI.
 
 ## Synter MCP Execution Workflow
 
@@ -31,7 +31,7 @@ Write, staging, generation, and external-mutation tools are omitted from this re
 
 ### Advisory Execution Notes (Read-Only Profile)
 
-- Reading or creating Klaviyo flows, campaigns, events, and Loops mailing lists requires full Synter MCP; in read-only mode, deliver complete email triggers, timing, and HTML-ready copy specs.
+- Reading or creating Klaviyo flows, campaigns, events, and Loops mailing lists is not part of this read-only listing; instead, deliver complete email triggers, timing, and HTML-ready copy specs.
 - Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Reference Routing
@@ -378,4 +378,4 @@ What to measure and benchmarks
 - **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

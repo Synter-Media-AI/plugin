@@ -36,7 +36,7 @@ Present:
 
 1. **Channel lead-to-pipeline table:** Platform, Account ID, Period Spend, Platform Leads, Attributed Open Deals, Influenced Pipeline Value, Cost per Open Deal, and Attribution Coverage %.
 2. **Root gaps:** Top 3 tracking or CRM stage-mapping leaks breaking offline feedback loops.
-3. **Read-only implementation plan:** Recommended CRM stage milestones to feed back (for example, SQL and Closed-Won), UTM persistence checks (**utm-builder**), and server-side offline sync setup for the owner to configure in the ad platform UI or in the full Synter product at https://synterai.com.
+3. **Read-only implementation plan:** Recommended CRM stage milestones to feed back (for example, SQL and Closed-Won), UTM persistence checks (**utm-builder**), and server-side offline sync setup for the owner to configure in the ad platform UI.
 
 ## Rules
 

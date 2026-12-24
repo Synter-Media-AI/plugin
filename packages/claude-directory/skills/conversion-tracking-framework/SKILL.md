@@ -22,7 +22,7 @@ Design, verify, and debug end-to-end conversion tracking across pixels, GTM, GA4
 
 ### Execution & Staging (Advisory Only in Read-Only Profile)
 
-Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI.
 
 ## Synter MCP Execution Workflow
 
@@ -32,7 +32,7 @@ Write, staging, generation, and external-mutation tools are omitted from this re
 
 ### Advisory Execution Notes (Read-Only Profile)
 
-- GTM container edits, pixel destination wiring, conversion creation, and Shopify web pixel setup require full Synter MCP; in read-only mode, output the exact remediation checklist and tag specs.
+- GTM container edits, pixel destination wiring, conversion creation, and Shopify web pixel setup are not part of this read-only listing; instead, output the exact remediation checklist and tag specs.
 - Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## The one distinction that drives everything
@@ -193,4 +193,4 @@ Load a reference when the task reaches it. Nothing here is optional reading, it'
 - **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

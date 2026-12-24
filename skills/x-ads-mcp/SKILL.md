@@ -24,7 +24,7 @@ Manage X Ads API v12 (`https://ads-api.x.com/12/`) campaigns, line items, Websit
 2. **Paused Shell** (`x ads create campaign`): `--budget-optimization LINE_ITEM --status PAUSED` on verified `funding instrument id` (omit campaign `--daily-budget`).
 3. **Line Item Micros** (`x ads create line item`): `$1 = 1,000,000` micros; always `--objective WEBSITE_CLICKS` (pair `--goal WEBSITE_CONVERSIONS --primary-web-event-tag <id>` for conversions; `WEBSITE_CONVERSIONS` as objective HTTP `500`s); omit `--bid-amount` on `AUTO`; 1 `@competitor` handle max.
 4. **Targeting** (`x ads manage targeting`): 1 criterion per call (`>= 1` hex `LOCATION`, `>= 1 LANGUAGE`, `10-20 BROAD_KEYWORD` terms or audience); verify via `--action list`.
-5. **Card & Copy** (`x ads create website card`, `x ads create tweet`): Clean `800x418`/`800x800` visual (no text/CTA overlays), `https://synterai.com` (or customer) URL + UTMs, copy `<= 280` chars (0 URLs, 0 hashtags, `<= 1` emoji, no `✅`, 0 competitor brand names). Apply `synthetic-media-disclosure` for AI media.
+5. **Card & Copy** (`x ads create website card`, `x ads create tweet`): Clean `800x418`/`800x800` visual (no text/CTA overlays), verified advertiser destination URL + UTMs, copy `<= 280` chars (0 URLs, 0 hashtags, `<= 1` emoji, no `✅`, 0 competitor brand names). Apply `synthetic-media-disclosure` for AI media.
 6. **Promote & Gate** (`x ads create promoted tweet`, `x ads validate campaign structure`): Attach tweet to **every** active line item, verify `ACCEPTED`, and obtain human approval before `--cascade` enable.
 
 ## Output & References
@@ -58,4 +58,4 @@ execute(
 ```
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

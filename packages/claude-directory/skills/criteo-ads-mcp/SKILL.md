@@ -58,4 +58,4 @@ Return: (1) Advertiser ID & Exact Date Window, (2) Spend, Displays/Impressions, 
 - **Deliverable**: Summarize delivered spend, clicks, attributed sales, and ROAS across `Criteo_Dynamic_Retargeting` vs `Criteo_Commerce_Prospecting`, flag any blended retargeting+conquest ad set for manual split in Criteo Management Center, and cite Criteo's `2026-01` analytics contract (`https://developers.criteo.com/marketing-solutions/docs/analytics`).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

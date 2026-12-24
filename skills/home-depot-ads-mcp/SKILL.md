@@ -5,7 +5,7 @@ description: "Audit Home Depot Retail Media+ performance, spend reconciliation, 
 
 # Home Depot Ads / Retail Media+ (Read-Only MCP)
 
-Evaluate Home Depot retail media spend, sales return, and cross-channel parity. This plugin surface is read-only; live campaign edits run in the full Synter product at https://synterai.com/pricing.
+Evaluate Home Depot retail media spend, sales return, and cross-channel parity. This plugin surface is read-only; live campaign edits happen in the ad platform UI.
 
 ## Workflow
 
@@ -18,4 +18,4 @@ Evaluate Home Depot retail media spend, sales return, and cross-channel parity. 
 - Account identity, date range, and attribution window.
 - Spend, impressions, clicks, attributed sales, ROAS, and CPC by campaign where available.
 - Reconciliation notes flagging discrepancies or missing metrics without inventing values.
-- Prioritized optimizations handed off to the account owner or full Synter product.
+- Prioritized optimizations handed off to the account owner.

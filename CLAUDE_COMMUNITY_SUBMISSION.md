@@ -31,13 +31,13 @@ complementary catalogs. Do not treat connector review as plugin publication.
 | Public repository | `https://github.com/Synter-Media-AI/plugin` |
 | Marketplace source | `packages/claude-directory` |
 | Plugin name | `synter` |
-| Version | `2.4.0` |
+| Version | `2.4.1` |
 | Publisher | Synter |
 | Website | `https://synterai.com` |
 | License | MIT |
 | Category | Marketing and advertising |
 | Short description | Free PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify. 206 skills, 12 commands, 8 agents, 120 read-only tools. |
-| Brand icon | `.claude-plugin/icon.png` (official 1024x1024 dark Synter mark) and `assets/logo.png` (transparent 1024x1024 Synter mark) |
+| Brand icon | `assets/logo.png` (transparent 1024x1024 Synter mark, preserved from live `v1.3.3`) |
 | Support | `https://synterai.com/contact` |
 | Privacy policy | `https://synterai.com/privacy` |
 | Terms | `https://synterai.com/terms` |

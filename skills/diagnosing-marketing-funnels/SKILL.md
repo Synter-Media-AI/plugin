@@ -60,4 +60,4 @@ Return: (1) **First Funnel Break**, (2) **Quantified Evidence & Lag Profile**, (
 - **Intervention**: Isolate informational queries with phrase negatives and route commercial-intent queries to `/demo`; hold for 14 complete days (`>= 40` leads) while guarding `within7Days` SQL rate.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

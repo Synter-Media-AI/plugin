@@ -63,4 +63,4 @@ Attribute spend strictly from each row's `breakdowns` object (e.g., `{"publisher
 Return a placement breakdown table (`Publisher Platform | Position | Spend | CPM | CTR | Conversions | CPA | Action`) plus `--dry-run` payload diff awaiting user approval.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

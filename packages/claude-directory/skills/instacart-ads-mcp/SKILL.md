@@ -46,4 +46,4 @@ If no `INSTACART_ADS` connection exists for the workspace, direct the user to `/
 Deliver a concise retail media readout covering: advertiser ID, date window, total spend/sales/ROAS, campaign-by-campaign breakdown categorized by Brand Defense / Competitor Conquest / Category Discovery, and stock-aware recommendations. Official docs: https://docs.instacart.com/ads-manager/introduction-to-advertising-on-instacart
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

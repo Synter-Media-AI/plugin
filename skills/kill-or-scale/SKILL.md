@@ -5,7 +5,7 @@ description: "Apply a statistical minimum-data decision framework to classify ac
 
 # Kill or Scale Decision Framework
 
-Separate real winners and real bleeders from early statistical noise before moving budget. Reads only; this skill produces a defendable decision matrix for the account owner to apply in the platform UI or execute in the full Synter product at https://synterai.com.
+Separate real winners and real bleeders from early statistical noise before moving budget. Reads only; this skill produces a defendable decision matrix for the account owner to apply in the platform UI.
 
 ## 1. Confirm accounts, targets, and window
 
@@ -38,7 +38,7 @@ Deliver a structured table showing:
 - **Window Spend, Clicks, Conversions, CPA or ROAS vs Target**
 - **Verdict (`Kill`, `Fix First`, `Hold`, `Scale`)**
 - **Evidence Basis:** Exact sample size, attribution source, and conversion-lag caveat.
-- **Suggested Reallocation:** Dollar amount to trim from Kill campaigns and shift into Scale winners for the owner to apply in the ad platform UI or in the full Synter product at https://synterai.com.
+- **Suggested Reallocation:** Dollar amount to trim from Kill campaigns and shift into Scale winners for the owner to apply in the ad platform UI.
 
 ## Rules
 

@@ -29,4 +29,4 @@ Turn long-form recordings, webinars, and founder walkthroughs into captioned, as
 - **1-Second Flash Gate:** Pair every exported clip with a custom thumbnail passing `thumbnail-flash-test` (`0-4` bold words, `168x94px` legibility, clear bottom-right `180x64` and top-left `300x60` safe zones, official logo composite).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

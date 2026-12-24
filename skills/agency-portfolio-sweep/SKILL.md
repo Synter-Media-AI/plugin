@@ -5,7 +5,7 @@ description: "Run a multi-workspace and multi-account agency portfolio triage co
 
 # Agency Portfolio Sweep
 
-Triage every connected ad account and accessible workspace in one morning pass so agencies and multi-brand operators spot red accounts in minutes instead of opening ten ad managers. Reads only; client account edits happen in platform UIs or the full Synter product at https://synterai.com.
+Triage every connected ad account and accessible workspace in one morning pass so agencies and multi-brand operators spot red accounts in minutes instead of opening ten ad managers. Reads only; client account edits happen in platform UIs.
 
 ## 1. Enumerate accessible workspaces and connected accounts
 
@@ -39,7 +39,7 @@ Present:
 
 1. **Portfolio triage table (Red -> Amber -> Green):** Workspace, Platform, Account Name, Account ID, 7-Day Spend, Daily Pace Status, Observed Waste $, Tracking Status, Health Badge, and Top Issue.
 2. **Client-by-client priority queue:** Top 1 to 2 read-only actions for each Red and Amber account, with suggested follow-up skills (**wasted-spend-audit**, **ads-drop-root-cause**, **budget-pacing-monitor**, or **pixel-capi-auditor**).
-3. **Owner execution note:** All live changes are applied by the account team in each ad platform UI or in the full Synter product at https://synterai.com.
+3. **Owner execution note:** All live changes are applied by the account team in each ad platform UI.
 
 ## Rules
 

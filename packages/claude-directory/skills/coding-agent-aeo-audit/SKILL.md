@@ -5,7 +5,7 @@ description: "Audit how well AI coding agents and LLM crawlers discover, parse, 
 
 # Coding-Agent & LLM Crawler AEO Audit
 
-Measure how reliably AI coding agents (Claude Code, Cursor, Codex, and autonomous developer tools) and AI search crawlers discover, parse, and recommend your product, docs, and APIs. Works with a website URL even before connecting ad accounts. Reads only; site, robots, llms.txt, and schema edits happen in your repo or the full Synter product at https://synterai.com.
+Measure how reliably AI coding agents (Claude Code, Cursor, Codex, and autonomous developer tools) and AI search crawlers discover, parse, and recommend your product, docs, and APIs. Works with a website URL even before connecting ad accounts. Reads only; site, robots, llms.txt, and schema edits happen in your repo.
 
 ## 1. Confirm brand and canonical domain
 

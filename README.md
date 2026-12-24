@@ -13,7 +13,7 @@
 
 Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, Apple Search Ads, eBay Ads, Home Depot Ads, StackAdapt, DV360, SA360, CM360, The Trade Desk, Vibe.co CTV, Spotify, Taboola, Criteo, Instacart, Walmart Connect, Target Roundel, AppLovin, FreeWheel, Demandbase, Impact, OpenAI Ads, GA4, Google Search Console, PostHog, Mixpanel, Shopify, HubSpot, Salesforce, Attio, Luma, YouTube, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`).
 
-This plugin **never** creates, updates, launches, or spends budget. Live campaign writes and execution run in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing).
+This plugin **never** creates, updates, launches, or spends budget; the account owner applies recommended changes in the ad platform UI.
 
 ---
 
@@ -97,7 +97,7 @@ Browse every skill directly under [`skills/`](skills/).
 
 This listing is **free and read-only**. Confirm the workspace, account name, and account ID before account reads. Use the advertiser's verified brand and original assets; never substitute Synter's branding for another advertiser.
 
-Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Live writes, tag publishing, and audience sync run in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing) or via manual handoff to the ad platform UI.
+Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Live writes, tag publishing, and audience sync are performed by the account owner in the ad platform UI.
 
 ---
 

@@ -30,4 +30,4 @@ Audit brand guidelines and competitor creatives, propose 5 distinct visual ad co
 - **1-Second Flash Gate:** Verify every static concept with `thumbnail-flash-test` (`0-4` bold words, `>= 4.5:1` contrast, `<= 14%` clutter, official logo composited programmatically).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

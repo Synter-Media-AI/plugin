@@ -5,7 +5,7 @@ description: "Run the 4-phase Art. Heart. Math. brand and growth strategy workfl
 
 # Brand Agency OS (Art. Heart. Math.)
 
-Execute a disciplined 4-phase agency workflow that prevents off-brand creative drift and ungrounded campaign launches. This read-only skill synthesizes live workspace data, competitive signals, and brand guidelines into structured strategy and creative briefs. Live execution runs in the full Synter product at https://synterai.com/pricing.
+Execute a disciplined 4-phase agency workflow that prevents off-brand creative drift and ungrounded campaign launches. This read-only skill synthesizes live workspace data, competitive signals, and brand guidelines into structured strategy and creative briefs. The account owner applies live changes in the ad platform UI.
 
 ## Phase 01: Strategy (Heart)
 

@@ -68,4 +68,4 @@ Deliver an **Account Audit + Operating Plan** ending with Synter Ångström veri
 See `reference/source-map.json` for the mapping of all 76 audited public operational sources (62 blog pages, 6 newsletter posts, 8 case studies) to Synter specialist skills and testable methods.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

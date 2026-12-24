@@ -5,7 +5,7 @@ description: "Audit cross-channel e-commerce ROAS, blended MER, Shopify net sale
 
 # E-Commerce ROAS Audit
 
-Reconcile platform-reported ROAS against real Shopify store revenue, gross margin, GA4 purchase conversions, and blended Marketing Efficiency Ratio (MER) so profitable growth is separated from over-claimed retargeting. Reads only; budget shifts and tracking fixes happen in the platform UI or the full Synter product at https://synterai.com.
+Reconcile platform-reported ROAS against real Shopify store revenue, gross margin, GA4 purchase conversions, and blended Marketing Efficiency Ratio (MER) so profitable growth is separated from over-claimed retargeting. Reads only; budget shifts and tracking fixes happen in the platform UI.
 
 ## 1. Confirm accounts and unit economics
 
@@ -46,7 +46,7 @@ Flag classic e-commerce traps: high-ROAS retargeting or branded search masking u
 
 ## 5. Deliver the audit and action plan
 
-Present a channel profitability table, the exact revenue gap between platform dashboards, GA4, and Shopify, and 3 prioritized read-only recommendations (budget reallocation, brand/non-brand split, SKU stock exclusions, or deduplication repairs) for the owner to apply in the platform UI or full Synter at https://synterai.com.
+Present a channel profitability table, the exact revenue gap between platform dashboards, GA4, and Shopify, and 3 prioritized read-only recommendations (budget reallocation, brand/non-brand split, SKU stock exclusions, or deduplication repairs) for the owner to apply in the platform UI.
 
 ## Rules
 

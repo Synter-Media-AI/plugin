@@ -5,7 +5,7 @@ description: "Run rapid incident triage when ROAS, conversions, leads, or impres
 
 # Ads Drop Root-Cause Triage
 
-Pinpoint the exact reason conversions, leads, ROAS, or impressions fell off a cliff in minutes instead of guessing across five dashboards. Reads only; fixes, rollbacks, and budget restorations happen in the ad platform UI or the full Synter product at https://synterai.com.
+Pinpoint the exact reason conversions, leads, ROAS, or impressions fell off a cliff in minutes instead of guessing across five dashboards. Reads only; fixes, rollbacks, and budget restorations happen in the ad platform UI.
 
 ## 1. Confirm accounts and exact drop window
 
@@ -32,7 +32,7 @@ Output:
 - **Primary root cause (with confidence level):** Supported directly by observed dates, metrics, and changelog/tracking evidence.
 - **Ruled-out causes:** Explicitly confirm which layers checked out clean so the team does not waste time chasing false leads.
 - **Before vs After metrics table:** Platform, Account ID, Metric, Pre-Drop Baseline, Drop Window, and Delta %.
-- **Prioritized rollback or recovery steps** for the account owner to execute in the ad platform UI or in the full Synter product at https://synterai.com.
+- **Prioritized rollback or recovery steps** for the account owner to execute in the ad platform UI.
 
 ## Rules
 

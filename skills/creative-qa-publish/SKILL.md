@@ -20,4 +20,4 @@ Canonical Stage-2 QA and platform publishing gate for all static, carousel, Hype
 5. **1-Second Flash Comprehension Gate (`thumbnail-flash-test`):** Every video poster, YouTube thumbnail, LinkedIn Live banner, and static ad must pass blind 1-second comprehension (`0-4` bold words, `>= 4.5:1` contrast, `<= 14%` clutter, YouTube bottom-right `180x64` and LinkedIn top-left `300x60` safe zones clear, and programmatic official logo composite - never AI-drawn logos).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

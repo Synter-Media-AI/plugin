@@ -5,7 +5,7 @@ description: "Build cross-channel media mix and budget reallocation scenarios gr
 
 # Media Mix & Budget Planner (Read-Only MCP)
 
-Allocate paid media budgets across search, social, programmatic, CTV, audio, and retail media using marginal efficiency and diminishing-returns thinking rather than static historical splits. Read-only surface; live budget changes run in the full Synter product at https://synterai.com/pricing.
+Allocate paid media budgets across search, social, programmatic, CTV, audio, and retail media using marginal efficiency and diminishing-returns thinking rather than static historical splits. Read-only surface; live budget changes happen in each ad platform UI.
 
 ## Workflow
 

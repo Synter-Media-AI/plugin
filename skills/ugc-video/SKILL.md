@@ -28,4 +28,4 @@ Convert a founder or customer script into a tight, natural 9:16 video ad storybo
 - **1-Second Flash Gate:** Select or render a poster frame passing `thumbnail-flash-test` (`0-4` bold words, clear focal subject, `>= 4.5:1` contrast, safe zones clear).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

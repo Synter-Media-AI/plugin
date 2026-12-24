@@ -48,4 +48,4 @@ Do not duplicate specialized audit logic inline. Route each of the 6 read-only w
 - **Read-only guarantee**: Never call write tools (`pause campaign`, `update campaign budget`, `add negative keywords`, `select account` unless the user explicitly asks to switch primary account, etc.) during an audit. Present exact entity IDs, verified metrics, and recommended actions in a structured summary table.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

@@ -55,7 +55,7 @@ Score every gate strictly as `PASS` or `FAIL` (no partial credit):
 
 ## Interactive Lab & Companion Tools
 
-- Run the interactive blind shutter test at `https://synterai.com/thumbnail-test` (`0.5s` / `1.0s` / `2.0s` flash, `168px` sidebar scaling, squint blur, safe-zone overlays, and A/B flash battle).
+- Run a blind shutter test (`0.5s` / `1.0s` / `2.0s` flash, `168px` sidebar scaling, squint blur, safe-zone overlays, and A/B flash comparison) before finalizing creatives.
 - Verify brand tokens and official logo files via `get_brand_guidelines`.
 - Confirm final claims and reported scores via `angstrom_verify_output` before presenting results.
 - Upload approved assets via `upload library image` (library only) or `upload creative` (ad platforms), keeping live changes gated on human approval.
@@ -83,4 +83,4 @@ Score every gate strictly as `PASS` or `FAIL` (no partial credit):
 ```
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

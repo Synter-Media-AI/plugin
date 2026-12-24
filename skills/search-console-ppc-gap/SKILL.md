@@ -5,7 +5,7 @@ description: "Analyze paid vs organic search cannibalization and high-intent key
 
 # Search Console & PPC Gap Analysis
 
-Align organic and paid search so you stop overpaying for queries you already win organically and capture high-intent queries where organic sits on page two. Reads only; keyword additions, negatives, and bid changes happen in the ad platform UI or the full Synter product at https://synterai.com.
+Align organic and paid search so you stop overpaying for queries you already win organically and capture high-intent queries where organic sits on page two. Reads only; keyword additions, negatives, and bid changes happen in the ad platform UI.
 
 ## 1. Confirm connected Search Console and search ad accounts
 
@@ -39,7 +39,7 @@ Present:
 
 - **Four-quadrant summary table:** Query, Organic Position, Organic Clicks and Impressions, Paid Spend, Paid Conversions, Paid CPA, Quadrant, and Recommended Action.
 - **Estimated spend impact:** Potential paid savings from verified cannibalization tests plus incremental conversion opportunity from paid conquest gaps.
-- **Hand-off plan:** Exact keyword lists, holdout tests, and negative-keyword recommendations for the account owner to execute in Google Ads, Microsoft Ads, or the full Synter product at https://synterai.com.
+- **Hand-off plan:** Exact keyword lists, holdout tests, and negative-keyword recommendations for the account owner to execute in Google Ads, Microsoft Ads,.
 
 ## Rules
 

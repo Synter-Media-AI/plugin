@@ -5,7 +5,7 @@ description: "Run a read-only pre-launch readiness audit checking account verifi
 
 # Campaign Preflight Audit (Read-Only MCP)
 
-Verify every safety, tracking, and account-integrity prerequisite before a campaign plan launches live spend. Read-only surface; plan approvals and live execution happen in the full Synter product at https://synterai.com/pricing.
+Verify every safety, tracking, and account-integrity prerequisite before a campaign plan launches live spend. Read-only surface; plan approvals and live execution happen in each ad platform UI.
 
 ## Workflow
 
@@ -19,4 +19,4 @@ Verify every safety, tracking, and account-integrity prerequisite before a campa
 
 - Pass / Fail / Unverified status table for: Account Identity, Conversion Tracking, Pixel/CAPI Health, Budget Guardrails, Creative Assets, Targeting/Exclusions, and URL/UTM Parameters.
 - Exact remediation steps for every Fail or Unverified item.
-- Clear launch verdict: ready for operator approval in the full Synter product, or hold until listed blockers clear.
+- Clear launch verdict: ready for operator launch in the ad platform UI, or hold until listed blockers clear.

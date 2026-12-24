@@ -20,7 +20,7 @@ Direct and evaluate high-converting static marketing imagery, ad visuals, and so
 
 ### Execution & Staging (Advisory Only in Read-Only Profile)
 
-Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI.
 
 ## Synter MCP Execution Workflow
 
@@ -30,7 +30,7 @@ Write, staging, generation, and external-mutation tools are omitted from this re
 
 ### Advisory Execution Notes (Read-Only Profile)
 
-- Generating, uploading, or recording QA feedback on images requires full Synter MCP; in read-only mode, deliver art-direction briefs, aspect-ratio matrices, and composite-safe prompt specs.
+- Generating, uploading, or recording QA feedback on images is not part of this read-only listing; instead, deliver art-direction briefs, aspect-ratio matrices, and composite-safe prompt specs.
 - Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
@@ -306,18 +306,12 @@ Every image on your site affects page speed, which affects SEO and conversions.
 - [ ] **Use a CDN** with auto-optimization (Cloudflare, Vercel, Imgix, Cloudinary)
 - [ ] **Add alt text** - descriptive, keyword-relevant, not stuffed
 
-### Quick Optimization Commands
+### Quick Optimization Steps
 
-```text
-Convert to WebP (using cwebp)
-cwebp -q 80 input.png -o output.webp
-Batch convert with ImageMagick
-mogrify -format webp -quality 80 *.png
-Optimize JPEG (using jpegoptim)
-jpegoptim --max=80 --strip-all *.jpg
-Check image sizes on a page
-Run curl -s https://yoursite.com | grep -oP 'src="[^"]+\.(jpg|png|webp)"' | head -20
-```
+- **Convert PNG to WebP:** Encode source PNG files to WebP at quality 80 (for example using `cwebp` at `-q 80`).
+- **Batch convert PNG sets:** Convert source PNG folders to WebP at quality 80 using ImageMagick `mogrify`.
+- **Optimize JPEG assets:** Strip EXIF metadata and compress JPEG files to quality 80 using `jpegoptim`.
+- **Audit page image payload sizes:** Inspect image transfer weights and dimensions in browser DevTools Network tab.
 
 ---
 
@@ -328,11 +322,11 @@ The image that appears when your URL is shared on social media, Slack, Discord, 
 ### Required Meta Tags
 
 ```html
-<meta property="og:image" content="https://yoursite.com/og/page-name.jpg" />
+<meta property="og:image" content="<ABSOLUTE_OG_IMAGE_URL>" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary large image" />
-<meta name="twitter:image" content="https://yoursite.com/og/page-name.jpg" />
+<meta name="twitter:image" content="<ABSOLUTE_OG_IMAGE_URL>" />
 ```
 
 ### Dynamic OG Images
@@ -394,4 +388,4 @@ Generate OG images programmatically for pages with dynamic content (blog posts, 
 - **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

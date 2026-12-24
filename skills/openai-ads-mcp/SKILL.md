@@ -84,4 +84,4 @@ Report exact entity IDs, billing/bid readback in both USD and micros, CAPI statu
 - **Capability Boundary & Live Validation SOP** - Unsupported OpenAI Ads endpoints (Custom Audiences, Bulk API, Feeds) and the two-phase zero-spend/paid validation runbook for Synter-owned test accounts.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

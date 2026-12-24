@@ -82,9 +82,9 @@ run ppc script spotify ads create audio ad \
 --name "Brand | Warm Voice | CA" \
 --advertiser-name "Example Brand" \
 --tagline "Make every workday simpler" \
---audio-file /path/to/audio.mp3 \
---companion-image /path/to/companion-640x640.png \
---logo-image /path/to/logo-square.png \
+--audio-file <AUDIO_FILE_PATH> \
+--companion-image <COMPANION_IMAGE_640x640_PATH> \
+--logo-image <SQUARE_LOGO_IMAGE_PATH> \
 --clickthrough-url "https://www.example.com/get-started" \
 --cta LEARN_MORE
 ```
@@ -133,4 +133,4 @@ Return the resolved `ad account id`, created/updated `campaign id`, `ad set id`,
 - Companion skills: `spotify-audio-ad`, `budget-optimizer`, `campaign-health-monitoring`, `multi-channel-reporting`, `cross-platform-launcher`.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.
