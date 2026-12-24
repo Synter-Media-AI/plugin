@@ -36,7 +36,7 @@ Lead with the headline verdict in one sentence, followed by:
 
 1. **Account summary table:** Platform, Account Name, Account ID, Yesterday Spend, 7-Day Daily Avg, Conversions, CPA or ROAS, and Status (`On Track`, `Watch`, `Action Needed`).
 2. **Top 3 priorities today:** Specific campaigns and dollar impact, pointing to deeper skills (**wasted-spend-audit**, **ads-drop-root-cause**, **budget-pacing-monitor**, **pixel-capi-auditor**, or **kill-or-scale**).
-3. **Recommended next steps:** Concrete adjustments for the account owner to apply in the ad platform UI or in the full Synter product at https://synterai.com.
+3. **Recommended next steps:** Concrete adjustments for the account owner to apply in the ad platform UI.
 
 ## Rules
 

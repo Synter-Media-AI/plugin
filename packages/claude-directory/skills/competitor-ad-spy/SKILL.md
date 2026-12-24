@@ -5,7 +5,7 @@ description: "Inspect live competitor ads, creative angles, messaging hooks, and
 
 # Competitor Ad Spy
 
-Analyze active competitor creatives, offers, landing-page hooks, and channel focus using public ad library data before writing new briefs or planning tests. Works even with zero ad accounts connected. Reads only; launching counter-campaigns happens in the ad platform UI or the full Synter product at https://synterai.com.
+Analyze active competitor creatives, offers, landing-page hooks, and channel focus using public ad library data before writing new briefs or planning tests. Works even with zero ad accounts connected. Reads only; launching counter-campaigns happens in the ad platform UI.
 
 ## 1. Confirm advertiser and competitor domains
 
@@ -37,7 +37,7 @@ Output:
 
 - **Competitor creative matrix:** Brand, Observed Platforms, Primary Hooks, Offer Type, Format Mix, and Standout Long-Running Ads (citing only ads actually returned by `get_public_ad_library` or supplied by the user).
 - **3 to 5 counter-positioning angles** grounded in the user's real product differentiators (pair with **ugc-creative-brief** or **video-ad-scriptwriter** for creative drafts).
-- **Recommended next steps** for the owner to test in the ad platform UI or in the full Synter product at https://synterai.com.
+- **Recommended next steps** for the owner to test in the ad platform UI.
 
 ## Rules
 

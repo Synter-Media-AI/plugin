@@ -19,7 +19,7 @@ Approach:
 
 Output:
 - Lead with Total Ad Spend, Verified Revenue (or Influenced Pipeline), Blended MER, Platform-Claimed ROAS vs Reconciled ROAS, Break-Even ROAS, and Contribution Profit.
-- Expose exact over-counting gaps between ad dashboards and store/GA4/CRM truth, then give 3 prioritized read-only budget reallocation or tracking recommendations for the owner to apply in platform UIs or in the full Synter product at https://synterai.com.
+- Expose exact over-counting gaps between ad dashboards and store/GA4/CRM truth, then give 3 prioritized read-only budget reallocation or tracking recommendations for the owner to apply in platform UIs.
 
 Rules:
 - Restrict CRM reads strictly to company and deal objects; never request or export personal contact lists.

@@ -5,7 +5,7 @@ description: "Diagnose Consent Mode v2 gaps, Safari ITP cookie loss, browser vs 
 
 # Cookie Consent & Signal Loss Audit
 
-Quantify how much paid conversion signal is vanishing to Consent Mode v2 misconfiguration, Safari ITP cookie expiration, ad blockers, or missing server-side CAPI before bids drift off course. Reads only; consent-banner, GTM, and server-side tag changes happen in your tag manager or the full Synter product at https://synterai.com.
+Quantify how much paid conversion signal is vanishing to Consent Mode v2 misconfiguration, Safari ITP cookie expiration, ad blockers, or missing server-side CAPI before bids drift off course. Reads only; consent-banner, GTM, and server-side tag changes happen in your tag manager.
 
 ## 1. Confirm connected accounts and analytics baseline
 
@@ -35,7 +35,7 @@ Compare ad-platform conversion counts against GA4 and store/product totals to pi
 Output:
 
 1. **Signal-loss scorecard:** Platform, Account ID, Platform Conversions, GA4 or Store Conversions, Variance %, Pixel/CAPI Status (`Verified`, `Unverified`, `Gap Detected`), and Suspected Cause.
-2. **Ranked recovery checklist:** Consent Mode v2 parameter verification (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`), server-side CAPI + deduplication (`event_id`, `order_id`), Enhanced Conversions with hashed first-party identifiers (see **first-party-data-strategy**), and post-fix validation steps for the owner to apply in GTM or the full Synter product at https://synterai.com.
+2. **Ranked recovery checklist:** Consent Mode v2 parameter verification (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`), server-side CAPI + deduplication (`event_id`, `order_id`), Enhanced Conversions with hashed first-party identifiers (see **first-party-data-strategy**), and post-fix validation steps for the owner to apply in GTM.
 
 ## Rules
 

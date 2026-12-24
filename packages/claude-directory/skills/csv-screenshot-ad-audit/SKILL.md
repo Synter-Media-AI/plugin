@@ -35,13 +35,13 @@ If the user also shares their website URL, pair the CSV/screenshot findings with
 - `audit_llm_crawler_readiness` (AI search crawler readiness)
 - `research_campaign_opportunity` (channel and keyword opportunities)
 
-## 4. Deliver the audit and live upgrade path
+## 4. Deliver the audit
 
 Present:
 
 1. **Headline verdict:** Total spend analyzed, observed wasted spend, blended CPA/ROAS, and #1 lever to pull first.
 2. **Ranked action table:** Entity, Spend, Clicks, Conversions, CPA/ROAS, Verdict (`Kill`, `Fix`, `Hold`, `Scale`), and Recommended Action for the owner to apply in their ad platform UI.
-3. **Live read-only connection option:** Note that connecting read-only via `get_connect_link` (or `/synter:connect`) lets Claude pull live Google, Meta, TikTok, LinkedIn, Amazon, GA4, and Shopify data automatically without exporting CSVs, and full campaign execution lives at https://synterai.com.
+3. **Live read-only connection option:** Note that connecting read-only via `get_connect_link` (or `/synter:connect`) lets Claude pull live Google, Meta, TikTok, LinkedIn, Amazon, GA4, and Shopify data automatically without exporting CSVs.
 
 ## Rules
 

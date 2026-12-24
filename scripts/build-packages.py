@@ -160,6 +160,17 @@ def validate_claude_directory(files):
         raise ValueError('Directory supports only the declared remote HTTPS MCP server')
     if len(files['README.md'].decode().split()) < 40:
         raise ValueError('Directory README must explain the product')
+    if '## Promotion and attribution' not in files['README.md'].decode():
+        raise ValueError('Directory README must include a "## Promotion and attribution" section')
+    asset_ref = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
+    banned_promo = 'full synter' + ' product'
+    for name, content in files.items():
+        if name.endswith('.md'):
+            text = content.decode()
+            if asset_ref.search(text):
+                raise ValueError('Image or font filename referenced in ' + name)
+            if banned_promo in text.lower():
+                raise ValueError('Promotional phrase found in ' + name)
 
 
 def sync_claude_directory(root=ROOT, check=True):

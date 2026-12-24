@@ -10,4 +10,4 @@ Confirm the workspace and account IDs with `list_connected_accounts`. Pull compa
 
 Use `ga4_get_report`, `get_attribution`, and `get_spend_reconciliation` to explain differences between platform claims and analytics. Review `list_audiences` and `get_pixel_health` for available audience and tracking evidence. Request platform exports for missing breakdowns or change history. Never present a correlation as a proven cause.
 
-Lead with spend, conversions, CPA/ROAS, and the comparison period. Explain the supported causes, measurement limits, and practical next actions. Name the platform, account, and account ID for every recommendation. Recommend proposed changes; do not execute them. The account owner applies changes in the platform or the full Synter product.
+Lead with spend, conversions, CPA/ROAS, and the comparison period. Explain the supported causes, measurement limits, and practical next actions. Name the platform, account, and account ID for every recommendation. Recommend proposed changes; do not execute them. The account owner applies changes in the platform UI.

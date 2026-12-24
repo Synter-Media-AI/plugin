@@ -11,7 +11,7 @@
 > Works across **Claude (web), Claude Desktop, Cowork, Claude Code, Cursor, ChatGPT/Codex, and Grok Build**.
 > **120 read-only MCP tools** · **50 paid media skills** · **12 instant commands** · **8 specialist agents** · **MIT Open Source** · **$0 for own-account reads and audits**
 
-Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, StackAdapt, DV360, The Trade Desk, GA4, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`). This plugin **never** creates, updates, launches, or spends budget. Live campaign writes and execution live in the full Synter product at [synterai.com/pricing](https://synterai.com/pricing).
+Synter connects Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, TikTok, X, Snapchat, Pinterest, Amazon Ads, StackAdapt, DV360, The Trade Desk, GA4, and 30+ platforms through one read-only OAuth endpoint (`https://mcp.synterai.com/mcp/directory`). This plugin **never** creates, updates, launches, or spends budget; the account owner applies recommended changes in the ad platform UI.
 
 ---
 
@@ -68,7 +68,7 @@ All configurations use remote HTTP MCP with browser OAuth and contain zero stati
 
 The advertising tools run on Synter's hosted read-only MCP endpoint (`https://mcp.synterai.com/mcp/directory`). Local Markdown skills, commands, agents, and rules guide how Claude and Cursor invoke those tools. The checked-in [read-only tool allowlist](tools/readonly-tools.json) and [directory tool catalog](tools/directory-tools.json) enumerate all 120 read-only tools.
 
-- **Official Claude Directory package (`packages/claude-directory`):** Hook-free, static Markdown skills, commands, and agents only, official `.claude-plugin/icon.png` brand mark, zero shell scripts or binaries, `privacyPolicyUrl: https://synterai.com/privacy`.
+- **Official Claude Directory package (`packages/claude-directory`):** Hook-free, static Markdown skills, commands, and agents only, zero shell scripts or binaries, `privacyPolicyUrl: https://synterai.com/privacy`.
 - **Claude Code CLI package:** Adds one static `SessionStart` hook ([scripts/session-context.sh](scripts/session-context.sh)) that prints account-scope and money-safety rules via `cat` without reading credentials or making network calls.
 - **Cursor package:** Declares no hooks and uses [rules/synter-operator.mdc](rules/synter-operator.mdc).
 - **Optional local runner:** An optional [Node SDK runner](sdk/README.md) is included in the repository for development and excluded from distribution archives.
@@ -107,7 +107,7 @@ The advertising tools run on Synter's hosted read-only MCP endpoint (`https://mc
 
 This listing is **free and read-only**. Confirm the workspace, account name, and account ID before account reads. Use the advertiser's verified brand and original assets.
 
-Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Live writes, tag publishing, and audience sync require Synter's full product or a manual handoff to the platform UI.
+Skills and MCP tools here list, pull, audit, forecast, and report. They do not create, pause, enable, approve, or execute campaigns. Live writes, tag publishing, and audience sync are performed by the account owner in the ad platform UI.
 
 Existing creative assets use `list_creative_assets`. The plugin reports missing capabilities and data rather than inventing tool names or results.
 

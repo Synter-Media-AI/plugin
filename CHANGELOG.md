@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.1] - 2026-12-24
+
+### Changed
+- Removed promotional `"full Synter product"` and `synterai.com` CTA lines from skills, agents, commands, and READMEs in favor of neutral handoffs to the account owner in the ad platform UI; renamed `csv-screenshot-ad-audit` section 4 to `Deliver the audit`.
+- Added a `Promotion and attribution` disclosure section to `config/claude-directory/README.md` (and rebuilt `packages/claude-directory/README.md`) documenting the Synter MCP server's optional attribution link and paid-plan notice.
+- Removed `.claude-plugin/icon.png` filename mentions from `config/claude-directory/README.md` and `README.md` while keeping the icon and logo assets untouched.
+- Added automated policy checks in `scripts/build-packages.py` and `scripts/validate.py` that reject image/font filename references in the Claude Directory package docs/skills/commands/agents/context, reject `"full Synter product"` promotional copy, and require `## Promotion and attribution` in the Claude Directory README.
+- Bumped plugin and marketplace manifests to `2.0.1` (keeping 50 skills, 12 commands, 8 agents, and 120 read-only tools on `https://mcp.synterai.com/mcp/directory`).
+
 ## [2.0.0] - 2026-12-23
 
 ### Added

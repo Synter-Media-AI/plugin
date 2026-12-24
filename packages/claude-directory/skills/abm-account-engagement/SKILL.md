@@ -46,7 +46,7 @@ Provide:
 
 1. **ABM funnel summary:** Target Companies -> Ad-Engaged Companies -> Open Deals -> Influenced Pipeline Value.
 2. **Coverage gaps and waste:** Under-served high-value deal accounts and off-ICP companies burning budget.
-3. **Read-only next steps:** Recommended target-list refreshes, customer exclusion updates, and stage-specific messaging tweaks for the owner to apply in the ad platform UI or in the full Synter product at https://synterai.com.
+3. **Read-only next steps:** Recommended target-list refreshes, customer exclusion updates, and stage-specific messaging tweaks for the owner to apply in the ad platform UI.
 
 ## Rules
 
