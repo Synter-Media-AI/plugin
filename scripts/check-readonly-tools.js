@@ -10,6 +10,8 @@ const WRITE_TOOLS = new Set([
   'create_ad_copy', 'action_card', 'synter_audience', 'optimize_budget',
 ]);
 const CANONICAL = 'https://mcp.synterai.com/mcp/directory';
+const CLAUDE_DIRECTORY_URL = 'https://mcp.synterai.com/mcp/claude';
+const CLAUDE_ONLY_WRITE_WORKFLOWS = ['approvals', 'draft-campaign', 'fix-wasted-spend', 'launch-campaign', 'scale-winner'];
 
 function loadJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -59,7 +61,7 @@ function main() {
   const commandAllow = loadAllowlist('tools/readonly-commands.json', 1);
   const errors = [];
 
-  for (const rel of ['.cursor-mcp.json', 'mcp.json']) {
+  for (const rel of ['.mcp.json', '.cursor-mcp.json', 'mcp.json']) {
     const json = loadJson(rel);
     for (const cfg of Object.values(json.mcpServers || {})) {
       if (cfg.url !== CANONICAL) {
@@ -68,6 +70,15 @@ function main() {
       if (cfg.headers) {
         errors.push(`${rel}: must not set static credential headers`);
       }
+    }
+  }
+  const claudeDirMcp = loadJson('packages/claude-directory/.mcp.json');
+  for (const cfg of Object.values(claudeDirMcp.mcpServers || {})) {
+    if (cfg.url !== CLAUDE_DIRECTORY_URL) {
+      errors.push(`packages/claude-directory/.mcp.json: url must be ${CLAUDE_DIRECTORY_URL}, got ${cfg.url}`);
+    }
+    if (cfg.headers) {
+      errors.push('packages/claude-directory/.mcp.json: must not set static credential headers');
     }
   }
 
@@ -108,9 +119,12 @@ function main() {
   }
 
   // Ban write-flavored skill names even if somehow allowlisted later
-  for (const banned of ['launch', 'optimize', 'replicate', 'campaign-preflight', 'ad-copy-generation', 'outbound', 'outbound-research', 'outbound-replies']) {
+  for (const banned of ['launch', 'optimize', 'replicate', 'campaign-preflight', 'ad-copy-generation', 'outbound', 'outbound-research', 'outbound-replies', ...CLAUDE_ONLY_WRITE_WORKFLOWS]) {
     if (shippedSkills.includes(banned)) {
       errors.push(`skills/${banned}: write-flavored skill must not ship in read-only listing`);
+    }
+    if (shippedCommands.includes(banned)) {
+      errors.push(`commands/${banned}.md: write-flavored command must not ship in read-only listing`);
     }
   }
 

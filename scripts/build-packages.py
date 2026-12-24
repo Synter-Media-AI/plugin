@@ -14,6 +14,28 @@ ROOT = Path(__file__).resolve().parents[1]
 # OpenAI's current documented vendor extension; the portable 1.0.0 MCP
 # schema does not yet accept server extensions. Keep the base independent.
 DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/directory'
+CLAUDE_DIRECTORY_MCP_URL = 'https://mcp.synterai.com/mcp/claude'
+CLAUDE_DIRECTORY_VERSION = '2.5.0'
+CLAUDE_DIRECTORY_DESCRIPTION = (
+    'Draft Google Ads, Meta, LinkedIn and TikTok campaigns from Claude and launch them '
+    'in Synter after review, plus free ad reports and wasted-spend audits across 30+ ad platforms.'
+)
+CLAUDE_DIRECTORY_WRITE_TOOLS = frozenset({
+    'approve_campaign_plan',
+    'create_ad_copy',
+    'create_campaign_plan',
+    'publish_plan_document',
+    'update_pending_approval',
+    'upsert_plan_entity',
+})
+CLAUDE_DIRECTORY_EXCLUDED_MUTATORS = frozenset({
+    'add_keywords',
+    'add_negative_keywords',
+    'enable_campaign',
+    'execute_campaign_plan',
+    'pause_campaign',
+    'update_campaign_budget',
+})
 DIRECTORY_DISPLAY_NAME = 'Synter Ads'
 
 OPENAI_AUTH = {'type': 'oauth', 'client': {'mode': 'dcr'}}
@@ -43,7 +65,9 @@ def collect(root, target):
         if any((root / part).is_symlink() for part in [relative_path, *relative_path.parents]) or not source.is_file():
             raise ValueError('Missing or unsafe package file: ' + relative)
         files[relative] = source.read_bytes()
-    for relative in ['LICENSE', 'assets/logo.png', 'context/brand-and-safety.md', 'tools/directory-tools.json']:
+    base_files = ['LICENSE', 'assets/logo.png', 'context/brand-and-safety.md']
+    base_files.append('tools/claude-plugin-tools.json' if target == 'claude-directory' else 'tools/directory-tools.json')
+    for relative in base_files:
         include(relative)
     skill_allow = None
     agent_allow = None
@@ -84,20 +108,39 @@ def collect(root, target):
         include('.mcp.json')
         include('scripts/session-context.sh')
     elif target == 'claude-directory':
+        # Overlay Claude-directory-only write workflow skills and commands.
+        for overlay_dir, prefix in [('config/claude-directory/skills', 'skills'), ('config/claude-directory/commands', 'commands')]:
+            base_overlay = root / overlay_dir
+            if base_overlay.exists():
+                for source in sorted(base_overlay.rglob('*')):
+                    if source.is_symlink():
+                        raise ValueError('Symlinks are not allowed in package sources')
+                    if source.is_file():
+                        if source.suffix != '.md':
+                            raise ValueError('Unreviewed runtime asset: ' + str(source.relative_to(root)))
+                        rel_inside = source.relative_to(base_overlay).as_posix()
+                        dest = f'{prefix}/{rel_inside}'
+                        if dest in files:
+                            raise ValueError('Claude directory overlay collides with shared file: ' + dest)
+                        files[dest] = source.read_bytes()
         manifest.pop('hooks', None)
         # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
         # existing listing"), so the directory listing alone carries a distinct
         # display name. The plugin name (its Claude Code ID) stays "synter".
         manifest['displayName'] = DIRECTORY_DISPLAY_NAME
+        manifest['version'] = CLAUDE_DIRECTORY_VERSION
+        manifest['description'] = CLAUDE_DIRECTORY_DESCRIPTION
         # Keep only reviewed identity + privacy for directory scanners.
         privacy = manifest.get('privacyPolicyUrl') or 'https://synterai.com/privacy'
         manifest['privacyPolicyUrl'] = privacy
         files['.claude-plugin/plugin.json'] = encoded(manifest)
         directory_mcp = json.loads((root / '.mcp.json').read_text())
-        directory_mcp['mcpServers']['synter']['url'] = DIRECTORY_MCP_URL
+        directory_mcp['mcpServers']['synter']['url'] = CLAUDE_DIRECTORY_MCP_URL
         directory_mcp['mcpServers']['synter']['description'] = (
-            'Synter free read-only MCP profile for Claude Directory. '
-            'Sign in through the browser OAuth prompt; never paste credentials into chat.'
+            'Synter campaign-drafting and analytics MCP profile for Claude Directory '
+            '(120 read tools plus 6 approval-gated planning, draft-copy, and approval tools). '
+            'Sign in through the browser OAuth prompt; live launches happen in Synter after review. '
+            'Never paste credentials into chat.'
         )
         files['.mcp.json'] = encoded(directory_mcp)
         for source, destination in [('README.md', 'README.md'), ('help.md', 'skills/help/SKILL.md')]:
@@ -131,7 +174,7 @@ def collect(root, target):
 def validate_claude_directory(files):
     """Reject local execution capabilities in the directory-specific payload."""
     exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'README.md',
-             'assets/logo.png', 'tools/directory-tools.json', 'context/brand-and-safety.md'}
+             'assets/logo.png', 'tools/claude-plugin-tools.json', 'context/brand-and-safety.md'}
     if '.claude-plugin/icon.png' in files:
         raise ValueError('Directory package must preserve live image set (assets/logo.png only, no .claude-plugin/icon.png)')
     if 'assets/logo.png' not in files or not files['assets/logo.png'].startswith(b'\x89PNG\r\n\x1a\n'):
@@ -145,9 +188,17 @@ def validate_claude_directory(files):
             text = content.decode()
             if re.search(r'!`|```(?:bash|sh|shell|python|javascript|js)\b|\b(?:Bash|Shell)\s*\(|(?:^|\n|`)\s*(?:bash|sh|zsh|python\d*|node|npx|curl|wget|chmod)\b|(?:allowed-tools|tools):[^\n]*(?:Bash|Shell|Terminal)', text):
                 raise ValueError('Local execution instruction in ' + name)
+            if name.startswith(('skills/', 'commands/', 'agents/')):
+                for mutator in sorted(CLAUDE_DIRECTORY_EXCLUDED_MUTATORS):
+                    if re.search(r'\b' + re.escape(mutator) + r'\b', text):
+                        raise ValueError(f'Excluded mutator {mutator} referenced in {name}')
     manifest = json.loads(files['.claude-plugin/plugin.json'])
     if 'hooks' in manifest:
         raise ValueError('Directory manifest must not declare hooks')
+    if manifest.get('version') != CLAUDE_DIRECTORY_VERSION:
+        raise ValueError(f'Directory manifest version must be {CLAUDE_DIRECTORY_VERSION}')
+    if manifest.get('description') != CLAUDE_DIRECTORY_DESCRIPTION:
+        raise ValueError('Directory manifest description mismatch')
     if manifest.get('privacyPolicyUrl') != 'https://synterai.com/privacy':
         raise ValueError('Directory manifest must declare Synter privacyPolicyUrl')
     if set(manifest) - {'$schema', 'name', 'displayName', 'description', 'version', 'license',
@@ -156,13 +207,28 @@ def validate_claude_directory(files):
     servers = json.loads(files['.mcp.json']).get('mcpServers', {})
     if (set(servers) != {'synter'} or set(servers['synter']) != {'type', 'url', 'description'}
             or servers['synter']['type'] != 'http'
-            or servers['synter']['url'] != DIRECTORY_MCP_URL
+            or servers['synter']['url'] != CLAUDE_DIRECTORY_MCP_URL
             or not isinstance(servers['synter']['description'], str)):
-        raise ValueError('Directory supports only the declared remote HTTPS MCP server')
-    if len(files['README.md'].decode().split()) < 40:
+        raise ValueError('Directory supports only the declared remote /mcp/claude HTTPS MCP server')
+    catalog = json.loads(files['tools/claude-plugin-tools.json'])
+    tools = catalog.get('tools', [])
+    tool_names = [t.get('name') for t in tools]
+    write_names = {t.get('name') for t in tools if t.get('classification') == 'write'}
+    read_names = {t.get('name') for t in tools if t.get('classification') == 'read'}
+    if (catalog.get('endpoint') != CLAUDE_DIRECTORY_MCP_URL
+            or len(tools) != 126 or len(set(tool_names)) != 126
+            or len(read_names) != 120 or write_names != CLAUDE_DIRECTORY_WRITE_TOOLS
+            or (set(tool_names) & CLAUDE_DIRECTORY_EXCLUDED_MUTATORS)):
+        raise ValueError('tools/claude-plugin-tools.json must contain exact 126 /mcp/claude tools (120 read + 6 write)')
+    readme = files['README.md'].decode()
+    if len(readme.split()) < 40:
         raise ValueError('Directory README must explain the product')
-    if '## Promotion and attribution' not in files['README.md'].decode():
+    if '## What this plugin can change' not in readme:
+        raise ValueError('Directory README must include "What this plugin can change" section')
+    if '## Promotion and attribution' not in readme:
         raise ValueError('Directory README must include a "## Promotion and attribution" section')
+    if re.search(r'\bfree,\s*read-only\b|\bstrictly read-only\b|\bnever changes\b|\bdoes not create,\s*activate', readme, re.I):
+        raise ValueError('Directory README must not claim the /mcp/claude package is read-only or never changes anything')
     asset_ref = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
     banned_promos = (
         'full synter' + ' product',

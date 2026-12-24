@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { extractReferences, scan, readLiveTools, assertLiveDirectory, DIRECTORY_LIVE_URL } = require('./check-directory-tools');
+const { extractReferences, scan, scanClaudeDirectory, readLiveTools, assertLiveDirectory, DIRECTORY_LIVE_URL } = require('./check-directory-tools');
 
 test('extracts tools from prose, tables, functions, fences, and MCP qualification', () => {
   const source = [
@@ -177,4 +177,29 @@ test('live directory check rejects unexpected tools and missing annotations', ()
     }),
     /must be read-only/,
   );
+});
+
+test('claude-directory scan accepts 126-tool /mcp/claude surface and rejects excluded mutators', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'synter-claude-dir-test-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'tools'));
+  fs.copyFileSync(path.join(__dirname, '../tools/directory-tools.json'), path.join(root, 'tools/directory-tools.json'));
+  fs.copyFileSync(path.join(__dirname, '../tools/claude-plugin-tools.json'), path.join(root, 'tools/claude-plugin-tools.json'));
+  const skillDir = path.join(root, 'config/claude-directory/skills/draft-campaign');
+  fs.mkdirSync(skillDir, { recursive: true });
+  fs.writeFileSync(path.join(skillDir, 'SKILL.md'), 'Use create_campaign_plan and approve_campaign_plan.');
+  const ok = scanClaudeDirectory(root);
+  assert.equal(ok.allowed.size, 126);
+  assert.equal(ok.errors.length, 0);
+
+  fs.writeFileSync(path.join(skillDir, 'SKILL.md'), 'Call execute_campaign_plan and pause_campaign.');
+  const bad = scanClaudeDirectory(root);
+  assert.equal(bad.errors.length, 2);
+  assert.ok(bad.errors.some(e => e.includes('forbidden excluded mutator execute_campaign_plan')));
+  assert.ok(bad.errors.some(e => e.includes('forbidden excluded mutator pause_campaign')));
+
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'tools/claude-plugin-tools.json'), 'utf8'));
+  catalog.tools.push({ name: 'execute_campaign_plan', classification: 'write' });
+  fs.writeFileSync(path.join(root, 'tools/claude-plugin-tools.json'), JSON.stringify(catalog));
+  assert.throws(() => scanClaudeDirectory(root), /must not include excluded mutator execute_campaign_plan/);
 });

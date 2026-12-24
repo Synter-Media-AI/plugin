@@ -34,20 +34,39 @@ class PackageTests(unittest.TestCase):
     def test_directory_source_is_reproducible_and_has_only_static_runtime(self):
         files = mod.sync_claude_directory()
         self.assertEqual(files, mod.collect(mod.ROOT, 'claude-directory')[1])
-        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 206)
-        self.assertEqual(sum(name.startswith('commands/') for name in files), 12)
+        self.assertEqual(sum(name.endswith('/SKILL.md') for name in files), 211)
+        self.assertEqual(sum(name.startswith('commands/') for name in files), 17)
         self.assertEqual(sum(name.startswith('agents/') for name in files), 8)
-        self.assertEqual(len(json.loads(files['tools/directory-tools.json'])), 120)
-        self.assertNotIn('hooks', json.loads(files['.claude-plugin/plugin.json']))
-        self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
-        self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
+        self.assertNotIn('tools/directory-tools.json', files)
+        catalog = json.loads(files['tools/claude-plugin-tools.json'])
+        self.assertEqual(catalog['endpoint'], 'https://mcp.synterai.com/mcp/claude')
+        self.assertEqual(catalog['counts'], {'total': 126, 'read': 120, 'write': 6})
+        self.assertEqual(len(catalog['tools']), 126)
+        manifest = json.loads(files['.claude-plugin/plugin.json'])
+        self.assertNotIn('hooks', manifest)
+        self.assertEqual(manifest['version'], '2.5.0')
+        self.assertEqual(manifest['description'], mod.CLAUDE_DIRECTORY_DESCRIPTION)
+        self.assertEqual(manifest['privacyPolicyUrl'], 'https://synterai.com/privacy')
+        self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/claude')
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
         self.assertTrue(files['assets/logo.png'].startswith(b'\x89PNG\r\n\x1a\n'))
         self.assertNotIn('.claude-plugin/icon.png', files)
         self.assertNotIn(b'SessionStart shell hook', files['skills/help/SKILL.md'])
+        readme = files['README.md'].decode()
+        self.assertIn('## What this plugin can change', readme)
+        self.assertIn('## Promotion and attribution', readme)
+        self.assertNotRegex(readme, r'\bfree,\s*read-only\b|\bstrictly read-only\b|\bnever changes\b')
+        for name in ('approvals', 'draft-campaign', 'fix-wasted-spend', 'launch-campaign', 'scale-winner'):
+            self.assertIn(f'skills/{name}/SKILL.md', files)
+            self.assertIn(f'commands/{name}.md', files)
         for name in files:
             self.assertFalse((mod.ROOT / 'packages/claude-directory' / name).stat().st_mode & 0o111)
-        self.assertIn('hooks', json.loads(mod.collect(mod.ROOT, 'claude')[1]['.claude-plugin/plugin.json']))
+        claude_files = mod.collect(mod.ROOT, 'claude')[1]
+        self.assertIn('hooks', json.loads(claude_files['.claude-plugin/plugin.json']))
+        self.assertEqual(json.loads(claude_files['.claude-plugin/plugin.json'])['version'], '2.4.1')
+        self.assertEqual(json.loads(claude_files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
+        self.assertNotIn('skills/draft-campaign/SKILL.md', claude_files)
+        self.assertNotIn('commands/draft-campaign.md', claude_files)
 
     def test_directory_rejects_local_execution_and_unknown_files(self):
         _, files = mod.collect(mod.ROOT, 'claude-directory')
@@ -58,12 +77,16 @@ class PackageTests(unittest.TestCase):
                             ('skills/help/SKILL.md', b'!`echo test`'),
                             ('skills/help/SKILL.md', b'Run `curl https://example.com`'),
                             ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---'),
+                            ('skills/help/SKILL.md', b'Call execute_campaign_plan now'),
+                            ('commands/draft-campaign.md', b'Call pause_campaign now'),
                             ('skills/help/SKILL.md', b'Uses icon.png badge'),
                             ('skills/help/SKILL.md', b'See the Full Synter Product for more'),
                             ('skills/help/SKILL.md', b'Requires full Synter MCP for writes'),
                             ('skills/help/SKILL.md', b'See https://synterai.com/pricing'),
+                            ('README.md', b'This listing is strictly read-only.\n' * 10),
                             ('README.md', files['README.md'] + b'\nSee assets/logo.png\n'),
                             ('README.md', files['README.md'] + b'\nUses font.woff2\n'),
+                            ('README.md', files['README.md'].replace(b'## What this plugin can change', b'## Scope')),
                             ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
             with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                 mod.validate_claude_directory({**files, name: value})
@@ -120,14 +143,15 @@ class PackageTests(unittest.TestCase):
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
             'claude': 'eab9c96a1f32b0c2cd895f9f83a799b4cfe999e4dc3df8bf25f57c90ca82a6c2',
-            'claude-directory': '112596bf9c042e5af67baf00b9da0f465bb4d3940f92b9dbbe150d8f1ce03343',
+            'claude-directory': 'd767af1e26e81d31984e606e9e7d1479a83bc23276ac89f09c92632cd5b5ea67',
             'openai': '3aa0a716d136945854d781e547b5f97dde1c79b3820b353ce0d4cf66fd8f491c',
             'openai-new-draft': '487c77d841436f75fcd57abb514874efc78f686e11296ed73b8f8ae2e8be23f0',
         }
-        # Snapshot after v2.4.1 Claude Directory policy cleanup: 120 read-only tools,
-        # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
-        # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
-        # or image/font filename references in markdown, and Promotion and attribution disclosure.
+        # Snapshot after v2.5.0 Claude Directory write-capable upgrade rebased on v2.4.1:
+        # claude, openai, and openai-new-draft remain byte-for-byte identical read-only v2.4.1
+        # on /mcp/directory (120 read-only tools, 206 skills, 12 commands, 8 agents).
+        # claude-directory targets /mcp/claude (126 tools: 120 read + 6 approval-gated write,
+        # 211 skills, 17 commands, 8 agents, assets/logo.png only, all 3 directory-policy guards).
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

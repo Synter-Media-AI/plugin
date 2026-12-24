@@ -2,8 +2,8 @@
   "mcpServers": {
     "synter": {
       "type": "http",
-      "url": "https://mcp.synterai.com/mcp/directory",
-      "description": "Synter free read-only MCP profile for Claude Directory. Sign in through the browser OAuth prompt; never paste credentials into chat."
+      "url": "https://mcp.synterai.com/mcp/claude",
+      "description": "Synter campaign-drafting and analytics MCP profile for Claude Directory (120 read tools plus 6 approval-gated planning, draft-copy, and approval tools). Sign in through the browser OAuth prompt; live launches happen in Synter after review. Never paste credentials into chat."
     }
   }
 }
