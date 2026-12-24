@@ -5,7 +5,7 @@ description: "Inspect HubSpot CRM companies and deals and reconcile paid media s
 
 # HubSpot CRM Revenue Truth (Read-Only MCP)
 
-Tie paid search, social, programmatic, and CTV spend directly to HubSpot lifecycle stages and deal revenue. Read-only surface; CRM updates run in HubSpot or the full Synter product at https://synterai.com/pricing.
+Tie paid search, social, programmatic, and CTV spend directly to HubSpot lifecycle stages and deal revenue. Read-only surface; CRM updates run in HubSpot.
 
 ## Workflow
 

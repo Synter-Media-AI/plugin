@@ -56,4 +56,4 @@ Deliverable: **Signal Audit & Ladder Proposal** (`current primary events`, `sign
 - **Proposal**: Demote raw `Submit Lead Form` to secondary observation, promote `Qualified Demo Booked` (`UPLOAD_CLICKS`, 38/mo timely volume) to primary after verifying 14d upload health, and stage for user approval.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

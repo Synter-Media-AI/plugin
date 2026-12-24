@@ -51,4 +51,4 @@ Deliverable: **Scenario Forecast Matrix (`Downside / Base / Upside`)**, **Explic
 - **Forecast verdict**: Google Search hits diminishing returns above `$52k/mo` (`+28%` marginal CPC projected near `85%` IS); allocate `$52k` to Google Search + `$23k` to LinkedIn ABM Tier-1/2 (`Base: 31 SQLs -> 7.8 new customers`, with `65%` of closed revenue landing in Month `t+1` due to `38d` lag).
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

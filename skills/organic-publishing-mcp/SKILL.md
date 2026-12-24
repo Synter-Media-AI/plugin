@@ -103,4 +103,4 @@ Present the validated preview and exact destination to the user. After confirmat
 Return a **Publishing Receipt** with `post id`, `platform`, `account ref`, `revision hash`, `status` (`draft` | `validated` | `approved` | `scheduled` | `published`), scheduled/published UTC timestamp, and live post URL when published.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

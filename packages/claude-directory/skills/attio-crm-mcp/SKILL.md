@@ -5,7 +5,7 @@ description: "Inspect Attio CRM companies and deals and tie paid media spend to 
 
 # Attio CRM Revenue Truth (Read-Only MCP)
 
-Connect paid advertising spend directly to Attio companies and deal pipeline so optimization favors closed-won revenue instead of vanity clicks. Read-only surface; CRM writes run in Attio or the full Synter product at https://synterai.com/pricing.
+Connect paid advertising spend directly to Attio companies and deal pipeline so optimization favors closed-won revenue instead of vanity clicks. Read-only surface; CRM writes run in Attio.
 
 ## Workflow
 

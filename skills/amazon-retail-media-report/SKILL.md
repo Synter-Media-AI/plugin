@@ -5,7 +5,7 @@ description: "Build a cross-network retail media and commerce advertising report
 
 # Amazon & Retail Media Report
 
-Unify retail media spend, ACOS, ROAS, and commerce sales across Amazon and every major retail network in one clean margin-aware report. Reads only; bid edits, keyword negatives, and budget shifts happen in each retailer console or the full Synter product at https://synterai.com.
+Unify retail media spend, ACOS, ROAS, and commerce sales across Amazon and every major retail network in one clean margin-aware report. Reads only; bid edits, keyword negatives, and budget shifts happen in each retailer console.
 
 ## 1. Confirm connected retail media accounts
 
@@ -39,7 +39,7 @@ Present:
 
 1. **Cross-retailer table:** Network, Account Name, Account ID, Spend, Attributed Sales, ACOS vs Break-even ACOS, ROAS, Orders, and Status.
 2. **Upper-funnel vs lower-funnel split:** Separate Amazon DSP and display awareness from Sponsored Search capture so upper-funnel spend is judged fairly.
-3. **Prioritized read-only actions:** Budget reallocations toward highest-margin retail networks, high-ACOS trims, and SKU coverage fixes for the owner to apply in each retail console or in the full Synter product at https://synterai.com.
+3. **Prioritized read-only actions:** Budget reallocations toward highest-margin retail networks, high-ACOS trims, and SKU coverage fixes for the owner to apply in each retail console.
 
 ## Rules
 

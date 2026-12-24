@@ -82,7 +82,7 @@ Return verified `campaign id`, `adset id`, `ad id`, `image hash`/`video id`, rea
 
 ```json
 {"script name": "pull meta ads", "platform": "META", "args": ["--days", "30"]}
-{"script name": "meta ads upload image", "platform": "META", "args": ["--image-url", "https://example.com/hero.png"]}
+{"script name": "meta ads upload image", "platform": "META", "args": ["--image-url", "<CREATIVE_IMAGE_URL>"]}
 {"script name": "meta ads create ad", "platform": "META", "args": ["--adset-id", "<META_ADSET_ID>", "--name", "Ad Variant A", "--image-hash", "<HASH>", "--link", "https://example.com", "--message", "Ship faster", "--headline", "Start Today", "--status", "PAUSED"]}
 ```
 ```text
@@ -90,4 +90,4 @@ inspect script: meta ads create adset, meta ads create audience, meta ads create
 ```
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

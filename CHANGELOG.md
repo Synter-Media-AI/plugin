@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.1] - 2026-12-24
+
+### Changed
+- Resolved all three Claude Directory policy checks (`DP_TAG_BOUNCE`, `UNREAD_ASSET_REFERENCED`, and `AUTO_REFUSED` image-set) across all 206 skills, 12 commands, 8 agents, `config/claude-directory/README.md`, and `README.md`.
+- Removed promotional paid-product phrasing and bounce links across bundled skills, commands, agents, and READMEs, and added the plain-language `## Promotion and attribution` disclosure section to `config/claude-directory/README.md`.
+- Removed concrete image and font filenames from all markdown docs and skills built into `packages/claude-directory/`, and removed `packages/claude-directory/.claude-plugin/icon.png` so the Claude Directory package preserves the exact live `v1.3.3` image set (`assets/logo.png`, blob `42ca40564c257ecd4a37052a2a56e4c772f0e305`).
+- Ported all three permanent directory-policy validator guards into `scripts/build-packages.py`, `scripts/validate.py`, and `scripts/test_build_packages.py`, and bumped all manifests to `2.4.1`.
+
 ## [2.4.0] - 2026-12-24
 
 ### Changed

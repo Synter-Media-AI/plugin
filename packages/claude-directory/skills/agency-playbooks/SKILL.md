@@ -78,4 +78,4 @@ Load only the reference file matching the user's requested workflow:
 3. Output a summary table totaling `$522.70` in 30-day recoverable spend with exact campaign IDs, match types, and terms, then ask: *"Approve applying these 23 negative keywords (`PHRASE`/`EXACT`) to the listed campaigns?"*
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

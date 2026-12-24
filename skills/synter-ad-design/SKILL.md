@@ -85,7 +85,7 @@ Before marking any display, social, or video-companion creative launch-ready, ru
 - **Title-blind comprehension:** A viewer must grasp the single core offer in `< 1000ms` without reading accompanying ad copy or headlines.
 - **0-4 word hook cap:** Keep primary display hooks to 0-4 bold words; never pack paragraphs or dense tables onto an ad graphic.
 - **Mobile 168px legibility & contrast:** Maintain `>= 4.5:1` figure-ground luminance contrast and `<= 14%` edge clutter density.
-- **Composite-only official brand logo:** Never let an image generator draw or approximate a logo; programmatically composite the verified official logo asset from `brand guidelines` (`apps/web/public/brand/synter-logo-light.png` or `synter-logo-dark.png` for Synter house ads).
+- **Composite-only official brand logo:** Never let an image generator draw or approximate a logo; programmatically composite the verified official light or dark brand lockup asset from `brand guidelines`.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

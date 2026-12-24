@@ -84,7 +84,6 @@ def collect(root, target):
         include('.mcp.json')
         include('scripts/session-context.sh')
     elif target == 'claude-directory':
-        include('.claude-plugin/icon.png')
         manifest.pop('hooks', None)
         # The Claude directory refused "Synter" on 2026-11-09 ("Name matches an
         # existing listing"), so the directory listing alone carries a distinct
@@ -131,10 +130,12 @@ def collect(root, target):
 
 def validate_claude_directory(files):
     """Reject local execution capabilities in the directory-specific payload."""
-    exact = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', '.mcp.json', 'LICENSE', 'README.md',
+    exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'README.md',
              'assets/logo.png', 'tools/directory-tools.json', 'context/brand-and-safety.md'}
-    if '.claude-plugin/icon.png' not in files or not files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'):
-        raise ValueError('Directory package must include a valid PNG at .claude-plugin/icon.png')
+    if '.claude-plugin/icon.png' in files:
+        raise ValueError('Directory package must preserve live image set (assets/logo.png only, no .claude-plugin/icon.png)')
+    if 'assets/logo.png' not in files or not files['assets/logo.png'].startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Directory package must include a valid PNG at assets/logo.png')
     for name, content in files.items():
         if name not in exact and not re.fullmatch(r'skills/[a-z0-9][a-z0-9_-]*/SKILL\.md|(?:agents|commands|output-styles)/[a-z0-9][a-z0-9_-]*\.md', name):
             raise ValueError('Unapproved directory file: ' + name)
@@ -160,6 +161,24 @@ def validate_claude_directory(files):
         raise ValueError('Directory supports only the declared remote HTTPS MCP server')
     if len(files['README.md'].decode().split()) < 40:
         raise ValueError('Directory README must explain the product')
+    if '## Promotion and attribution' not in files['README.md'].decode():
+        raise ValueError('Directory README must include a "## Promotion and attribution" section')
+    asset_ref = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
+    banned_promos = (
+        'full synter' + ' product',
+        'full synter' + ' mcp',
+        'synterai.com/' + 'pricing',
+        'live ' + 'upgrade path',
+    )
+    for name, content in files.items():
+        if name.endswith('.md'):
+            text = content.decode()
+            if asset_ref.search(text):
+                raise ValueError('Image or font filename referenced in ' + name)
+            lowered = text.lower()
+            for banned_promo in banned_promos:
+                if banned_promo in lowered:
+                    raise ValueError('Promotional phrase found in ' + name)
 
 
 def sync_claude_directory(root=ROOT, check=True):

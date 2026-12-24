@@ -5,7 +5,7 @@ description: "Verify conversion actions, GA4 events, pixel/CAPI diagnostics, con
 
 # Conversion Tracking
 
-A configured conversion action is not proof that the right event fires, deduplicates properly, or optimizes campaigns toward real revenue. Use this read-only skill to verify tracking health end-to-end before spending or scaling budget. Tag publishing and pixel edits happen in the tag manager or full Synter product at https://synterai.com/pricing.
+A configured conversion action is not proof that the right event fires, deduplicates properly, or optimizes campaigns toward real revenue. Use this read-only skill to verify tracking health end-to-end before spending or scaling budget. Tag publishing and pixel edits happen in the tag manager or ad platform UI.
 
 ## 1. Confirm Scope and Intended Conversion
 
@@ -40,5 +40,5 @@ Output a structured verification table covering:
 
 - Workspace, account ID, property ID, and date range checked.
 - Each conversion action, observed volume vs downstream CRM/commerce truth, and status (`pass`, `warning`, `broken`, or `unverified`).
-- Exact root cause and step-by-step fix for the account owner in GTM, platform UI, or the full Synter product.
+- Exact root cause and step-by-step fix for the account owner in GTM, platform UI,.
 - Pre-launch hold recommendation: do not launch or scale spend until required primary conversion checks pass and a test event is confirmed after changes.

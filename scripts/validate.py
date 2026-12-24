@@ -41,6 +41,14 @@ FORBIDDEN_SERVER_KEYS = {
     'api_key', 'access_token', 'credentials', 'command', 'args',
 }
 BANNED_SUBSTRINGS = ('skills' + '-write',)  # split so this file does not match its own ban
+BANNED_PROMO_PHRASES = (
+    'full synter' + ' product',
+    'full synter' + ' mcp',
+    'synterai.com/' + 'pricing',
+    'live ' + 'upgrade path',
+)  # split so this file does not match its own ban
+IMAGE_FONT_REF = re.compile(r'\.(?:png|jpe?g|svg|gif|webp|woff2?|ttf)\b', re.IGNORECASE)
+REQUIRED_DIRECTORY_HEADING = '## Promotion and attribution'
 INJECTION_PATTERNS = [
     re.compile(r'ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+instructions', re.IGNORECASE),
     re.compile(r'disregard\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+instructions', re.IGNORECASE),
@@ -314,6 +322,38 @@ def check_no_write_override(files, errors):
             errors.append(name + ': references the removed SDK write-override flag')
 
 
+def check_directory_policy(files, errors):
+    """Enforce Claude Directory policy: no image/font refs, no promo copy, disclosure present."""
+    file_map = dict(files)
+    for readme_path in ('config/claude-directory/README.md', 'packages/claude-directory/README.md'):
+        text = file_map.get(readme_path)
+        if text is None:
+            errors.append(readme_path + ': missing Claude Directory README')
+        elif REQUIRED_DIRECTORY_HEADING not in text:
+            errors.append(readme_path + ': missing required "' + REQUIRED_DIRECTORY_HEADING + '" section')
+    for name, text in files:
+        is_dir_doc = (
+            name == 'config/claude-directory/README.md'
+            or name == 'config/claude-directory/help.md'
+            or (name.startswith('packages/claude-directory/') and name.endswith('.md'))
+        )
+        is_source_doc = (
+            name == 'README.md'
+            or (name.startswith(('skills/', 'agents/', 'commands/', 'context/')) and name.endswith('.md'))
+        )
+        if is_dir_doc or (is_source_doc and name != 'README.md'):
+            match = IMAGE_FONT_REF.search(text)
+            if match:
+                line = text.count('\n', 0, match.start()) + 1
+                errors.append(name + ': references image/font filename near line ' + str(line) + ' (' + match.group(0) + ')')
+        if is_dir_doc or is_source_doc:
+            lowered = text.lower()
+            for phrase in BANNED_PROMO_PHRASES:
+                if phrase in lowered:
+                    line = lowered.count('\n', 0, lowered.index(phrase)) + 1
+                    errors.append(name + ': contains promotional phrase "' + phrase + '" near line ' + str(line))
+
+
 def main():
     files = tracked_files()
     errors = []
@@ -324,6 +364,7 @@ def main():
     check_links(files, parsed, errors)
     check_text_hygiene(files, errors)
     check_no_write_override(files, errors)
+    check_directory_policy(files, errors)
     if errors:
         print('Content validation failed with ' + str(len(errors)) + ' error(s):')
         for error in errors:

@@ -5,7 +5,7 @@ description: "Audit Vibe.co Streaming TV (CTV) advertisers, campaigns, reach, sp
 
 # Vibe.co Streaming TV / CTV (Read-Only MCP)
 
-Inspect Vibe.co CTV advertisers, active spots, impressions, video completion, and downstream attribution. This plugin surface is read-only; live CTV launches and budget edits run in the full Synter product at https://synterai.com/pricing.
+Inspect Vibe.co CTV advertisers, active spots, impressions, video completion, and downstream attribution. This plugin surface is read-only; live CTV launches and budget edits happen in Vibe.co.
 
 ## Workflow
 

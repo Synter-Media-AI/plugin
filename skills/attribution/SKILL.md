@@ -5,7 +5,7 @@ description: "Measure which platforms and touches actually drive conversions and
 
 # Attribution
 
-Every platform claims the conversion. Attribution is how you reconcile conflicting dashboards, isolate incremental revenue, and allocate budget toward what actually grows pipeline and sales. This plugin surface is read-only: use it to diagnose and recommend, then apply budget changes in the full Synter product at https://synterai.com/pricing.
+Every platform claims the conversion. Attribution is how you reconcile conflicting dashboards, isolate incremental revenue, and allocate budget toward what actually grows pipeline and sales. This plugin surface is read-only: use it to diagnose and recommend, then apply approved budget changes in each ad platform UI.
 
 ## Before Starting
 
@@ -47,7 +47,7 @@ Deliver:
 
 1. **Reconciliation table:** spend, platform-reported conversions, analytics/CRM conversions, and delta per channel with stated attribution window and date range.
 2. **Root-cause notes:** overlap, view-through inflation, tracking breaks (`get_pixel_health`), or missing CRM join keys.
-3. **Recommended budget shifts:** specific directional changes with confidence level and evidence needed to confirm, handed off to the account owner or the full Synter product.
+3. **Recommended budget shifts:** specific directional changes with confidence level and evidence needed to confirm, handed off to the account owner.
 
 ## Rules
 

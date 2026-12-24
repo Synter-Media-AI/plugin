@@ -5,7 +5,7 @@ description: "Review YouTube channel video inventory alongside Google Ads video 
 
 # YouTube Analytics & Video Ads (Read-Only MCP)
 
-Audit YouTube video assets and pair creative performance with Google Ads / cross-channel paid media telemetry. Read-only surface; video uploads and campaign edits run in YouTube Studio, Google Ads, or the full Synter product at https://synterai.com/pricing.
+Audit YouTube video assets and pair creative performance with Google Ads / cross-channel paid media telemetry. Read-only surface; video uploads and campaign edits run in YouTube Studio and Google Ads.
 
 ## Workflow
 

@@ -42,8 +42,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['privacyPolicyUrl'], 'https://synterai.com/privacy')
         self.assertEqual(json.loads(files['.mcp.json'])['mcpServers']['synter']['url'], 'https://mcp.synterai.com/mcp/directory')
         self.assertEqual(files['assets/logo.png'], (mod.ROOT / 'assets/logo.png').read_bytes())
-        self.assertEqual(files['.claude-plugin/icon.png'], (mod.ROOT / '.claude-plugin/icon.png').read_bytes())
-        self.assertTrue(files['.claude-plugin/icon.png'].startswith(b'\x89PNG\r\n\x1a\n'))
+        self.assertTrue(files['assets/logo.png'].startswith(b'\x89PNG\r\n\x1a\n'))
+        self.assertNotIn('.claude-plugin/icon.png', files)
         self.assertNotIn(b'SessionStart shell hook', files['skills/help/SKILL.md'])
         for name in files:
             self.assertFalse((mod.ROOT / 'packages/claude-directory' / name).stat().st_mode & 0o111)
@@ -52,17 +52,25 @@ class PackageTests(unittest.TestCase):
     def test_directory_rejects_local_execution_and_unknown_files(self):
         _, files = mod.collect(mod.ROOT, 'claude-directory')
         for name, value in [('scripts/run.sh', b'echo test'), ('.env', b'fake'),
-                            ('.claude-plugin/icon.png', b'not-a-png'),
+                            ('.claude-plugin/icon.png', b'\x89PNG\r\n\x1a\n'),
+                            ('assets/logo.png', b'not-a-png'),
                             ('skills/help/.hidden.md', b'hidden'),
                             ('skills/help/SKILL.md', b'!`echo test`'),
                             ('skills/help/SKILL.md', b'Run `curl https://example.com`'),
-                            ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---')]:
+                            ('skills/help/SKILL.md', b'---\nallowed-tools: Bash\n---'),
+                            ('skills/help/SKILL.md', b'Uses icon.png badge'),
+                            ('skills/help/SKILL.md', b'See the Full Synter Product for more'),
+                            ('skills/help/SKILL.md', b'Requires full Synter MCP for writes'),
+                            ('skills/help/SKILL.md', b'See https://synterai.com/pricing'),
+                            ('README.md', files['README.md'] + b'\nSee assets/logo.png\n'),
+                            ('README.md', files['README.md'] + b'\nUses font.woff2\n'),
+                            ('README.md', files['README.md'].replace(b'## Promotion and attribution', b'## Notes'))]:
             with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                 mod.validate_claude_directory({**files, name: value})
-        without_icon = dict(files)
-        without_icon.pop('.claude-plugin/icon.png')
+        without_logo = dict(files)
+        without_logo.pop('assets/logo.png')
         with self.assertRaises(ValueError):
-            mod.validate_claude_directory(without_icon)
+            mod.validate_claude_directory(without_logo)
         changed = dict(files)
         manifest = json.loads(files['.claude-plugin/plugin.json'])
         manifest['hooks'] = {}
@@ -111,14 +119,15 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'ee7f12696127706570ad501ee0a58657bee377680c1c5f4c1e3f7b641638de4a',
-            'claude-directory': '1fa9716ede87332247202b9e745a3a5ab0013ae00c1105f47c7faa8c483c1f67',
-            'openai': 'f8eb41eb7b50fc262f64179f230a3d8fe5eb1868d9eed765dd431b1a5d0238dc',
-            'openai-new-draft': 'd48a581fcfa7e1372b0343853e5f7cbc86e2d5540b84e45d06026e9d98e06871',
+            'claude': 'eab9c96a1f32b0c2cd895f9f83a799b4cfe999e4dc3df8bf25f57c90ca82a6c2',
+            'claude-directory': '112596bf9c042e5af67baf00b9da0f465bb4d3940f92b9dbbe150d8f1ce03343',
+            'openai': '3aa0a716d136945854d781e547b5f97dde1c79b3820b353ce0d4cf66fd8f491c',
+            'openai-new-draft': '487c77d841436f75fcd57abb514874efc78f686e11296ed73b8f8ae2e8be23f0',
         }
-        # Snapshot after v2.0.0 full upgrade: 120 read-only tools, 50 skills,
-        # 12 instant commands, 8 specialist agents, .claude-plugin/icon.png,
-        # and high-intent search discovery manifests.
+        # Snapshot after v2.4.1 Claude Directory policy cleanup: 120 read-only tools,
+        # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
+        # only in packages/claude-directory/ (no .claude-plugin/icon.png), no promo copy
+        # or image/font filename references in markdown, and Promotion and attribution disclosure.
         # Update deliberately when reviewed package contents change.
         for target, digest in expected.items():
             _, files = mod.collect(mod.ROOT, target)

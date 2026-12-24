@@ -75,4 +75,4 @@ Return: matched count, filter/trait summary, `purchase id` + `review url` (while
 4. Call `synter audience (read-only advisory) (action="export", campaign id="...", filter=<group JSON>, max rows=84)` → return `review url` and max USD total, then poll `action="export status", purchase id="..."` once approved.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

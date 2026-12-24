@@ -38,7 +38,7 @@ If Source `0` is unreachable or any required field (budget, conversion event, la
 
 ## Error Recovery
 
-- **Google Drive disconnected:** Direct user to `https://syntermedia.ai/settings/credentials`.
+- **Google Drive disconnected:** Direct user to `https://synterai.com/settings/credentials`.
 - **Null creative on created ad or invalid objective/goal pair:** Keep paused, surface exact cause (`meta-ads-mcp`), and re-attach - never guess enums by trial and error.
 
 ## Output Deliverable
@@ -46,4 +46,4 @@ If Source `0` is unreachable or any required field (budget, conversion event, la
 Return the verified `media plan` handoff: 3-level `PAUSED` ID table, Ads Manager review URL, source-attributed merged spec, and verbatim Drive ingestion logs.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

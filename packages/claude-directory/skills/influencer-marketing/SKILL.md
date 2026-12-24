@@ -21,7 +21,7 @@ Build, brief, and measure creator, influencer, and ambassador programs using Syn
 
 ### Execution & Staging (Advisory Only in Read-Only Profile)
 
-Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI or Synter (`https://synterai.com`).
+Write, staging, generation, and external-mutation tools are omitted from this read-only `/mcp/directory` profile. Use the read and audit tools listed above to diagnose performance, then apply approved changes inside the ad platform UI.
 
 ## Synter MCP Execution Workflow
 
@@ -31,7 +31,7 @@ Write, staging, generation, and external-mutation tools are omitted from this re
 
 ### Advisory Execution Notes (Read-Only Profile)
 
-- Detailed action logs, creator outreach campaigns, storyboards, and clip generation require full Synter MCP; in read-only mode, deliver creator-tier rubrics, briefs, and compensation models.
+- Detailed action logs, creator outreach campaigns, storyboards, and clip generation are not part of this read-only listing; instead, deliver creator-tier rubrics, briefs, and compensation models.
 - Keep all recommendations grounded in live workspace tool outputs rather than assumed metrics.
 
 ## Before Starting
@@ -224,4 +224,4 @@ For the community-led, unpaid advocate end of this (badges, recognition, communi
 - **Evidence over assumptions:** Never fabricate metrics, conversion counts, or zero values when a connected data source is missing or unavailable.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

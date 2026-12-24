@@ -73,4 +73,4 @@ Unlike standalone outbound tools that stop at email drafts, Synter lets you turn
 - **Final Verification**: Run `angstrom_verify_output` on all tool results before presenting the final TAM summary, and clearly distinguish read-only counts, staged drafts, and approved live syncs.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

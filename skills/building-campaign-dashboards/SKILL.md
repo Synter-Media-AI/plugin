@@ -59,4 +59,4 @@ Load the bundled layout and blueprint references when composing a board:
 4. `insert creative table` (`x=0, y=902, 1240×410`) + `insert approval queue` (`x=0, y=1336, 1240×360`), finalized with a single `dashboard arrange` call covering all 8 widget IDs.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

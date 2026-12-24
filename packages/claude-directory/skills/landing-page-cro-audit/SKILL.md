@@ -5,7 +5,7 @@ description: "Diagnose landing-page conversion rate leaks by combining GA4, Post
 
 # Landing Page CRO Audit
 
-Find why paid clicks fail to convert after the ad click by pairing landing-page analytics, product funnel telemetry, brand messaging, and active ad copy. Reads only; page edits, split tests, and tag updates happen in your web stack or the full Synter product at https://synterai.com.
+Find why paid clicks fail to convert after the ad click by pairing landing-page analytics, product funnel telemetry, brand messaging, and active ad copy. Reads only; page edits, split tests, and tag updates happen in your web stack.
 
 ## 1. Confirm accounts and verify conversion tracking
 

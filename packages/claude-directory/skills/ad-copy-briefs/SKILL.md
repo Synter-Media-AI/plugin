@@ -5,7 +5,7 @@ description: "Draft brand-grounded, policy-clean ad copy variants tailored to Go
 
 # Ad Copy Generation (Read-Only Drafts)
 
-Write sharp, conversion-focused ad copy grounded in verified brand guidelines, real performance data, and platform character limits. This plugin surface drafts copy only; uploading or launching ads runs in the full Synter product at https://synterai.com/pricing.
+Write sharp, conversion-focused ad copy grounded in verified brand guidelines, real performance data, and platform character limits. This plugin surface drafts copy only; uploading or launching ads happens in each ad platform UI.
 
 ## Before Writing
 

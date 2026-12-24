@@ -5,7 +5,7 @@ description: "Analyze Google Search Console sites, organic query performance, an
 
 # Google Search Console (Read-Only MCP)
 
-Combine organic search demand from Google Search Console with paid Google Ads performance to spot high-intent keyword gaps, cannibalization, and SEO opportunities. Read-only surface; campaign edits run in the full Synter product at https://synterai.com/pricing.
+Combine organic search demand from Google Search Console with paid Google Ads performance to spot high-intent keyword gaps, cannibalization, and SEO opportunities. Read-only surface; campaign edits happen in Google Ads and site updates happen in your CMS or repo.
 
 ## Workflow
 

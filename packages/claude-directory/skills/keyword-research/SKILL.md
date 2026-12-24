@@ -5,7 +5,7 @@ description: "Discover high-intent paid search and app-store keyword opportuniti
 
 # Keyword Research (Read-Only MCP)
 
-Build disciplined keyword and negative-keyword maps grounded in actual search demand, conversion efficiency, and competitive opportunity. Read-only surface; live keyword additions run in the full Synter product at https://synterai.com/pricing.
+Build disciplined keyword and negative-keyword maps grounded in actual search demand, conversion efficiency, and competitive opportunity. Read-only surface; live keyword additions happen in each ad platform UI.
 
 ## Workflow
 
@@ -25,4 +25,4 @@ Build disciplined keyword and negative-keyword maps grounded in actual search de
 
 - Keyword clusters with intent tier, match-type recommendation, source evidence, and suggested landing page.
 - Ranked list of zero-conversion negative keyword candidates with observed wasted spend.
-- Handoff notes for the account owner or full Synter product.
+- Handoff notes for the account owner.

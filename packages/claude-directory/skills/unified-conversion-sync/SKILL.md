@@ -139,4 +139,4 @@ Return a structured sync receipt containing:
 - Bundled standalone CLI modules (`scripts/` folder, offline reference only - do not pass to `run ppc script`): `bulk import.py`, `check sync status.py`, `configure mapping.py`, `generate sync report.py`, `platform conversion adapters.py`, `send conversion.py`.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

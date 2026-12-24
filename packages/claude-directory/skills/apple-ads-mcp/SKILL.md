@@ -5,7 +5,7 @@ description: "Audit Apple Search Ads accounts, campaigns, ad groups, keyword bid
 
 # Apple Search Ads (Read-Only MCP)
 
-Inspect Apple Search Ads campaigns, ad groups, keywords, and efficiency across connected App Store accounts. This plugin surface is read-only; live bid or budget updates run in the full Synter product at https://synterai.com/pricing.
+Inspect Apple Search Ads campaigns, ad groups, keywords, and efficiency across connected App Store accounts. This plugin surface is read-only; live bid or budget updates happen in Apple Search Ads.
 
 ## Workflow
 

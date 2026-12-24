@@ -113,4 +113,4 @@ Call `dv360 list insertion orders` and `dv360 list line items` to verify every `
 - Companion skills: `dv360-sdf-bulk-ops`, `dv360-reach-frequency-planner`, `synthetic-media-disclosure`
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

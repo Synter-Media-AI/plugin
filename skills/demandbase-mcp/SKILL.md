@@ -74,4 +74,4 @@ Return: (1) Report Type, Source & Date Window, (2) Job Status & Row Count, and (
 3. Inspect column headers on `rows[0]` and summarize top engaged target accounts and impressions/clicks without fabricating missing currency columns.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

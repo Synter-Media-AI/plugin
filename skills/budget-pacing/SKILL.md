@@ -64,4 +64,4 @@ Surface the pacing table in-thread (and Slack when `notify channels` is configur
 | LinkedIn | `Enterprise_ABM` | $10,000 | $5,000 | - | Unavailable | - | Reconnect LinkedIn account |
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

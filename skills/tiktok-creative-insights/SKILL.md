@@ -5,7 +5,7 @@ description: "Audit TikTok Ads campaign performance, creative insights, hook ret
 
 # TikTok Creative Insights Audit
 
-Diagnose which TikTok creatives drive profitable conversions and which videos are losing thumbstop rate or fatiguing before spend drops off a cliff. Reads only; pausing ads or launching new creatives happens in TikTok Ads Manager or the full Synter product at https://synterai.com.
+Diagnose which TikTok creatives drive profitable conversions and which videos are losing thumbstop rate or fatiguing before spend drops off a cliff. Reads only; pausing ads or launching new creatives happens in TikTok Ads Manager.
 
 ## 1. Confirm connected TikTok ad account
 
@@ -36,7 +36,7 @@ Output:
 
 1. **Account and creative summary:** Account ID, Spend, Impressions, CTR, CPM, Conversions, CPA/ROAS, and 7-day trend.
 2. **Winner vs Fatigue table:** Top creatives to keep scaling, fatiguing creatives to refresh, and bleeders to pause.
-3. **Next creative batch brief:** 3 concrete hook and angle tests grounded in observed winners for the owner to produce and upload in TikTok Ads Manager or the full Synter product at https://synterai.com.
+3. **Next creative batch brief:** 3 concrete hook and angle tests grounded in observed winners for the owner to produce and upload in TikTok Ads Manager.
 
 ## Rules
 

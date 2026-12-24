@@ -88,4 +88,4 @@ Inspect `SITE`/`SUPPLY` viewability and DPV/purchase efficiency before proposing
 - **`ORDER_NOT_ACTIVE` on Line-Item Resume**: Check parent order flight dates (`--end-date` in the past) and order state via `amazon dsp list orders` before resuming child line items.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.

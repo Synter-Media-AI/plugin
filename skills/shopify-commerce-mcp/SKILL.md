@@ -5,7 +5,7 @@ description: "Audit Shopify sales, product velocity, collections, and inventory 
 
 # Shopify Commerce Intelligence (Read-Only MCP)
 
-Ground paid media decisions in real Shopify orders, SKU velocity, and stock availability so ads never waste budget on out-of-stock or low-margin items. Read-only surface; store and campaign changes run in Shopify or the full Synter product at https://synterai.com/pricing.
+Ground paid media decisions in real Shopify orders, SKU velocity, and stock availability so ads never waste budget on out-of-stock or low-margin items. Read-only surface; store and campaign changes run in Shopify and each ad platform UI.
 
 ## Workflow
 

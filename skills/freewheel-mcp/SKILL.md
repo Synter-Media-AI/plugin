@@ -52,4 +52,4 @@ Deliverable: (1) Advertiser ID & Date Range, (2) Spend, Impressions, Completed V
 - **Deliverable**: Report `$18,400` spend, `613,333` impressions (`$30.00` CPM), and `94.6%` overall VCR - flagging one line item at `86.1%` VCR for VAST creative check and confirming competitor dayparting sits in its own IO.
 ---
 
-> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied inside the ad platform UI or Synter (`https://synterai.com`).
+> **Read-only plugin scope:** This listing runs read-only reporting and audit tools over Synter's `/mcp/directory` endpoint. Any recommended campaign, budget, creative, or audience changes are advisory only and must be reviewed and applied by the account owner inside the ad platform UI.
