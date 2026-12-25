@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Synter's official plugin marketplace. The AI Agent Operator for Ads.",
-    "version": "2.4.5"
+    "version": "2.4.6"
   },
   "plugins": [
     {
       "name": "synter",
       "source": ".",
       "logo": "assets/logo.png",
-      "description": "Free, read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor, Claude, and Grok Build. 206 skills, 12 commands, 8 agents, 120 read-only tools."
+      "description": "Read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor. 206 skills, 12 commands, 8 agents, 120 read-only tools."
     }
   ]
 }
