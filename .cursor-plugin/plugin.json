@@ -2,13 +2,13 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "synter",
   "displayName": "Synter",
-  "version": "2.4.5",
-  "description": "Free, read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor, Claude, and Grok Build. 206 skills, 12 commands, 8 agents, 120 read-only tools.",
+  "version": "2.4.6",
+  "description": "Read-only PPC and marketing analytics for Google Ads, Meta Ads, TikTok, LinkedIn, Reddit, Amazon, ChatGPT Ads, GA4, and Shopify across 30+ ad platforms for Cursor. 206 skills, 12 commands, 8 agents, 120 read-only tools.",
   "author": {
     "name": "Synter",
     "email": "joel@synterai.com"
   },
-  "homepage": "https://synterai.com/claude-code",
+  "homepage": "https://synterai.com",
   "repository": "https://github.com/Synter-Media-AI/plugin",
   "license": "MIT",
   "logo": "assets/logo.png",
@@ -45,8 +45,7 @@
     "stackadapt",
     "mcp",
     "synter",
-    "read-only",
-    "free"
+    "read-only"
   ],
   "skills": "./skills/",
   "agents": "./agents/",

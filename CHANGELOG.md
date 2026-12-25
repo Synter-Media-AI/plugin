@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.6] - 2026-12-24
+
+### Fixed
+- Cleaned `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json` for Cursor Marketplace submission: updated `homepage` from `https://synterai.com/claude-code` to `https://synterai.com`, removed `"Free, "` and Claude/Grok wording from descriptions, and removed `"free"` keyword.
+- Removed `"Free"` wording from `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `.tessl-plugin/plugin.json` descriptions for consistent listing metadata.
+- Bumped all plugin and marketplace manifests (`.claude-plugin`, `.cursor-plugin`, `.tessl-plugin`, `plugin.json`, and `packages/claude-directory`) to `2.4.6` and refreshed archive SHA-256 snapshots.
+
 ## [2.4.5] - 2026-12-24
 
 ### Fixed
