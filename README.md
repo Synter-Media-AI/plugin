@@ -2,9 +2,9 @@
   <img src="assets/logo.png" alt="Synter" width="128" height="128" />
 </p>
 
-# Synter Ads Plugin
+# Synter Ads Plugin: Claude Skills for Advertising and Paid Media
 
-**Free, read-only PPC, paid media, and full-funnel marketing skills across 30+ ad platforms, GA4, Shopify, and CRMs over browser OAuth.**
+**Free, read-only Claude Skills for advertising, PPC, paid media, and full-funnel marketing across 30+ ad platforms, GA4, Shopify, and CRMs over browser OAuth.**
 
 > **[Install Synter Ads Free in Claude (1-Click Official Directory)](https://claude.ai/plugins/id/8b373075-58a4-4e75-91ab-cc63b6a3cac2%40anthropic-plugin-directory)**
 >
@@ -64,6 +64,26 @@ Public registry page: https://tessl.io/registry/synter/synter
 | Portable / OpenAI | `plugin.json` + `mcp.json` | `https://mcp.synterai.com/mcp/directory` |
 
 All configurations use remote HTTP MCP with browser OAuth and contain zero static credentials, environment-variable secrets, or auth headers. If sign-in fails, reconnect in your client settings or contact [support](https://synterai.com/contact).
+
+---
+
+## Why Synter Ads Plugin vs Prompt-Only Claude Ads Skills
+
+| Capability | Synter Ads Plugin (Free Read-Only) | Prompt-Only SKILL.md Repos |
+| --- | --- | --- |
+| Advertising and marketing skills | 206 MIT-licensed skills across paid media, CRO, SEO, attribution, and creative briefs | Markdown checklists and copy prompts only |
+| Live ad account reads | 120 free read-only MCP tools over browser OAuth (zero secrets in chat) | None; requires manual CSV or GAQL exports |
+| Platform coverage | 30+ ad networks (Google, Meta, LinkedIn, TikTok, Reddit, Microsoft, Amazon, DSPs, CTV) plus GA4, Search Console, Shopify, and CRMs | Export-driven templates for a handful of networks |
+| Works without connecting accounts | Yes: paste CSV exports, ad-manager screenshots, or a website URL for public ad library and AI visibility audits | Yes (export-only) |
+| Spend safety boundary | Strictly read-only (`https://mcp.synterai.com/mcp/directory`); zero live campaign mutations | Strictly offline; no live API access |
+
+For architecture breakdowns and comparisons against Adspirer, Pipeboard, official Google and Meta MCP servers, and open-source skill repos, see:
+
+- [Synter Agent Skills Registry](https://synterai.com/skills)
+- [Best Claude Skills for Advertising in 2026](https://synterai.com/blog/best-claude-skills-for-advertising)
+- [Can Claude Skills Run Google and Meta Ads?](https://synterai.com/blog/can-claude-skills-run-google-and-meta-ads)
+- [Claude Skills vs Advertising MCP Servers](https://synterai.com/blog/claude-skills-vs-advertising-mcp-servers)
+- [Synter vs Adspirer Comparison](https://synterai.com/compare/adspirer)
 
 ---
 
