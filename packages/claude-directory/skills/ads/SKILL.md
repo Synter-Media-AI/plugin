@@ -5,7 +5,7 @@ description: "When the user wants to plan, run, or fix paid ads on Google, Meta,
 
 # Ads
 
-Audit, plan, and optimize paid acquisition campaigns across 43+ ad networks using Synter's live reporting, waste detection, structure audits, forecasting, and approval-gated campaign tools.
+Audit, plan, and optimize paid acquisition campaigns across 30+ ad platforms using Synter's live reporting, waste detection, structure audits, forecasting, and approval-gated campaign tools.
 
 ## Synter MCP Tools Used
 

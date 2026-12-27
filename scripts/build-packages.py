@@ -51,7 +51,7 @@ def collect(root, target):
         if any((root / part).is_symlink() for part in [relative_path, *relative_path.parents]) or not source.is_file():
             raise ValueError('Missing or unsafe package file: ' + relative)
         files[relative] = source.read_bytes()
-    for relative in ['LICENSE', 'assets/logo.png', 'context/brand-and-safety.md', 'tools/directory-tools.json']:
+    for relative in ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'assets/logo.png', 'context/brand-and-safety.md', 'tools/directory-tools.json']:
         include(relative)
     skill_allow = None
     agent_allow = None
@@ -139,7 +139,7 @@ def collect(root, target):
 
 def validate_claude_directory(files):
     """Reject local execution capabilities in the directory-specific payload."""
-    exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'README.md',
+    exact = {'.claude-plugin/plugin.json', '.mcp.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md',
              'assets/logo.png', 'tools/directory-tools.json', 'context/brand-and-safety.md'}
     if '.claude-plugin/icon.png' in files:
         raise ValueError('Directory package must preserve live image set (assets/logo.png only, no .claude-plugin/icon.png)')

@@ -10,7 +10,7 @@ Locate the **first material break** in a paid-growth funnel before changing medi
 ## Prerequisites & Grounding Setup
 
 1. Load `campaign-analysis-grounding` and `building-campaign-dashboards` first.
-2. Confirm target business outcome, cohort window, and connected data sources across ad platforms, analytics, and TimescaleDB (`get pipeline performance`, `get top creatives`, `get top landing pages`, `get signup attribution`).
+2. Confirm target business outcome, cohort window, and connected data sources across ad platforms, analytics, and Synter's reporting warehouse (`get pipeline performance`, `get top creatives`, `get top landing pages`, `get signup attribution`).
 3. Pull complete-day `7-day`, `30-day`, and extended conversion-lag windows (`60-180+` days via `conversion window days` up to `730`) so B2B sales cycles are not misjudged on immature cohorts.
 
 ---

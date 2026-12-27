@@ -32,8 +32,8 @@ Never skip steps: `draft organic post` → `validate organic post` → `approve 
 {
   "platform": "linkedin member",
   "account kind": "member",
-  "account ref": "urn:li:person:ZgWrR0EvWT",
-  "platform connection id": 2166,
+  "account ref": "urn:li:person:<member_id>",
+  "platform connection id": 12345,
   "provider config key": "linkedin-ads"
 }
 ```
@@ -44,8 +44,8 @@ Never skip steps: `draft organic post` → `validate organic post` → `approve 
 {
   "platform": "linkedin member",
   "account kind": "member",
-  "account ref": "urn:li:person:ZgWrR0EvWT",
-  "platform connection id": 2166,
+  "account ref": "urn:li:person:<member_id>",
+  "platform connection id": 12345,
   "provider config key": "linkedin-ads",
   "body": "Empirical analysis of $502M in viewable ad spend...",
   "idempotency key": "daily-teardown-day-02-2026-10-01"

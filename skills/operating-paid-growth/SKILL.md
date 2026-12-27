@@ -26,7 +26,7 @@ flowchart TD
 ```
 
 1. **Enumerate Live Evidence (`campaign-analysis-grounding`)**
-   - Enumerate every connected account and exhaust pagination across 7-day, 30-day, and extended (`60`, `90`, `180`, up to `730`-day) windows via TimescaleDB (`query ad metrics`, `get pipeline performance`, `get top creatives`, `get top landing pages`, `get signup attribution` with `conversion window days`).
+   - Enumerate every connected account and exhaust pagination across 7-day, 30-day, and extended (`60`, `90`, `180`, up to `730`-day) windows via Synter's reporting warehouse (`query ad metrics`, `get pipeline performance`, `get top creatives`, `get top landing pages`, `get signup attribution` with `conversion window days`).
 2. **Validate Conversion Signals & Lag (`designing-conversion-signals`)**
    - Verify event quality, CRM join integrity, spam/call quality, and bidding feedback. Inspect lag cohorts (`within7Days`, `days8To30`, `days31To60`, `days61Plus`) via `get pipeline performance` to quantify conversions missed by 7-day platform windows.
    - **Checkpoint:** If primary conversion tracking is broken or mixed-value, prioritize signal repair before reallocating budget.
