@@ -27,7 +27,7 @@ flowchart LR
 Omit `--advertiser-id` on scripts when using the connection's mapped advertiser; never pass `stackadapt-...` as `--advertiser-id` or a numeric advertiser ID to `switch account`.
 
 ### 2. Two Audience Namespaces - Always Read Both
-Reading only `get stackadapt profile lists` misses first-party and partner segments (e.g., advertiser `137202` has 0 profile lists and 13 active `Anteriad_*` custom segments). Always run `stackadapt list audiences`:
+Reading only `get stackadapt profile lists` misses first-party and partner segments (e.g., an advertiser can have 0 profile lists and many active custom segments). Always run `stackadapt list audiences`:
 - `--kind all` (default) reads **Profile lists** (Data Hub email/CRM, advertiser-scoped) + **Custom segments** (top-level `customSegments` - B2B, domain ABM, Lotame/3P, rule-built; used by `build stackadapt campaign.audience.custom segment ids`).
 - Supports `--kind custom segments`, `--search <substr>`, `--audience-id <id>`, `--types B2B` (or `USER_UPLOADED`, `THIRD_PARTY`, etc.), `--include-public`, and pagination (`--first` × `--max-pages`, reporting bounded gaps in `counts`/`warnings`).
 

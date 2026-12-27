@@ -5,7 +5,7 @@ description: "Query, create, and optimize Google Ads campaigns, keywords, audien
 
 # Google Ads MCP
 
-Query, diagnose, and manage Google Ads accounts through Synter's MCP tools (`run_gaql_query`, `pull_google_ads_performance`, `list_campaigns`) and `run ppc script` execution layer (remote MCP endpoint `https://mcp.synterai.com` or Campaign IDE, with Nango OAuth and Google Ads API client versions managed automatically).
+Query, diagnose, and manage Google Ads accounts through Synter's MCP tools (`run_gaql_query`, `pull_google_ads_performance`, `list_campaigns`) and `run ppc script` execution layer (remote MCP endpoint `https://mcp.synterai.com` or Campaign IDE, with Synter-managed OAuth and Google Ads API client versions managed automatically).
 
 ## Prerequisites & Inputs
 
@@ -13,7 +13,7 @@ Query, diagnose, and manage Google Ads accounts through Synter's MCP tools (`run
 2. **Customer ID vs Tag ID (strict contract)**:
    - **Customer / Account ID**: 10-digit Google Ads account number (`1234567890` or `123-456-7890`). For MCC setups, pass the **sub-account ID** where campaigns live (`login-customer-id` is injected automatically).
    - **Tag / Conversion ID**: Starts with `AW-`, `G-`, or `GT-` (tracking containers, **never** valid as `account id` or `customer id`).
-3. **Never call `call http api` or hard-code API versions**: Direct REST calls to `googleads.googleapis.com` lack Nango OAuth and `login-customer-id` headers and fail with `UNAUTHENTICATED` / `USER_PERMISSION_DENIED`. Always use `run_gaql_query` or `run ppc script`.
+3. **Never call `call http api` or hard-code API versions**: Direct REST calls to `googleads.googleapis.com` lack Synter-managed OAuth and `login-customer-id` headers and fail with `UNAUTHENTICATED` / `USER_PERMISSION_DENIED`. Always use `run_gaql_query` or `run ppc script`.
 
 ---
 

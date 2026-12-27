@@ -5,7 +5,7 @@ description: "Manages Snapchat Ads campaigns, cascading ad squad statuses, 9:16 
 
 # Snapchat Ads MCP
 
-Create, manage, verify, and optimize Snapchat Ads (`campaign -> ad squad -> ad`) via `run ppc script` (`platform: "SNAPCHAT"`). Nango automatically injects `SNAPCHAT_ACCESS_TOKEN` and the selected `SNAPCHAT_AD_ACCOUNT_ID`.
+Create, manage, verify, and optimize Snapchat Ads (`campaign -> ad squad -> ad`) via `run ppc script` (`platform: "SNAPCHAT"`). Synter automatically injects `SNAPCHAT_ACCESS_TOKEN` and the selected `SNAPCHAT_AD_ACCOUNT_ID`.
 
 ## Inputs & Prerequisites
 

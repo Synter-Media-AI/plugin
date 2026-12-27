@@ -11,7 +11,7 @@ Query Google Search Ads 360 (`SA360`) reporting inventory and verify cross-engin
 
 ## Inputs & Prerequisites
 
-1. **Connected Nango `sa360` Account (`doubleclicksearch` OAuth scope)**: No separate API key is needed. The user must complete OAuth and explicitly select a reporting SA360 customer in the Connections UI.
+1. **Connected `sa360` Account (`doubleclicksearch` OAuth scope)**: No separate API key is needed. The user must complete OAuth and explicitly select a reporting SA360 customer in the Connections UI.
 2. **Manager vs Reporting Customer ID Separation**:
    - The **selected reporting customer ID** scopes every query (`customer id` / `account id`); Synter resolves the **manager login customer** automatically from connection metadata.
    - Never swap manager and reporting IDs, guess IDs, rely on an unverified workspace default on external MCP calls, or query another customer's account (such as Verizon) without explicit authorization for that exact account.

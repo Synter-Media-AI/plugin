@@ -21,7 +21,7 @@ Manage programmatic Display, Online Video, Audio, and CTV (including Hulu/Disney
 
 ## Prerequisites & Inputs
 
-- Active `DV360` Nango connection (`DV360_PARTNER_ID` / `DV360_ADVERTISER_ID`). Discover advertisers first via `dv360 list advertisers` if `--advertiser-id` is unknown; send disconnected workspaces to `/settings/credentials`.
+- Active `DV360` connection (`DV360_PARTNER_ID` / `DV360_ADVERTISER_ID`). Discover advertisers first via `dv360 list advertisers` if `--advertiser-id` is unknown; send disconnected workspaces to `/settings/credentials`.
 
 ---
 

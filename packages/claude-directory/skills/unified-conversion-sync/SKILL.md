@@ -121,7 +121,7 @@ run ppc script google ads list conversions
 | `DUPLICATE_EVENT` | `event_id` already accepted by platform | Treat as idempotent success; do not re-emit with a mutated ID |
 | `RATE_LIMITED` | Provider API quota burst | Retry failed platform targets with exponential backoff using the same `event_id` |
 | `INVALID_HASH` | Malformed PII digest | Trim whitespace, lowercase, ensure E.164 `+` prefix on phone, re-hash with SHA-256 |
-| `TOKEN_EXPIRED` | OAuth grant stale or missing scope | Refresh via Nango or run `ad-connection-triage` before retrying |
+| `TOKEN_EXPIRED` | OAuth grant stale or missing scope | Refresh the connection in Synter or run `ad-connection-triage` before retrying |
 
 ## Output Contract & Concrete Example
 

@@ -10,7 +10,7 @@ description: "Creates, audits, and optimizes Reddit Ads API v3 campaigns, ad gro
 
 # Reddit Ads MCP (API v3)
 
-Create, audit, optimize, and troubleshoot Reddit advertising campaigns via `run ppc script` (`platform: "REDDIT"`, Nango OAuth auto-injected) or direct CLI MCP tools (`mcp.json`). Treat all account (`a2_...`), campaign, ad group, ad, post, audience, and pixel IDs as live runtime data - never hard-code real customer IDs.
+Create, audit, optimize, and troubleshoot Reddit advertising campaigns via `run ppc script` (`platform: "REDDIT"`, Synter-managed OAuth auto-injected) or direct CLI MCP tools (`mcp.json`). Treat all account (`a2_...`), campaign, ad group, ad, post, audience, and pixel IDs as live runtime data - never hard-code real customer IDs.
 
 ## Inputs & Mandatory Pre-Launch Checks
 
@@ -76,7 +76,7 @@ replace an image ad with text to make the call succeed.
 ## Reference Guides (Progressive Disclosure)
 
 - **Targeting, Bidding & Consolidation Playbook** - Rules 1-9 (`US` vs `CA` split, `1,000+` customer-match threshold, CTA matching, immutable `optimization goal` replacement flow), eCTR auction quality & competitor isolation, B2B subreddit allowlist, and account consolidation template.
-- **API v3 Schemas, CAPI v3 & Creative Specs** - Complete script/tool table, `CUSTOMER_LIST` / `LOOKALIKE` vs UI-only retargeting rules, CAPI v3 `POST /pixels/{pixel id}/conversion events` schema, `rdt_cid` persistence snippet, image/video/copy specs, native creative prompts, and Nango OAuth scopes.
+- **API v3 Schemas, CAPI v3 & Creative Specs** - Complete script/tool table, `CUSTOMER_LIST` / `LOOKALIKE` vs UI-only retargeting rules, CAPI v3 `POST /pixels/{pixel id}/conversion events` schema, `rdt_cid` persistence snippet, image/video/copy specs, native creative prompts, and Synter-managed OAuth scopes.
 
 ## Approval card: send `summary` first on every write
 

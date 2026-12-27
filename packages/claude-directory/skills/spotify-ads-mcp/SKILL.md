@@ -14,7 +14,7 @@ Create, manage, target, and analyze Spotify audio and podcast advertising campai
 
 ## Prerequisites & Inputs
 
-- **Workspace Connection:** Active `SPOTIFY` OAuth connection in Synter (`run ppc script` with `"platform": "SPOTIFY"` injects Nango OAuth tokens automatically).
+- **Workspace Connection:** Active `SPOTIFY` OAuth connection in Synter (`run ppc script` with `"platform": "SPOTIFY"` injects Synter-managed OAuth tokens automatically).
 - **Required Launch Inputs:**
   - Verified `--ad-account-id` and v3 `--delivery-goal-group` (`AWARENESS`, `WEBSITE_TRAFFIC`, `APP_PROMOTION`, `ENGAGEMENT_ON_SPOTIFY`, `LEAD_GEN`).
   - Ad-set `--daily-budget` (budget lives on the **Ad Set**, never the Campaign), ISO 8601 `--start-time`, `--placements` (`MUSIC`, `PODCAST`, or both), and a verified v3 `--category` ID (queried via `--list-categories <keyword>`).
@@ -109,7 +109,7 @@ Spotify reports `SPEND` in **standard currency units** (e.g. `1800.31` = $1,800.
 
 | Error / Symptom | Cause | Recovery Action |
 |---|---|---|
-| `401` Unauthorized | Expired or revoked OAuth token | Trigger workspace re-authentication via Nango; do not ask for raw tokens in chat |
+| `401` Unauthorized | Expired or revoked OAuth token | Trigger workspace re-authentication in Synter; do not ask for raw tokens in chat |
 | `403` Forbidden | Missing Ads API scope or unaccepted terms | Verify Spotify Ads API terms acceptance (takes up to 1h after accepting) and selected `--ad-account-id` |
 | `400` Invalid Request | Legacy v2 flag/ID, missing logo, or bad datetime | Re-check `inspect script`, confirm v3 `ADV_*` category ID, ISO 8601 `--start-time`, and square `--logo-url` |
 | `404` Not Found | Wrong account, campaign, or ad-set ID | Re-run `spotify ads list accounts` / `spotify ads list campaigns` to resolve exact IDs |
@@ -129,7 +129,7 @@ Return the resolved `ad account id`, created/updated `campaign id`, `ad set id`,
 
 ## Reference Files
 
-- Read references/setup-and-specs.md when looking up v3 ad category IDs, complete CTA enums, audio/companion asset specs, quality-score/competitor-isolation rules, or Nango OAuth setup.
+- Read references/setup-and-specs.md when looking up v3 ad category IDs, complete CTA enums, audio/companion asset specs, quality-score/competitor-isolation rules, or Synter-managed OAuth setup.
 - Companion skills: `spotify-audio-ad`, `budget-optimizer`, `campaign-health-monitoring`, `multi-channel-reporting`, `cross-platform-launcher`.
 ---
 
