@@ -14,7 +14,7 @@ Creates, audits, and optimizes Amazon Sponsored Products (SP), Sponsored Brands 
 
 ## Execution Modes & Bundled Resources
 
-- **Synter Web Agent (Campaign IDE)**: Execute via `run ppc script` with `platform="AMAZON"` so Nango LWA tokens and regional scopes are injected server-side.
+- **Synter Web Agent (Campaign IDE)**: Execute via `run ppc script` with `platform="AMAZON"` so LWA tokens and regional scopes are injected server-side.
 - **Standalone CLI / Amp MCP**: Uses the bundled local scripts cataloged in references/scripts-catalog.md (such as scripts/pull amazon ads.py, scripts/amazon ads list profiles.py, scripts/amazon ads create sp campaign.py, and scripts/amazon ads get reports.py).
 - **API, Reporting v3 & Creative Specs**: See references/api-and-creative-specs.md.
 
@@ -106,7 +106,7 @@ run ppc script amazon ads add sp negative keywords \
 ```
 **Checkpoint**: Confirm zero target-creation errors (`SUCCESS` per item index) and read back campaign structure (`amazon ads get campaign structure`) to verify the campaign, child ad group, product ad, and keyword/negative states before requesting user sign-off (note: the `draft`/`ask` approval layer forces `--state PAUSED` on newly created ad groups and product ads). No cataloged `run ppc script` command exists for Sponsored Products ad-group or product-ad state updates; after explicit user approval:
 1. Enable the paused ad group and product ad via verified Amazon Ads SP v3 REST `PUT` calls (`--fail-with-body`, regional endpoint for `EU`/`FE`), attaching `|| exit 1` to every (curl) assignment and `jq -e` assertion so any HTTP or per-item error halts immediately before the next mutation runs:
-   - **Standalone CLI / PPC Backend mode**: Read `AMAZON_ADS_ACCESS_TOKEN`, `AMAZON_ADS_CLIENT_ID`, and `AMAZON_ADS_PROFILE_ID` from the verified workspace connection / Doppler environment (`: "${AMAZON_ADS_ACCESS_TOKEN:?}" "${AMAZON_ADS_CLIENT_ID:?}" "${AMAZON_ADS_PROFILE_ID:?}"`).
+   - **Standalone CLI / PPC Backend mode**: Read `AMAZON_ADS_ACCESS_TOKEN`, `AMAZON_ADS_CLIENT_ID`, and `AMAZON_ADS_PROFILE_ID` from the verified workspace connection (`: "${AMAZON_ADS_ACCESS_TOKEN:?}" "${AMAZON_ADS_CLIENT_ID:?}" "${AMAZON_ADS_PROFILE_ID:?}"`).
    - **Synter Web Agent mode**: `run ppc script` does not cover Sponsored Products child ad-group or product-ad activation `PUT`s, and the generic OAuth HTTP tool injects `Authorization` only (**not** `Amazon-Advertising-API-ClientId` or `Amazon-Advertising-API-Scope`). Issue the `PUT` calls via the HTTP tool only when you pass explicit `Amazon-Advertising-API-ClientId` (from verified workspace connection metadata) and `Amazon-Advertising-API-Scope` (`profileId` from `amazon ads list profiles`) headers; if `AMAZON_ADS_CLIENT_ID` is unavailable in Web Agent context, **stop and hand off the paused draft IDs (`campaignId`, `adGroupId`, `adId`) for operator activation** rather than sending incomplete headers or enabling a campaign with paused children.
 ```text
 : "${AMAZON_ADS_ACCESS_TOKEN:?}" "${AMAZON_ADS_CLIENT_ID:?}" "${AMAZON_ADS_PROFILE_ID:?}"

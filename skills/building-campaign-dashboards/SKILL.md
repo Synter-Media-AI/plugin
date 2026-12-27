@@ -17,7 +17,7 @@ Load the bundled layout and blueprint references when composing a board:
 2. **Enumerate All Accounts & Conversion-Lag Windows**: Discover every connected account, exhaust pagination, and query exact `7d`, `30d`, and extended lag windows (`conversion window days`: `30`, `60`, `90`, up to `730`). Never populate any widget from memory or static text.
 3. **Reconcile Live Data Sources Before Selecting Visuals**:
    - **Ad Platform APIs**: Live delivery, spend, clicks, and provider-reported conversions.
-   - **Timescale/warehouse** (`query ad metrics`, `get top creatives`, `get top landing pages`, `get pipeline performance`): Normalized cross-channel spend, creative hit rates, landing-page ROAS, and >7d lag cohorts.
+   - **Reporting warehouse** (`query ad metrics`, `get top creatives`, `get top landing pages`, `get pipeline performance`): Normalized cross-channel spend, creative hit rates, landing-page ROAS, and >7d lag cohorts.
    - **GA4**: Sessions, engaged sessions, and web key events.
    - **PostHog**: Product activation, funnel progression, and retention cohorts.
    - **CRM/billing** (`get pipeline performance`, `get product purchase truth`, `get signup attribution`): Qualified MQL/SQL pipeline, paying customers, and received cash revenue.

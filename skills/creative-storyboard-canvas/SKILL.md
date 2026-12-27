@@ -5,7 +5,7 @@ description: "Stage-1 visual storyboarding on Canvas for ads, video, and pages."
 
 # Creative Storyboard Canvas (Stage-1 Gate)
 
-Canonical entry point for Stage-1 pre-production inside **Synter Creative Canvas** (replaces external Pencil / `pen.dev` workflows and markdown-only storyboards).
+Canonical entry point for Stage-1 pre-production inside **Synter Creative Canvas** (replaces external design-tool workflows and markdown-only storyboards).
 
 ## Prerequisites & Hard Gates
 

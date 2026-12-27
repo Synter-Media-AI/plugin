@@ -5,7 +5,7 @@ description: "Manages Pinterest Ads campaigns, ad groups, promoted Pin ads, camp
 
 # Pinterest Ads MCP
 
-Create, inspect, optimize, and pause Pinterest Ads campaigns (`Campaign → Ad Group → Ad`) through `run ppc script` with `platform="PINTEREST"`. Synter injects Nango OAuth credentials and the selected Pinterest ad account automatically.
+Create, inspect, optimize, and pause Pinterest Ads campaigns (`Campaign → Ad Group → Ad`) through `run ppc script` with `platform="PINTEREST"`. Synter injects OAuth credentials and the selected Pinterest ad account automatically.
 
 ## Inputs & Prerequisites
 

@@ -15,7 +15,7 @@ Creates, audits, and optimizes Google Ads custom segments (search intent and aff
 ## Inputs & Execution Modes
 
 1. **Synter MCP Mode (Default)**:
-   - Discover the active workspace Google Ads account with `list platform accounts` and verify OAuth health with `get_connection_status()`. Never hard-code customer IDs, MCC IDs, or Nango connection IDs; the PPC backend injects credentials server-side when you pass `platform="GOOGLE"`.
+   - Discover the active workspace Google Ads account with `list platform accounts` and verify OAuth health with `get_connection_status()`. Never hard-code customer IDs, MCC IDs, or connection IDs; the PPC backend injects credentials server-side when you pass `platform="GOOGLE"`.
    - Resolve live audience script names and flags with `list available scripts` and `inspect script` before calling `run ppc script`.
 2. **Local CLI Bundle Scripts (Standalone Development Only)**:
    - This skill bundles offline/CLI reference scripts: scripts/analyze-audiences.py, scripts/suggest-audiences.py, and scripts/create-custom-audience.py. Running these local Python files directly outside Synter MCP requires local Google Ads API credentials including `GOOGLE_ADS_DEVELOPER_TOKEN`.

@@ -7,7 +7,7 @@ description: "Manage Microsoft Advertising (Bing) search and display campaigns, 
 
 > **Cascade enable/pause & status enum:** Setting a Microsoft Ads campaign Active serves **nothing** while child ad groups stay Paused. Pass `--status ACTIVE|PAUSED` (**not** `ENABLED`) with `--cascade` on `microsoft ads update campaign` (applied automatically by Web Agent routing), then read back child ad groups to verify delivery.
 
-Operate Microsoft Advertising (Bing Search, Audience, Online Video / Xandr CTV) via `run ppc script` with `platform="MICROSOFT"` (OAuth credentials and selected `--account-id` auto-injected from Nango).
+Operate Microsoft Advertising (Bing Search, Audience, Online Video / Xandr CTV) via `run ppc script` with `platform="MICROSOFT"` (OAuth credentials and selected `--account-id` auto-injected by Synter).
 
 ## Inputs & Prerequisites
 

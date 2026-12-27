@@ -103,7 +103,7 @@ class PackageTests(unittest.TestCase):
             root = Path(tmp)
             for name in ['.claude-plugin', 'config', 'context', 'assets', 'tools', 'skills', 'agents', 'commands', 'output-styles']:
                 shutil.copytree(mod.ROOT / name, root / name)
-            for name in ['LICENSE', '.mcp.json']:
+            for name in ['LICENSE', 'THIRD_PARTY_NOTICES.md', '.mcp.json']:
                 shutil.copyfile(mod.ROOT / name, root / name)
             mod.sync_claude_directory(root, check=False)
             mod.sync_claude_directory(root)
@@ -119,10 +119,10 @@ class PackageTests(unittest.TestCase):
 
     def test_archives_match_reviewed_rsa_correction_bytes(self):
         expected = {
-            'claude': 'eee5697dfd504954b5e2915a634ea6aab6b41dc9969741cb08f6f2d18d1d8014',
-            'claude-directory': '9b591aedd668c81ecf0620dca420fcac105af226d8817217a5a8e0e70e9b3974',
-            'openai': '9be4ce033bfd7ac45cdb6865d919f450db4a0c5f76a12ed4ee30886213862f44',
-            'openai-new-draft': '5d19fa38b24605e3aa1c28c8ac96d84e0c4adb25952eb476f29de6bf4fb78321',
+            'claude': '40c8eb0b38ca6776e15b8c677f842d5a33c5b89319154d249bc55b00ad49d0e2',
+            'claude-directory': '8ec411cbde9d06ffd685e70956c85a1b0cfa6d441f35508e97dbe67ec4173c3a',
+            'openai': '239139e7ac5e29b35354650f0596b9d1c5056aa139f89cf0e1e08937a8dde00c',
+            'openai-new-draft': 'ce254128544535a78f13f58eecaa6deb7c39b3cbb7ccd926ed80bc6d83f7a05b',
         }
         # Snapshot after v2.4.6 Cursor/manifest cleanup (homepage synterai.com, pricing-free descriptions).
         # 206 skills, 12 instant commands, 8 specialist agents, live v1.3.3 assets/logo.png
